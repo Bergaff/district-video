@@ -1,6 +1,6 @@
 {
   "count": 132,
-  "generatedAt": "2026-12-11T07:34:04Z",
+  "generatedAt": "2026-12-11T07:54:19Z",
   "items": [
     {
       "category": "district",
@@ -212,9 +212,9 @@
       "hasPolygon": true,
       "id": "rel_1255987",
       "lastRender": {
-        "file": "output/khamovniki_v1.mp4",
-        "renderedAt": "2026-12-11T07:34:04Z",
-        "version": 1
+        "file": "output/khamovniki_v2.mp4",
+        "renderedAt": "2026-12-11T07:54:19Z",
+        "version": 2
       },
       "name": "Хамовники",
       "nameRaw": "район Хамовники",
@@ -223,7 +223,7 @@
       "osmType": "relation",
       "pointsCount": 207,
       "propsFile": "data/props/rel_1255987.json",
-      "propsHash": "sha1:ace5010a1d517616034bc2e790f6c99b9b6d7755",
+      "propsHash": "sha1:31e3fbe7f993e6e56851664b6fc2b7069a737e9e",
       "simplified": false,
       "slug": "khamovniki",
       "source": "data/raw/moscow_admin.csv",

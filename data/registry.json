@@ -1,6 +1,6 @@
 {
   "rel_1255987": {
-    "dataHash": "sha1:ace5010a1d517616034bc2e790f6c99b9b6d7755",
+    "dataHash": "sha1:31e3fbe7f993e6e56851664b6fc2b7069a737e9e",
     "name": "Хамовники",
     "propsFile": "data/props/rel_1255987.json",
     "renders": [
@@ -9,6 +9,12 @@
         "file": "output/khamovniki_v1.mp4",
         "renderedAt": "2026-12-11T07:34:04Z",
         "version": 1
+      },
+      {
+        "dataHash": "sha1:31e3fbe7f993e6e56851664b6fc2b7069a737e9e",
+        "file": "output/khamovniki_v2.mp4",
+        "renderedAt": "2026-12-11T07:54:19Z",
+        "version": 2
       }
     ]
   },

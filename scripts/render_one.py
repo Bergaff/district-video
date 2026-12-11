@@ -28,19 +28,34 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from lib import catalog, config, props as propslib, registry
+from lib import catalog, config, props as propslib, registry, runlog
 
 PY = sys.executable
 SCRIPTS = Path(__file__).resolve().parent
 REMOTION_DIR = config.REPO_ROOT / "remotion"
 
 
+def npm_bin(name: str) -> str:
+    """npm/npx на Windows — это .cmd; subprocess без shell их не запускает."""
+    candidates = [f"{name}.cmd", name] if sys.platform == "win32" else [name]
+    for candidate in candidates:
+        found = shutil.which(candidate)
+        if found:
+            return found
+    raise SystemExit(
+        f"{name} не найден. Установите Node.js 20 LTS (https://nodejs.org) "
+        "или запустите windows\\setup.bat"
+    )
+
+
 def run(cmd: list[str], cwd: Path, check: bool = True, env: dict | None = None) -> int:
-    print("$", " ".join(str(c) for c in cmd))
-    result = subprocess.run(cmd, cwd=cwd, env={**os.environ, **(env or {})})
-    if check and result.returncode != 0:
-        raise SystemExit(f"команда завершилась с кодом {result.returncode}")
-    return result.returncode
+    code = runlog.stream_run(cmd, cwd=cwd, env=runlog.child_env(env), check=False)
+    if check and code != 0:
+        runlog.echo("")
+        runlog.echo("Возможные причины: нет Node.js 20+, не скачан Chromium (windows\\setup.bat)")
+        runlog.echo(f"Лог: {runlog.current_log()}")
+        raise SystemExit(f"команда завершилась с кодом {code}")
+    return code
 
 
 def resolve_item(ident: str) -> dict:
@@ -70,24 +85,57 @@ def main() -> int:
     args = parser.parse_args()
 
     config.ensure_dirs()
+    try:
+        code = _main(args)
+    except SystemExit as exc:
+        # SystemExit из шагов — это ошибка, но лог всё равно должен закрыться
+        code = exc.code if isinstance(exc.code, int) else 1
+        if isinstance(exc.code, str):
+            runlog.echo(f"! {exc.code}")
+    except KeyboardInterrupt:
+        runlog.echo("! прервано пользователем (Ctrl+C)")
+        code = 130
+    except Exception as exc:  # noqa: BLE001 — показываем причину, а не только traceback
+        import traceback
+
+        runlog.echo(traceback.format_exc())
+        runlog.echo(f"! непредвиденная ошибка: {exc}")
+        code = 1
+    return runlog.finish(code)
+
+
+def _main(args: argparse.Namespace) -> int:
     item = resolve_item(args.id)
     item_id = item["id"]
-    print(f"Объект: {item_id} — {item['name']} ({item.get('okrug') or item.get('category')})")
+    log = runlog.start_log(f"render_{item.get('slug') or item_id}")
+    runlog.rule(f"Рендер: {item['name']} ({item_id})")
+    runlog.echo(f"Лог: {log}")
+    runlog.echo(f"Объект: {item_id} — {item['name']} ({item.get('okrug') or item.get('category')})")
 
     geo_file = catalog.geo_path(item_id)
 
     if not geo_file.exists() and not args.skip_fetch:
+        runlog.rule("Шаг 1: геометрия из OSM")
         run([PY, str(SCRIPTS / "02_fetch_geometry.py"), "--only", item_id], cwd=config.REPO_ROOT, check=False)
+    runlog.rule("Шаг 2: валидация")
     run([PY, str(SCRIPTS / "03_validate_geometry.py"), "--only", item_id], cwd=config.REPO_ROOT, check=False)
 
     item = resolve_item(item_id)
     if item.get("status") not in ("geometry_ok", "rendered"):
         raise SystemExit(f"{item_id}: статус {item.get('status')} ({item.get('statusReason')}) — рендер невозможен")
 
-    print("$ 04_prepare_props.py")
-    props_rc = subprocess.run([PY, str(SCRIPTS / "04_prepare_props.py"), "--id", item_id], cwd=config.REPO_ROOT, capture_output=True, text=True)
-    print(props_rc.stdout.strip())
+    runlog.rule("Шаг 3: props")
+    props_rc = subprocess.run(
+        [PY, str(SCRIPTS / "04_prepare_props.py"), "--id", item_id],
+        cwd=config.REPO_ROOT,
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+    )
+    runlog.echo((props_rc.stdout or "").strip())
     if props_rc.returncode != 0:
+        runlog.echo((props_rc.stderr or "").strip())
         raise SystemExit("props не собраны")
 
     props = propslib.load_props(item_id)
@@ -95,28 +143,37 @@ def main() -> int:
     reg = registry.load()
     skipped = "skip: no changes" in props_rc.stdout
 
-    # Номер версии берём из реестра: если данных не было — v1, после нового
-    # dataHash — v2 и т.д. Старые файлы не перезаписываем.
-    version = registry.next_version(reg, item_id)
+    # Версия файла привязана к данным, а не к числу запусков:
+    # * этот dataHash уже рендерился → перезаписываем тот же {slug}_v{n}.mp4
+    #   (нужно после правок самого шаблона видео);
+    # * данных ещё не было → v1; новые данные → следующая свободная версия.
+    same_hash = [r for r in registry.renders(reg, item_id) if r.get("dataHash") == data_hash]
+    if same_hash:
+        version = max(int(r.get("version") or 1) for r in same_hash)
+        action = "перезаписываю тот же файл"
+    else:
+        version = registry.next_version(reg, item_id)
+        action = "новая версия"
+
     output_file = propslib.output_path(item["slug"], version)
+    runlog.echo(f"Версия: v{version} ({action}) → {propslib.rel(output_file)}")
+
+    if same_hash and not args.force:
+        runlog.echo(f"skip: no changes — {item_id} уже отрендерен с hash {data_hash} (v{version})")
+        runlog.echo("Нужен принудительный рендер (например, поправили шаблон): --force")
+        return 0
+
     if output_file.exists() and not args.force:
-        print(f"Файл уже существует: {propslib.rel(output_file)} — используйте --force для перезаписи")
+        runlog.echo(f"Файл уже существует: {propslib.rel(output_file)} — используйте --force для перезаписи")
         return 0
-
-    if skipped and registry.is_rendered(reg, item_id, data_hash) and not args.force:
-        print(f"skip: no changes — {item_id} уже отрендерен с hash {data_hash}")
-        return 0
-
-    if shutil.which("npx") is None:
-        raise SystemExit("npx не найден. Установите Node.js 20+ (или запустите windows\\render_one.bat)")
 
     if not (REMOTION_DIR / "node_modules").exists():
-        print("node_modules отсутствует — устанавливаю зависимости Remotion…")
-        run(["npm", "install", "--no-audit", "--no-fund"], cwd=REMOTION_DIR)
+        runlog.echo("node_modules отсутствует — устанавливаю зависимости Remotion…")
+        run([npm_bin("npm"), "install", "--no-audit", "--no-fund"], cwd=REMOTION_DIR)
 
     out_rel = f"../output/{output_file.name}"
     cmd = [
-        "npx",
+        npm_bin("npx"),
         "remotion",
         "render",
         "src/index.ts",
@@ -137,7 +194,7 @@ def main() -> int:
         + (["--commit"] if args.commit else []),
         cwd=config.REPO_ROOT,
     )
-    print(f"Готово: {propslib.rel(output_file)}")
+    runlog.echo(f"Готово: {propslib.rel(output_file)}")
     return 0
 
 

@@ -38,6 +38,10 @@ cd .. && python scripts/05_register_render.py --id rel_1257786 --file output/tve
 
 Одной командой всё вместе: `python scripts/render_one.py --id Тверской` (или `windows\render_one.bat Тверской`).
 
+Установка без записи на системный диск: `python scripts/setup_local.py` создаёт `.venv`,
+ставит пакеты в `remotion/node_modules` и Chromium в `remotion/node_modules/.remotion`.
+Кэши — в `.npm-cache/` и `.cache/pip/`, логи — в `logs/`.
+
 Проверка всех критериев приёмки из §8 ТЗ: `python scripts/check_acceptance.py` → 19 проверок
 (каталог 132, ноль дублей, контрольные районы, дедуп, версии, 1080×1920/8 c, mp4 не в git).
 
@@ -52,7 +56,7 @@ cd .. && python scripts/05_register_render.py --id rel_1257786 --file output/tve
 | `scripts/05_register_render.py` | запись в `data/registry.json`, версии, опциональный git-коммит |
 | `scripts/render_one.py` | сквозной запуск: 02 → 03 → 04 → Remotion → 05 |
 | `remotion/` | шаблон `DistrictAd` (1080×1920, 30 fps, 240 кадров) |
-| `windows/` | батники для Windows 10 (рендер без облачных лимитов) |
+| `windows/` | батники для Windows 10: `setup`, `build_catalog`, `render_one`, `check_acceptance` (с `pause` и CRLF) |
 | `notebooks/colab_pipeline.ipynb` | задачи 1–4 в Colab, ячейка за ячейкой |
 | `data/seed/` | стартовый каталог: 132 района Москвы (после реформы 2024) и 26 микрорайонов/ЖК |
 | `data/sources/` | снимки OSM (граница Москвы RU-MOW, 119 районов, 13 объектов ТиНАО/ЗелАО) |
@@ -68,7 +72,16 @@ cd .. && python scripts/05_register_render.py --id rel_1257786 --file output/tve
 * Remotion 4, Node 20, `DistrictAd`: `1080×1920`, `30 fps`, `240` кадров.
 * Шрифты (Unbounded, Manrope) и иконки Twemoji встроены base64 — рендеру не нужна сеть.
 * Тайминги — только через `useCurrentFrame()`; проекция Web Mercator + fit считается в `remotion/src/lib/projection.ts`.
-* Имя файла: `{slug}_v{n}.mp4`, `n` растёт при изменении данных, старые файлы не удаляются.
+* Имя файла: `{slug}_v{n}.mp4`. Версия привязана к данным: тот же `dataHash` → тот же файл
+  (`--force` перезаписывает его после правок шаблона), новые данные → `n + 1`.
+  Старые версии не удаляются.
+
+## Логи
+
+Каждый скрипт пишет и в консоль, и в `logs/<имя>_<дата>.log` (`scripts/lib/runlog.py`).
+`render_one.py` дублирует туда весь вывод Remotion, но прогресс-бар прореживается —
+файл остаётся читаемым. Windows-батники заканчиваются `pause`, поэтому окно
+не закрывается до нажатия клавиши.
 
 ## Дедупликация
 

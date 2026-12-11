@@ -1,0 +1,14 @@
+# Windows-батники обязаны иметь CRLF: с LF cmd.exe путает команды,
+# окно закрывается и ошибок не видно.
+*.bat   text eol=crlf
+*.cmd   text eol=crlf
+
+# Всё остальное — LF, чтобы диффы не «прыгали».
+*       text=auto eol=lf
+
+# Бинарные/сгенерированные файлы не трогаем.
+*.png   binary
+*.jpg   binary
+*.mp4   binary
+*.woff2 binary
+package-lock.json -diff linguist-generated

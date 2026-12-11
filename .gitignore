@@ -26,5 +26,8 @@ Thumbs.db
 
 # Локальные артефакты
 *.log
+logs/
+.npm-cache/
+.cache/
 Chromium/
 camoufox/

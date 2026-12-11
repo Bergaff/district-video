@@ -1,71 +1,91 @@
-# Windows 10: локальный батник вместо облачных мощностей
+# Windows 10: всё внутри папки проекта
 
-Ограничения песочницы — 5 $/сутки на браузерные и контейнерные мощности.
-Поэтому всё «тяжёлое» (Chromium + Remotion-рендер mp4) лучше гонять на своём
-компьютере батником. Всё, что не упирается в лимит (данные, OSM, props,
-реестр, линт), прекрасно живёт в CI/GitHub Actions бесплатно.
+Всё «тяжёлое» (Chromium + Remotion) гоняем на своём компьютере, а не в облаке:
+лимит 5 $/сутки на браузерные мощности лучше не трогать.
 
-## Что нужно один раз поставить
+**Важно:** зависимости ставятся **внутрь папки проекта**, ничего не пишется в
+`AppData`, `Program Files` и системный Python:
 
-1. **Node.js 20 LTS** — https://nodejs.org (галочку «Add to PATH»).
-2. **Python 3.11** — https://python.org (галочка «Add python.exe to PATH»).
-3. **Git for Windows** — https://git-scm.com.
-4. (не обязательно) ffmpeg — только для ручной проверки mp4.
+| Что | Куда |
+| --- | --- |
+| Python-пакеты (requests, shapely, pytest) | `.venv\` |
+| Node-пакеты Remotion | `remotion\node_modules\` |
+| Chromium для рендера | `remotion\node_modules\.remotion\` |
+| Кэш npm | `.npm-cache\` |
+| Кэш pip | `.cache\pip\` |
+| Логи каждого запуска | `logs\` |
+
+Чтобы всё это исчезло — достаточно удалить папку проекта.
+
+## 1. Что поставить в систему (один раз)
+
+* **Python 3.11** — https://python.org, галочка **«Add python.exe to PATH»**
+* **Node.js 20 LTS** — https://nodejs.org, галочка **«Add to PATH»**
+* Git for Windows — https://git-scm.com (если будете коммитить изменения)
 
 Проверка в cmd:
 
 ```bat
+python --version
 node -v
 npm -v
-python --version
-git --version
 ```
 
-## Один раз в папке проекта
+## 2. Установка в папку проекта (один раз)
 
 ```bat
 windows\setup.bat
 ```
 
-Скрипт поставит python-зависимости, `npm ci` в `remotion/` и скачает
-Chromium для Remotion (`npx remotion browser ensure`) — дальше всё работает
-офлайн.
+Скрипт создаст `.venv`, поставит Python-пакеты, выполнит `npm install` и
+скачает Chromium (~150 МБ) в `remotion\node_modules\.remotion`.
 
-## Рендер одного района
-
-```bat
-windows\render_one.bat Тверской
-windows\render_one.bat rel_1257786 --force
-windows\render_one.bat Хамовники --commit
-```
-
-Внутри — `python scripts\render_one.py`. Пайплайн сам скачает/провалидирует
-геометрию, соберёт props, отрендерит `output\<slug>_v<n>.mp4` и запишет реестр.
-Если данные не изменились — напишет `skip: no changes` и не будет рендерить
-второй раз.
-
-## Обновить каталог и посмотреть статусы
+## 3. Запуск
 
 ```bat
-windows\build_catalog.bat
+windows\build_catalog.bat              :: обновить каталог районов и микрорайонов
+windows\render_one.bat Тверской         :: рендер района
+windows\render_one.bat rel_1257786 --force   :: перерендерить тот же файл
+windows\check_acceptance.bat           :: проверка всех критериев приёмки
 ```
 
-## Где что лежит
+### Что изменилось: окно больше не закрывается
 
-| Что | Куда |
-| --- | --- |
-| Отрендеренные mp4 | `output\` (в git не попадают) |
-| props для Remotion | `data\props\<id>.json` |
-| Реестр версий | `data\registry.json` |
-| Геометрия (OSM) | `data\geo\<id>.geojson` |
+Раньше `.bat` завершался мгновенно и ошибку было не прочитать. Теперь:
+
+* в конце каждого батника стоит `pause` — окно ждёт нажатия клавиши;
+* весь вывод дублируется в `logs\<имя>_<дата-время>.log`;
+* при ошибке батник пишет `[!] ... код N` и путь к папке `logs\`.
+
+Если что-то не работает — откройте последний файл в `logs\`, там вся картина:
+какая команда запускалась, что ответила, сколько заняла.
+
+### Почему батники могли «сразу выключаться»
+
+Две причины, обе исправлены:
+
+1. **Unix-переводы строк (LF).** Файлы `.bat`, сохранённые на Linux/macOS,
+   `cmd.exe` читает неправильно: команды склеиваются, метки `goto` не находятся
+   и окно закрывается. Теперь батники хранятся с CRLF — в `.gitattributes`
+   за это отвечает `*.bat text eol=crlf`, так что клонирование на Linux
+   больше не сломает их для Windows.
+2. **Нет `pause`.** Даже успешный сценарий закрывал окно до того, как вы
+   успевали прочитать вывод.
+
+## Версии видео
+
+* Первый рендер района → `output\<slug>_v1.mp4`.
+* Изменились данные (например, счётчик категории) → `_v2.mp4`, `_v1` остаётся.
+* `--force` перезаписывает файл **той же** версии: он нужен, когда поправили
+  сам шаблон видео, а данные не менялись.
 
 ## Частые проблемы
 
-* **`npx remotion render` пишет «Could not download Chrome Headless Shell»** —
-  сеть/прокси. Выполните `cd remotion && npx remotion browser ensure` при
-  доступном интернете один раз, либо укажите свой Chromium:
-  `setx REMOTION_BROWSER_EXECUTABLE "C:\Program Files\Google\Chrome\Application\chrome.exe"`.
-* **Кириллица в консоли кракозябрами** — используйте Windows Terminal или
-  `chcp 65001` перед запуском (батник делает это сам).
-* **Долго рендерит** — это 240 кадров 1080×1920; на 4 ядрах ~1–2 минуты.
-  Меньше кадров для проверки: добавьте `--frame=` через `npx remotion still`.
+| Симптом | Что делать |
+| --- | --- |
+| `Python не найден` | Поставьте Python 3.11 с галочкой «Add python.exe to PATH» |
+| `npm не найден` | Поставьте Node.js 20 LTS, перезапустите cmd |
+| `Could not download Chrome Headless Shell` | Нет интернета/прокси. Запустите `windows\setup.bat` при доступной сети или укажите свой браузер: `setx REMOTION_BROWSER_EXECUTABLE "C:\Program Files\Google\Chrome\Application\chrome.exe"` |
+| Кракозябры в консоли | Батники сами делают `chcp 65001`; если осталось — запускайте через Windows Terminal |
+| Долго рендерит | 240 кадров 1080×1920: на 4 ядрах ~1–2 минуты |
+| Нужно посмотреть один кадр | `cd remotion` → `npx remotion still src/index.ts DistrictAd frame.png --frame=210 --props=../data/props/rel_1257786.json` |

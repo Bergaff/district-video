@@ -136,3 +136,86 @@ class GeometryTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
+
+
+class RunlogTests(unittest.TestCase):
+    """Логирование: без него батники на Windows закрывались молча."""
+
+    def test_log_file_and_child_env(self):
+        import os
+        import tempfile
+
+        from lib import runlog
+
+        with tempfile.TemporaryDirectory() as tmp:
+            original = os.environ.get(runlog.ENV_LOG)
+            try:
+                path = Path(tmp) / "test.log"
+                os.environ[runlog.ENV_LOG] = str(path)
+                runlog.echo("строка для лога")
+                env = runlog.child_env({"EXTRA": "1"})
+                self.assertEqual(env[runlog.ENV_LOG], str(path))
+                self.assertEqual(env["PYTHONUTF8"], "1")
+                self.assertEqual(env["EXTRA"], "1")
+                self.assertIn("строка для лога", path.read_text(encoding="utf-8"))
+            finally:
+                if original is None:
+                    os.environ.pop(runlog.ENV_LOG, None)
+                else:
+                    os.environ[runlog.ENV_LOG] = original
+
+    def test_ansi_is_stripped(self):
+        import os
+        import tempfile
+
+        from lib import runlog
+
+        with tempfile.TemporaryDirectory() as tmp:
+            original = os.environ.get(runlog.ENV_LOG)
+            try:
+                path = Path(tmp) / "ansi.log"
+                os.environ[runlog.ENV_LOG] = str(path)
+                runlog.echo("\x1b[32mзелёный\x1b[0m текст")
+                content = path.read_text(encoding="utf-8")
+                self.assertIn("зелёный текст", content)
+                self.assertNotIn("\x1b", content)
+            finally:
+                if original is None:
+                    os.environ.pop(runlog.ENV_LOG, None)
+                else:
+                    os.environ[runlog.ENV_LOG] = original
+
+
+class WindowsScriptsTests(unittest.TestCase):
+    """Батники на Windows ломаются без CRLF и без pause — проверяем в тестах."""
+
+    def test_bat_files_use_crlf(self):
+        root = Path(__file__).resolve().parents[2]
+        bat_files = sorted((root / "windows").glob("*.bat"))
+        self.assertTrue(bat_files, "нет ни одного .bat")
+        for path in bat_files:
+            data = path.read_bytes()
+            lines = data.count(b"\n")
+            self.assertEqual(
+                data.count(b"\r\n"),
+                lines,
+                f"{path.name}: не все строки заканчиваются CRLF (cmd.exe ломается)",
+            )
+
+    def test_every_bat_pauses(self):
+        root = Path(__file__).resolve().parents[2]
+        for path in (root / "windows").glob("*.bat"):
+            if path.name.startswith("_"):
+                continue  # _env.bat — подключаемая библиотека, не запускается сама
+            self.assertIn("pause", path.read_text(encoding="utf-8"), f"{path.name}: нет pause")
+
+    def test_goto_targets_exist(self):
+        import re
+
+        root = Path(__file__).resolve().parents[2]
+        for path in (root / "windows").glob("*.bat"):
+            text = path.read_text(encoding="utf-8")
+            labels = set(re.findall(r"^:(\w+)", text, re.MULTILINE))
+            targets = set(re.findall(r"goto (\w+)", text))
+            missing = targets - labels
+            self.assertFalse(missing, f"{path.name}: goto на несуществующие метки {missing}")
