@@ -13,12 +13,15 @@ echo === Пакетный рендер районов ===
 echo.
 echo Без аргументов - доделать всё, что ещё не отрендерено.
 echo Остановить: Ctrl+C (прогресс сохранится, при следующем запуске продолжит).
+echo Формат по умолчанию - вертикальный 1080x1920.
 echo.
 echo Примеры:
 echo   windows\render_all.bat --dry-run             показать план
 echo   windows\render_all.bat --limit 5             первые 5 районов
 echo   windows\render_all.bat --okrug Центральный   только один округ
 echo   windows\render_all.bat --skip-fetch          без интернета (из data\geo)
+echo   windows\render_all.bat --format phone        горизонтальные 1920x1080
+echo   windows\render_all.bat --format both         оба формата подряд
 echo.
 
 "%PY%" %PYARGS% scripts\render_all.py %*

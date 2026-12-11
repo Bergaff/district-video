@@ -38,6 +38,9 @@ cd .. && python scripts/05_register_render.py --id rel_1257786 --file output/tve
 
 Одной командой всё вместе: `python scripts/render_one.py --id Тверской` (или `windows\render_one.bat Тверской`).
 
+Горизонтальный формат 1920×1080: `python scripts/render_one.py --id Тверской --format phone`
+(или `windows\render_phone.bat Тверской`); оба формата — `--format both`.
+
 Установка без записи на системный диск: `python scripts/setup_local.py` создаёт `.venv`,
 ставит пакеты в `remotion/node_modules` и Chromium в `remotion/node_modules/.remotion`.
 Кэши — в `.npm-cache/` и `.cache/pip/`, логи — в `logs/`.

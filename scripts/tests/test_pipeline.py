@@ -17,7 +17,7 @@ from pathlib import Path
 SCRIPTS = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(SCRIPTS))
 
-from lib import props as propslib, registry, text  # noqa: E402
+from lib import config, props as propslib, registry, text  # noqa: E402
 from importlib import import_module  # noqa: E402
 
 build_catalog = import_module("01_build_catalog")
@@ -273,3 +273,57 @@ class RenderAllTests(unittest.TestCase):
         done = render_all.done_items(reg)
         # rel_2 без рендеров не считается готовым
         self.assertEqual(done, {"rel_1"} if render_all.propslib.path("rel_1").exists() else set())
+
+
+class FormatTests(unittest.TestCase):
+    """Второй (горизонтальный) формат не должен ломать вертикальный."""
+
+    def test_output_name_has_format_suffix(self):
+        self.assertEqual(propslib.output_name("tverskoy", 3), "tverskoy_v3.mp4")
+        self.assertEqual(propslib.output_name("tverskoy", 3, "phone"), "tverskoy_phone_v3.mp4")
+        self.assertEqual(propslib.output_name("tverskoy", 1, "unknown"), "tverskoy_v1.mp4")
+
+    def test_versions_counted_per_format(self):
+        reg = {
+            "rel_1": {
+                "name": "Тверской",
+                "dataHash": "h1",
+                "renders": [
+                    {"file": "output/tverskoy_v1.mp4", "dataHash": "h1", "version": 1},
+                    {"file": "output/tverskoy_v2.mp4", "dataHash": "h2", "version": 2},
+                    {"file": "output/tverskoy_phone_v1.mp4", "dataHash": "h2", "version": 1, "format": "phone"},
+                ],
+            }
+        }
+        # у горизонтали своя нумерация — вертикаль v3 не должна «занимать» номер
+        self.assertEqual(registry.next_version(reg, "rel_1"), 3)
+        self.assertEqual(registry.next_version(reg, "rel_1", "phone"), 2)
+
+    def test_is_rendered_is_format_aware(self):
+        reg = {
+            "rel_1": {
+                "renders": [
+                    {"file": "output/tverskoy_v1.mp4", "dataHash": "h1", "version": 1, "format": "vertical"}
+                ]
+            }
+        }
+        self.assertTrue(registry.is_rendered(reg, "rel_1", "h1", "vertical"))
+        self.assertFalse(registry.is_rendered(reg, "rel_1", "h1", "phone"))
+        # старые записи без поля format считаем вертикальными
+        legacy = {"rel_2": {"renders": [{"file": "output/arbat_v1.mp4", "dataHash": "h9", "version": 1}]}}
+        self.assertTrue(registry.is_rendered(legacy, "rel_2", "h9", "vertical"))
+        self.assertFalse(registry.is_rendered(legacy, "rel_2", "h9", "phone"))
+
+    def test_register_render_keeps_both_formats(self):
+        reg = {}
+        registry.register_render(reg, "rel_1", "Тверской", "output/tverskoy_v1.mp4", "h1", "now", 1, fmt="vertical")
+        registry.register_render(reg, "rel_1", "Тверской", "output/tverskoy_phone_v1.mp4", "h1", "now", 1, fmt="phone")
+        files = [r["file"] for r in reg["rel_1"]["renders"]]
+        self.assertEqual(files, ["output/tverskoy_v1.mp4", "output/tverskoy_phone_v1.mp4"])
+        self.assertEqual(reg["rel_1"]["renders"][1]["format"], "phone")
+
+    def test_format_compositions_match_root(self):
+        """Имена композиций из FORMATS должны существовать в Root.tsx."""
+        root = (config.REPO_ROOT / "remotion" / "src" / "Root.tsx").read_text(encoding="utf-8")
+        for spec in propslib.FORMATS.values():
+            self.assertIn(f'id="{spec["composition"]}"', root)

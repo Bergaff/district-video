@@ -139,3 +139,95 @@ export const midpointOf = (points: [number, number][]): [number, number] => {
 export const ringToPath = (ring: [number, number][]): string =>
   ring.map((p, index) => `${index === 0 ? 'M' : 'L'}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ') +
   (ring.length > 0 ? ' Z' : '');
+
+/* ------------------------------------------------------------------------- *
+ * Камера на район: используется горизонтальным форматом.
+ *
+ * Мы держим на экране центр района и подбираем такой масштаб, при котором
+ * контур занимает нужный процент окна. Это даёт «наезд камеры» между двумя
+ * состояниями (city → district) без пересчёта проектора на каждом кадре.
+ * ------------------------------------------------------------------------- */
+
+export type CameraFrame = {
+  /** точка экрана, в которую помещается центр района */
+  cx: number;
+  cy: number;
+  /** центр района в пикселях Меркатора */
+  centerX: number;
+  centerY: number;
+  /** сколько пикселей окна приходится на единицу Web Mercator */
+  scale: number;
+};
+
+/** Центр района в пикселях Меркатора. */
+export const districtCenterMercator = (polygon: LngLat[]): {x: number; y: number} => {
+  const points = polygon.map(mercator);
+  const xs = points.map((p) => p.x);
+  const ys = points.map((p) => p.y);
+  return {
+    x: (Math.min(...xs) + Math.max(...xs)) / 2,
+    y: (Math.min(...ys) + Math.max(...ys)) / 2,
+  };
+};
+
+/** Габариты района в пикселях Меркатора. */
+export const districtSpanMercator = (polygon: LngLat[]): {width: number; height: number} => {
+  const points = polygon.map(mercator);
+  const xs = points.map((p) => p.x);
+  const ys = points.map((p) => p.y);
+  return {
+    width: Math.max(...xs) - Math.min(...xs),
+    height: Math.max(...ys) - Math.min(...ys),
+  };
+};
+
+/**
+ * Масштаб, при котором район занимает `fill` долю окна (по большей стороне).
+ */
+export const scaleToFit = (
+  polygon: LngLat[],
+  viewport: {width: number; height: number},
+  fill: number,
+): number => {
+  const span = districtSpanMercator(polygon);
+  const usableWidth = viewport.width * fill;
+  const usableHeight = viewport.height * fill;
+  return Math.min(usableWidth / Math.max(span.width, 1), usableHeight / Math.max(span.height, 1));
+};
+
+/**
+ * Проекция «камера»: пиксели Меркатора → координаты окна телефона.
+ * Позволяет плавно интерполировать масштаб и центр между кадрами.
+ */
+export const cameraProjector = (camera: CameraFrame): ((point: LngLat) => [number, number]) => {
+  return (point: LngLat): [number, number] => {
+    const {x, y} = mercator(point);
+    return [camera.cx + (x - camera.centerX) * camera.scale, camera.cy + (y - camera.centerY) * camera.scale];
+  };
+};
+
+/** Камера с «промежуточным» положением между двумя состояниями — для наезда. */
+export const lerpCamera = (from: CameraFrame, to: CameraFrame, t: number): CameraFrame => ({
+  cx: from.cx + (to.cx - from.cx) * t,
+  cy: from.cy + (to.cy - from.cy) * t,
+  centerX: from.centerX + (to.centerX - from.centerX) * t,
+  centerY: from.centerY + (to.centerY - from.centerY) * t,
+  // экспоненциальная интерполяция масштаба: зум воспринимается равномерно
+  scale: from.scale * Math.pow(to.scale / from.scale, t),
+});
+
+/** Камера, смотрящая на центр района с заданным масштабом. */
+export const makeCamera = (
+  polygon: LngLat[],
+  viewport: {width: number; height: number},
+  scale: number,
+): CameraFrame => {
+  const center = districtCenterMercator(polygon);
+  return {
+    cx: viewport.width / 2,
+    cy: viewport.height / 2,
+    scale,
+    centerX: center.x,
+    centerY: center.y,
+  };
+};

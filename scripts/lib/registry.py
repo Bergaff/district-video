@@ -39,15 +39,20 @@ def renders(registry: dict, item_id: str) -> list[dict]:
     return list(data.get("renders", []))
 
 
-def is_rendered(registry: dict, item_id: str, data_hash: str) -> bool:
-    """Есть ли рендер с тем же dataHash (значит, повторный рендер не нужен)."""
-    return any(r.get("dataHash") == data_hash for r in renders(registry, item_id))
+def is_rendered(registry: dict, item_id: str, data_hash: str, fmt: str = "vertical") -> bool:
+    """Есть ли рендер этого формата с тем же dataHash — значит, повторный не нужен."""
+    return any(
+        r.get("dataHash") == data_hash and r.get("format", "vertical") == fmt
+        for r in renders(registry, item_id)
+    )
 
 
-def next_version(registry: dict, item_id: str) -> int:
-    """Следующая версия файла: max(v из имён) + 1."""
+def next_version(registry: dict, item_id: str, fmt: str = "vertical") -> int:
+    """Следующая версия файла этого формата: max(v из имён) + 1."""
     versions = []
     for render in renders(registry, item_id):
+        if render.get("format", "vertical") != fmt:
+            continue
         name = Path(render.get("file", "")).stem  # tverskoy_v1
         suffix = name.rsplit("_v", 1)
         if len(suffix) == 2 and suffix[1].isdigit():
@@ -64,6 +69,7 @@ def register_render(
     rendered_at: str,
     version: int,
     props_file: str | None = None,
+    fmt: str = "vertical",
 ) -> dict:
     record = registry.setdefault(item_id, {"name": name, "dataHash": data_hash, "renders": []})
     record["name"] = name
@@ -81,6 +87,7 @@ def register_render(
             "renderedAt": rendered_at,
             "dataHash": data_hash,
             "version": version,
+            "format": fmt,
         }
     )
     return record

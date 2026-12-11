@@ -82,6 +82,13 @@ def main() -> int:
     parser.add_argument("--force", action="store_true", help="рендерить даже при совпадении hash")
     parser.add_argument("--commit", action="store_true", help="git-коммит registry и каталога")
     parser.add_argument("--skip-fetch", action="store_true", help="не ходить в OSM, если геометрия уже есть")
+    parser.add_argument(
+        "--format",
+        dest="fmt",
+        default="vertical",
+        choices=["vertical", "phone", "both"],
+        help="vertical (1080×1920), phone (1920×1080) или both",
+    )
     args = parser.parse_args()
 
     config.ensure_dirs()
@@ -140,32 +147,47 @@ def _main(args: argparse.Namespace) -> int:
 
     props = propslib.load_props(item_id)
     data_hash = propslib.compute_hash(props)
+
+    formats = ["vertical", "phone"] if args.fmt == "both" else [args.fmt]
+    results = []
+    for fmt in formats:
+        results.append(render_format(item, data_hash, fmt, args))
+    return 0 if all(results) else 1
+
+
+def render_format(item: dict, data_hash: str, fmt: str, args: argparse.Namespace) -> bool:
+    """Рендер одного формата: выбор версии, запуск Remotion, запись в реестр."""
+    item_id = item["id"]
+    spec = propslib.FORMATS[fmt]
     reg = registry.load()
-    skipped = "skip: no changes" in props_rc.stdout
 
     # Версия файла привязана к данным, а не к числу запусков:
     # * этот dataHash уже рендерился → перезаписываем тот же {slug}_v{n}.mp4
     #   (нужно после правок самого шаблона видео);
     # * данных ещё не было → v1; новые данные → следующая свободная версия.
-    same_hash = [r for r in registry.renders(reg, item_id) if r.get("dataHash") == data_hash]
+    same_hash = [
+        r
+        for r in registry.renders(reg, item_id)
+        if r.get("dataHash") == data_hash and r.get("format", "vertical") == fmt
+    ]
     if same_hash:
         version = max(int(r.get("version") or 1) for r in same_hash)
         action = "перезаписываю тот же файл"
     else:
-        version = registry.next_version(reg, item_id)
+        version = registry.next_version(reg, item_id, fmt)
         action = "новая версия"
 
-    output_file = propslib.output_path(item["slug"], version)
-    runlog.echo(f"Версия: v{version} ({action}) → {propslib.rel(output_file)}")
+    output_file = propslib.output_path(item["slug"], version, fmt)
+    runlog.echo(f"{spec['label']}: v{version} ({action}) → {propslib.rel(output_file)}")
 
     if same_hash and not args.force:
-        runlog.echo(f"skip: no changes — {item_id} уже отрендерен с hash {data_hash} (v{version})")
+        runlog.echo(f"skip: no changes — {item_id} ({fmt}) уже отрендерен с hash {data_hash} (v{version})")
         runlog.echo("Нужен принудительный рендер (например, поправили шаблон): --force")
-        return 0
+        return True
 
     if output_file.exists() and not args.force:
         runlog.echo(f"Файл уже существует: {propslib.rel(output_file)} — используйте --force для перезаписи")
-        return 0
+        return True
 
     if not (REMOTION_DIR / "node_modules").exists():
         runlog.echo("node_modules отсутствует — устанавливаю зависимости Remotion…")
@@ -177,7 +199,7 @@ def _main(args: argparse.Namespace) -> int:
         "remotion",
         "render",
         "src/index.ts",
-        "DistrictAd",
+        spec["composition"],
         out_rel,
         f"--props=../data/props/{item_id}.json",
         "--codec=h264",
@@ -190,12 +212,23 @@ def _main(args: argparse.Namespace) -> int:
         raise SystemExit(f"Remotion не создал файл {output_file}")
 
     run(
-        [PY, str(SCRIPTS / "05_register_render.py"), "--id", item_id, "--file", str(output_file)]
+        [
+            PY,
+            str(SCRIPTS / "05_register_render.py"),
+            "--id",
+            item_id,
+            "--file",
+            str(output_file),
+            "--format",
+            fmt,
+            "--version",
+            str(version),
+        ]
         + (["--commit"] if args.commit else []),
         cwd=config.REPO_ROOT,
     )
     runlog.echo(f"Готово: {propslib.rel(output_file)}")
-    return 0
+    return True
 
 
 if __name__ == "__main__":

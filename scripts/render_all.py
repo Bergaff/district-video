@@ -42,11 +42,16 @@ def load_items() -> tuple[list[dict], Path]:
     return data["items"], config.DISTRICTS_CATALOG
 
 
-def done_items(reg: dict) -> set[str]:
-    """Кто уже отрендерен и имеет актуальный props-файл."""
+def done_items(reg: dict, fmt: str = "vertical") -> set[str]:
+    """Кто уже отрендерен в нужном формате и имеет props-файл.
+
+    Проверяем именно формат: район с вертикалью, но без горизонтали,
+    должен попасть в очередь для `--format phone`.
+    """
     done: set[str] = set()
     for item_id, record in reg.items():
-        if record.get("renders") and propslib.path(item_id).exists():
+        has_format = any(r.get("format", "vertical") == fmt for r in record.get("renders", []))
+        if has_format and propslib.path(item_id).exists():
             done.add(item_id)
     return done
 
@@ -71,6 +76,12 @@ def fmt_duration(seconds: float) -> str:
         return "—"
     return str(timedelta(seconds=int(seconds)))
 
+
+FMT_LABELS = {
+    "vertical": "вертикальный 1080×1920",
+    "phone": "горизонтальный 1920×1080",
+    "both": "оба формата",
+}
 
 _NOISE = (
     "Итог:",
@@ -115,6 +126,7 @@ def render_one(item: dict, args: argparse.Namespace) -> tuple[bool, str]:
         cmd.append("--skip-fetch")
     if args.force:
         cmd.append("--force")
+    cmd += ["--format", args.fmt]
 
     started = time.time()
     result = subprocess.run(
@@ -149,6 +161,13 @@ def main() -> int:
     parser.add_argument("--dry-run", action="store_true", help="только план, без рендера")
     parser.add_argument("--pause", type=float, default=1.5, help="пауза между районами, сек")
     parser.add_argument("--max-errors", type=int, default=5, help="остановиться после N ошибок подряд")
+    parser.add_argument(
+        "--format",
+        dest="fmt",
+        default="vertical",
+        choices=["vertical", "phone", "both"],
+        help="какой формат рендерить: vertical, phone (горизонтальный) или both",
+    )
     args = parser.parse_args()
 
     log = runlog.start_log("render_all")
@@ -157,12 +176,15 @@ def main() -> int:
 
     items, _ = load_items()
     reg = registry.load()
-    done = done_items(reg)
+    done = done_items(reg, args.fmt if args.fmt != "both" else "vertical")
     queue = select(items, args, done)
     if args.limit:
         queue = queue[: args.limit]
 
-    runlog.echo(f"Всего в каталоге: {len(items)}, уже отрендерено: {len(done)}, в очереди: {len(queue)}")
+    runlog.echo(
+        f"Формат: {FMT_LABELS.get(args.fmt, args.fmt)} · всего в каталоге: {len(items)}, "
+        f"уже отрендерено: {len(done)}, в очереди: {len(queue)}"
+    )
     if args.okrug:
         runlog.echo(f"Округ: {args.okrug}")
 

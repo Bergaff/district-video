@@ -78,7 +78,7 @@
     ]
   },
   "rel_1255987": {
-    "dataHash": "sha1:31e3fbe7f993e6e56851664b6fc2b7069a737e9e",
+    "dataHash": "sha1:ace5010a1d517616034bc2e790f6c99b9b6d7755",
     "name": "Хамовники",
     "propsFile": "data/props/rel_1255987.json",
     "renders": [
@@ -131,6 +131,13 @@
         "file": "output/tverskoy_v2.mp4",
         "renderedAt": "2026-12-11T07:25:54Z",
         "version": 2
+      },
+      {
+        "dataHash": "sha1:3f528c0bb1c0fce3f8fac028a857dc4e0b5bcea6",
+        "file": "output/tverskoy_phone_v1.mp4",
+        "format": "phone",
+        "renderedAt": "2026-12-11T08:14:45Z",
+        "version": 1
       }
     ]
   }

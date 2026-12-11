@@ -6,7 +6,8 @@
 2. micros.json — категории по правилам, СНТ/ДНТ/ЖСК/ТСЖ/КП отфильтрованы.
 3. Тверской / Арбат / Хамовники — geometry_ok (или rendered), ≤250 точек, bbox/центр.
 4. props Тверского собираются одной командой и совпадают по hash с реестром.
-5. Рендер: 1080×1920, 8 секунд, файл из реестра существует и не в git.
+5. Рендер: вертикаль 1080×1920/8 c, горизонталь 1920×1080/10 c; файл из
+   реестра существует и не в git.
 6. Повторный запуск не рендерит: для текущего hash реестр говорит «уже есть».
 7. Изменение данных даёт новую версию, старые файлы не удаляются.
 
@@ -35,6 +36,12 @@ def check(label: str, ok: bool, detail: str = "") -> bool:
     mark = "OK  " if ok else "FAIL"
     print(f"[{mark}] {label}" + (f" — {detail}" if detail else ""))
     return ok
+
+
+EXPECTED_MP4 = {
+    "vertical": {"size": (1080.0, 1920.0), "seconds": 8.0},
+    "phone": {"size": (1920.0, 1080.0), "seconds": 10.0},
+}
 
 
 def mp4_size(path: Path) -> tuple[float, float]:
@@ -147,7 +154,10 @@ def main() -> int:
             continue
         props = propslib.load_props(item["id"])
         computed = propslib.compute_hash(props)
-        rendered = registry.is_rendered(reg, item["id"], computed)
+        # Достаточно любого формата: оба собираются из одного props-файла.
+        rendered = any(
+            registry.is_rendered(reg, item["id"], computed, fmt) for fmt in ("vertical", "phone")
+        )
         check(
             f"{name}: props актуальны и есть рендер с этим hash",
             rendered,
@@ -188,13 +198,17 @@ def main() -> int:
                 mp4_missing += 1
                 continue
             mp4_present += 1
+            fmt = r.get("format", "vertical")
+            expect = EXPECTED_MP4.get(fmt, EXPECTED_MP4["vertical"])
             w, h = mp4_size(path)
             dur = mp4_duration(path)
-            good = (w, h) == (1080.0, 1920.0) and abs(dur - 8.0) < 0.1
+            good = (w, h) == expect["size"] and abs(dur - expect["seconds"]) < 0.1
             mp4_ok = mp4_ok and good
-            mp4_detail.append(f"{Path(r['file']).name}: {int(w)}×{int(h)}, {dur:.1f} c")
+            if not good:
+                mp4_detail.append(f"{Path(r['file']).name}: {int(w)}×{int(h)}, {dur:.1f} c (ждём {fmt})")
     if mp4_present:
-        check("mp4: 1080×1920, 8 секунд", mp4_ok, "; ".join(mp4_detail[:4]))
+        expected_text = "mp4: вертикаль 1080×1920/8 c, горизонталь 1920×1080/10 c"
+        check(expected_text, mp4_ok, "; ".join(mp4_detail[:4]))
         if mp4_missing:
             print(f"[WARN] {mp4_missing} mp4 из реестра отсутствуют локально (видео не в git)")
     else:

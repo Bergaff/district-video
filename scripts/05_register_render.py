@@ -80,6 +80,13 @@ def main() -> int:
     parser.add_argument("--id", help="ID объекта (rel_1257786)")
     parser.add_argument("--file", help="путь к mp4 (output/tverskoy_v1.mp4)")
     parser.add_argument("--version", type=int, help="версия (по умолчанию из имени файла)")
+    parser.add_argument(
+        "--format",
+        dest="fmt",
+        default=None,
+        choices=["vertical", "phone"],
+        help="формат видео (по умолчанию — вертикальный)",
+    )
     parser.add_argument("--commit", action="store_true", help="git-коммит registry и каталога (без видео)")
     parser.add_argument("--list", action="store_true", help="показать реестр")
     args = parser.parse_args()
@@ -118,11 +125,18 @@ def main() -> int:
         return 1
     data_hash = propslib.compute_hash(props)
 
+    # Формат: из флага, иначе угадываем по имени файла (_phone)
+    fmt = args.fmt or ("phone" if "_phone" in file_path.stem else "vertical")
+
     version = args.version
     if version is None:
-        stem = file_path.stem  # tverskoy_v1
+        stem = file_path.stem  # tverskoy_v1 / tverskoy_phone_v2
         parts = stem.rsplit("_v", 1)
-        version = int(parts[1]) if len(parts) == 2 and parts[1].isdigit() else registry.next_version(reg, item["id"])
+        version = (
+            int(parts[1])
+            if len(parts) == 2 and parts[1].isdigit()
+            else registry.next_version(reg, item["id"], fmt)
+        )
 
     registry.register_render(
         reg,
@@ -133,11 +147,18 @@ def main() -> int:
         rendered_at=now_iso(),
         version=version,
         props_file=propslib.props_relative(item["id"]),
+        fmt=fmt,
     )
     registry.save(reg)
-    update_catalog_status(item["id"], "rendered", {"lastRender": {"file": rel(file_path), "version": version, "renderedAt": now_iso()}})
 
-    print(f"registry: {item['id']} → {rel(file_path)} (v{version}, {data_hash})")
+    # lastRender — самый свежий файл, rendersByFormat — по одному на формат,
+    # чтобы можно было отрендерить горизонталь, не потеряв вертикаль.
+    last = {"file": rel(file_path), "version": version, "renderedAt": now_iso(), "format": fmt}
+    by_format = dict(item.get("rendersByFormat") or {})
+    by_format[fmt] = {"file": rel(file_path), "version": version, "dataHash": data_hash}
+    update_catalog_status(item["id"], "rendered", {"lastRender": last, "rendersByFormat": by_format})
+
+    print(f"registry: {item['id']} → {rel(file_path)} (v{version}, {fmt}, {data_hash})")
     if args.commit:
         git_commit(item["id"], version, item["name"])
     return 0

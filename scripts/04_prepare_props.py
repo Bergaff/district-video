@@ -110,7 +110,11 @@ def prepare_one(item: dict, stub: dict, reg: dict, force: bool = False, quiet: b
 
     new_hash = propslib.compute_hash(new_props)
     existing_hash = propslib.props_hash_from_file(item["id"])
-    rendered = registry.is_rendered(reg, item["id"], new_hash)
+    # Готовность «по данным»: если есть хоть один формат с этим hash — не
+    # трогаем файл, но и не блокируем рендер другого формата.
+    rendered = any(
+        registry.is_rendered(reg, item["id"], new_hash, fmt) for fmt in ("vertical", "phone")
+    )
 
     if rendered and not force:
         # Контент уже рендерился: не заставляем рендерить снова, но держим

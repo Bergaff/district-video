@@ -66,12 +66,21 @@ def path(item_id: str) -> Path:
     return config.PROPS_DIR / f"{item_id}.json"
 
 
-def output_name(slug: str, version: int) -> str:
-    return f"{slug}_v{version}.mp4"
+# Форматы видео. Ключ — то, что попадает в имя файла и в реестр.
+FORMATS = {
+    "vertical": {"composition": "DistrictAd", "suffix": "", "label": "вертикальный 1080×1920"},
+    "phone": {"composition": "DistrictPhone", "suffix": "_phone", "label": "горизонтальный 1920×1080"},
+}
 
 
-def output_path(slug: str, version: int) -> Path:
-    return config.OUTPUT_DIR / output_name(slug, version)
+def output_name(slug: str, version: int, fmt: str = "vertical") -> str:
+    """`tverskoy_v1.mp4` для вертикали, `tverskoy_phone_v1.mp4` для горизонтали."""
+    suffix = FORMATS.get(fmt, FORMATS["vertical"])["suffix"]
+    return f"{slug}{suffix}_v{version}.mp4"
+
+
+def output_path(slug: str, version: int, fmt: str = "vertical") -> Path:
+    return config.OUTPUT_DIR / output_name(slug, version, fmt)
 
 
 def _now() -> str:

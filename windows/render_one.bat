@@ -26,9 +26,11 @@ dir /b output\*.mp4 2>nul
 goto end
 
 :usage
-echo Использование: windows\render_one.bat ^<ID^|slug^|имя^> [--force] [--commit]
+echo Использование: windows\render_one.bat ^<ID^|slug^|имя^> [--force] [--commit] [--format phone]
 echo Примеры:       windows\render_one.bat Тверской
 echo                 windows\render_one.bat rel_1257786 --force
+echo                 windows\render_one.bat Тверской --format phone
+echo                 windows\render_one.bat Тверской --format both
 set "RC=1"
 goto end
 

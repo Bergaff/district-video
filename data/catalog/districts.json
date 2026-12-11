@@ -1,6 +1,6 @@
 {
   "count": 132,
-  "generatedAt": "2026-12-11T08:02:45Z",
+  "generatedAt": "2026-12-11T08:16:46Z",
   "items": [
     {
       "areaKm2": 5.173,
@@ -498,9 +498,10 @@
       "hasPolygon": true,
       "id": "rel_1257786",
       "lastRender": {
-        "file": "output/tverskoy_v2.mp4",
-        "renderedAt": "2026-12-11T07:25:54Z",
-        "version": 2
+        "file": "output/tverskoy_phone_v1.mp4",
+        "format": "phone",
+        "renderedAt": "2026-12-11T08:16:46Z",
+        "version": 1
       },
       "name": "Тверской",
       "nameRaw": "Тверской район",
@@ -510,6 +511,13 @@
       "pointsCount": 215,
       "propsFile": "data/props/rel_1257786.json",
       "propsHash": "sha1:3f528c0bb1c0fce3f8fac028a857dc4e0b5bcea6",
+      "rendersByFormat": {
+        "phone": {
+          "dataHash": "sha1:3f528c0bb1c0fce3f8fac028a857dc4e0b5bcea6",
+          "file": "output/tverskoy_phone_v1.mp4",
+          "version": 1
+        }
+      },
       "simplified": false,
       "slug": "tverskoy",
       "source": "data/raw/moscow_admin.csv",

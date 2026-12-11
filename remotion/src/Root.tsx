@@ -1,6 +1,8 @@
 import React from 'react';
 import {Composition} from 'remotion';
 import {DistrictAd} from './DistrictAd';
+import {DistrictPhone} from './DistrictPhone';
+import {horiz} from './lib/horizontal';
 import type {DistrictProps} from './lib/types';
 
 const FALLBACK_PROPS: DistrictProps = {
@@ -45,6 +47,7 @@ const FALLBACK_PROPS: DistrictProps = {
 export const Root: React.FC = () => {
   return (
     <>
+      {/* Вертикальный формат: 1080×1920, 8 секунд — как раньше */}
       <Composition
         id="DistrictAd"
         component={DistrictAd}
@@ -52,6 +55,17 @@ export const Root: React.FC = () => {
         fps={30}
         width={1080}
         height={1920}
+        defaultProps={FALLBACK_PROPS}
+      />
+
+      {/* Горизонтальный формат: телефон выезжает слева, справа — информация */}
+      <Composition
+        id="DistrictPhone"
+        component={DistrictPhone}
+        durationInFrames={horiz.durationInFrames}
+        fps={horiz.fps}
+        width={horiz.width}
+        height={horiz.height}
         defaultProps={FALLBACK_PROPS}
       />
     </>

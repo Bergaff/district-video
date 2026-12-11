@@ -67,9 +67,17 @@ jobs:
           npx remotion still src/index.ts DistrictAd /tmp/frame.png \
             --frame=210 \
             --props=../data/props/rel_1257786.json
-      - name: Загрузить кадр как артефакт
+      - name: Кадр горизонтального формата (телефон + инфо)
+        working-directory: remotion
+        run: |
+          npx remotion still src/index.ts DistrictPhone /tmp/frame-horizontal.png \
+            --frame=250 \
+            --props=../data/props/rel_1257786.json
+      - name: Загрузить кадры как артефакт
         uses: actions/upload-artifact@v4
         with:
-          name: sample-frame
-          path: /tmp/frame.png
+          name: sample-frames
+          path: |
+            /tmp/frame.png
+            /tmp/frame-horizontal.png
           if-no-files-found: warn
