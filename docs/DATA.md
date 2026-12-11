@@ -80,3 +80,22 @@
 * `data/sources/missinglink/*.geojson` — дамп границ [missinglink/osm-boundaries](https://github.com/missinglink/osm-boundaries) (ODbL).
 * Иконки-эмодзи в видео — [Twemoji](https://github.com/twitter/twemoji), CC-BY 4.0.
 * Шрифты Unbounded / Manrope — SIL Open Font License 1.1.
+
+## Идемпотентность
+
+Повторные прогоны 01/03/04/05 не должны создавать пустые диффы в git:
+
+* `write_catalog` пропускает запись, если `items` не изменились (сравнение без `generatedAt`/`updatedAt`);
+* `03_validate_geometry` не перезаписывает `data/geo/*.geojson`, если геометрия и её свойства не поменялись (не сдвигается `validatedAt`);
+* `04_prepare_props` пишет props только при смене `dataHash`;
+* `registry.register_render` не добавляет вторую запись для того же файла и хеша.
+
+`render_one.py` берёт следующий номер версии из реестра: первый рендер → `_v1`,
+новый `dataHash` → `_v2`, старые mp4 не удаляются.
+
+## Ограничение workflow_dispatch
+
+`gh workflow run` и кнопка «Run workflow» доступны только для workflow-файлов,
+которые лежат в ветке по умолчанию. В этой ветке `render.yml` запускается
+локально через `python scripts/render_one.py --id …`, а после мержа в `main`
+появится и в Actions.

@@ -82,6 +82,12 @@ cd .. && python scripts/05_register_render.py --id rel_1257786 --file output/tve
 
 Инструкция: [windows/README.md](windows/README.md). Ручной workflow: `.github/workflows/render.yml` (`workflow_dispatch` → ID района → mp4 в artifacts).
 
+> **Важно про workflow_dispatch.** GitHub показывает в API кнопку «Run workflow»
+> только для файлов, которые есть в ветке по умолчанию (`main`). Поэтому
+> `render.yml` появится в списке после мержа этой ветки в `main` — до этого
+> рендерьте через `windows\render_one.bat` или локально:
+> `python scripts/render_one.py --id <район>`.
+
 ## CI
 
 * `.github/workflows/ci.yml` — тесты Python, проверка каталога, TypeScript + рендер одного кадра в Remotion.
