@@ -169,29 +169,39 @@ def main() -> int:
             versions_ok = False
         detail.append(f"{record.get('name')}: v{','.join(map(str, versions))}")
         if len(versions) > 1:
-            # при изменении данных должны существовать все версии
+            # при изменении данных версии должны оставаться в реестре;
+            # сами mp4 в git не лежат, поэтому отсутствие файла — только WARN
             for r in record["renders"]:
                 if not (config.REPO_ROOT / r["file"]).exists():
-                    versions_ok = False
-                    detail.append(f"(нет {r['file']})")
-    check("реестр: версии v1…vN, старые файлы сохранены", versions_ok, "; ".join(detail))
+                    detail.append(f"({r['file']} нет локально)")
+    check("реестр: версии v1…vN, история не теряется", versions_ok, "; ".join(detail))
 
     # --- 6. Параметры mp4 ---------------------------------------------------
     mp4_ok = True
     mp4_detail = []
+    mp4_present = 0
+    mp4_missing = 0
     for item_id, record in reg.items():
         for r in record.get("renders", []):
             path = config.REPO_ROOT / r["file"]
             if not path.exists():
-                mp4_ok = False
-                mp4_detail.append(f"{r['file']}: нет файла")
+                mp4_missing += 1
                 continue
+            mp4_present += 1
             w, h = mp4_size(path)
             dur = mp4_duration(path)
             good = (w, h) == (1080.0, 1920.0) and abs(dur - 8.0) < 0.1
             mp4_ok = mp4_ok and good
             mp4_detail.append(f"{Path(r['file']).name}: {int(w)}×{int(h)}, {dur:.1f} c")
-    check("mp4: 1080×1920, 8 секунд", mp4_ok, "; ".join(mp4_detail[:4]) or "нет рендеров")
+    if mp4_present:
+        check("mp4: 1080×1920, 8 секунд", mp4_ok, "; ".join(mp4_detail[:4]))
+        if mp4_missing:
+            print(f"[WARN] {mp4_missing} mp4 из реестра отсутствуют локально (видео не в git)")
+    else:
+        print(
+            f"[WARN] mp4: нет локальных файлов ({mp4_missing} в реестре) — "
+            "видео намеренно не коммитится, параметры проверяются после рендера"
+        )
 
     # --- 7. Видео не в git --------------------------------------------------
     try:
