@@ -1,6 +1,6 @@
 {
   "count": 26,
-  "generatedAt": "2026-12-11T07:36:22Z",
+  "generatedAt": "2026-12-11T07:37:54Z",
   "items": [
     {
       "category": "point",
@@ -81,17 +81,34 @@
       "statusReason": null
     },
     {
+      "areaKm2": 0.658,
+      "bbox": [
+        37.62992,
+        55.692168,
+        37.64421,
+        55.702243
+      ],
       "category": "residential_complex",
+      "center": [
+        37.63698,
+        55.697224
+      ],
+      "geometryFile": "data/geo/rel_12769223.geojson",
+      "geometrySource": "nominatim(live 2026-12-11)",
+      "hasPolygon": true,
       "id": "rel_12769223",
       "name": "ЗИЛАРТ",
       "nameRaw": "Жилой комплекс «ЗИЛАРТ»",
       "okrug": null,
       "osmId": 12769223,
       "osmType": "relation",
+      "pointsCount": 97,
+      "simplified": false,
       "slug": "zilart",
       "source": "data/raw/moscow_micros.csv",
-      "status": "pending",
-      "statusReason": null
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-11T07:37:54Z"
     },
     {
       "category": "micro",
@@ -146,18 +163,33 @@
       "statusReason": null
     },
     {
+      "areaKm2": 0.517,
+      "bbox": [
+        37.317864,
+        55.697357,
+        37.330464,
+        55.708028
+      ],
       "category": "micro",
-      "geometryNote": "не нашли геометрию в OSM (Nominatim/Overpass)",
+      "center": [
+        37.323317,
+        55.702846
+      ],
+      "geometryFile": "data/geo/rel_14309893.geojson",
+      "geometrySource": "nominatim(live 2026-12-11)",
+      "hasPolygon": true,
       "id": "rel_14309893",
       "name": "Новая Трёхгорка",
       "nameRaw": "Микрорайон Новая Трёхгорка",
       "okrug": null,
       "osmId": 14309893,
       "osmType": "relation",
+      "pointsCount": 79,
+      "simplified": false,
       "slug": "novaya-trekhgorka",
       "source": "data/raw/moscow_micros.csv",
       "status": "skipped",
-      "statusReason": "не нашли геометрию в OSM (Nominatim/Overpass)"
+      "statusReason": "центр вне границ Москвы (Подмосковье?)"
     },
     {
       "category": "residential_complex",

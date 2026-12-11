@@ -38,6 +38,9 @@ cd .. && python scripts/05_register_render.py --id rel_1257786 --file output/tve
 
 Одной командой всё вместе: `python scripts/render_one.py --id Тверской` (или `windows\render_one.bat Тверской`).
 
+Проверка всех критериев приёмки из §8 ТЗ: `python scripts/check_acceptance.py` → 19 проверок
+(каталог 132, ноль дублей, контрольные районы, дедуп, версии, 1080×1920/8 c, mp4 не в git).
+
 ## Что внутри
 
 | Путь | Назначение |
@@ -51,7 +54,7 @@ cd .. && python scripts/05_register_render.py --id rel_1257786 --file output/tve
 | `remotion/` | шаблон `DistrictAd` (1080×1920, 30 fps, 240 кадров) |
 | `windows/` | батники для Windows 10 (рендер без облачных лимитов) |
 | `notebooks/colab_pipeline.ipynb` | задачи 1–4 в Colab, ячейка за ячейкой |
-| `data/seed/` | стартовый каталог: 132 района Москвы (после реформы 2024) и 27 микрорайонов/ЖК |
+| `data/seed/` | стартовый каталог: 132 района Москвы (после реформы 2024) и 26 микрорайонов/ЖК |
 | `data/sources/` | снимки OSM (граница Москвы RU-MOW, 119 районов, 13 объектов ТиНАО/ЗелАО) |
 
 ## Данные
