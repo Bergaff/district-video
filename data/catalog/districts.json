@@ -1,6 +1,6 @@
 {
   "count": 132,
-  "generatedAt": "2026-12-11T07:24:00Z",
+  "generatedAt": "2026-12-11T07:25:54Z",
   "items": [
     {
       "category": "district",
@@ -327,8 +327,9 @@
       "hasPolygon": true,
       "id": "rel_1257786",
       "lastRender": {
-        "file": "output/tverskoy_v1.mp4",
-        "version": 1
+        "file": "output/tverskoy_v2.mp4",
+        "renderedAt": "2026-12-11T07:25:54Z",
+        "version": 2
       },
       "name": "Тверской",
       "nameRaw": "Тверской район",
@@ -336,7 +337,8 @@
       "osmId": 1257786,
       "osmType": "relation",
       "pointsCount": 215,
-      "propsHash": "sha1:1427",
+      "propsFile": "data/props/rel_1257786.json",
+      "propsHash": "sha1:3f528c0bb1c0fce3f8fac028a857dc4e0b5bcea6",
       "simplified": false,
       "slug": "tverskoy",
       "source": "data/raw/moscow_admin.csv",

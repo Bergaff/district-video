@@ -13,7 +13,7 @@
     ]
   },
   "rel_1257786": {
-    "dataHash": "sha1:14275333609b9a4818bff717a7e5d2b4924d9536",
+    "dataHash": "sha1:3f528c0bb1c0fce3f8fac028a857dc4e0b5bcea6",
     "name": "Тверской",
     "propsFile": "data/props/rel_1257786.json",
     "renders": [
@@ -22,6 +22,12 @@
         "file": "output/tverskoy_v1.mp4",
         "renderedAt": "2026-12-11T07:17:54Z",
         "version": 1
+      },
+      {
+        "dataHash": "sha1:3f528c0bb1c0fce3f8fac028a857dc4e0b5bcea6",
+        "file": "output/tverskoy_v2.mp4",
+        "renderedAt": "2026-12-11T07:25:54Z",
+        "version": 2
       }
     ]
   }
