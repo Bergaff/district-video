@@ -43,11 +43,30 @@ windows\setup.bat
 ## 3. Запуск
 
 ```bat
-windows\build_catalog.bat              :: обновить каталог районов и микрорайонов
-windows\render_one.bat Тверской         :: рендер района
-windows\render_one.bat rel_1257786 --force   :: перерендерить тот же файл
-windows\check_acceptance.bat           :: проверка всех критериев приёмки
+windows\build_catalog.bat                    :: обновить каталог районов и микрорайонов
+windows\fetch_geometry.bat --limit 12        :: скачать границы очередных 12 районов
+windows\render_one.bat Тверской               :: рендер одного района
+windows\render_one.bat rel_1257786 --force    :: перерендерить тот же файл
+windows\render_all.bat --dry-run             :: план: что осталось сделать
+windows\render_all.bat                       :: доделать все оставшиеся районы
+windows\check_acceptance.bat                 :: проверка всех критериев приёмки
 ```
+
+## 4. Все 132 района: как это делать
+
+Рендер идёт на вашем компьютере, поэтому большими порциями и с продолжением:
+
+```bat
+windows\render_all.bat --dry-run     :: посмотреть очередь и оценку времени
+windows\render_all.bat --limit 10    :: попробовать на 10 районах
+windows\render_all.bat               :: доделать всё остальное
+```
+
+* ~70 секунд на район → **все 132 района ≈ 2.5 часа**; можно закрыть окно
+  или нажать Ctrl+C и продолжить позже — уже готовые пропустятся.
+* прогресс и причины ошибок: `logs\render_all_report.txt`;
+* при 5 ошибках подряд пакет останавливается, чтобы не долбить OSM;
+* районы без геометрии сначала докачиваются: `windows\fetch_geometry.bat`
 
 ### Что изменилось: окно больше не закрывается
 

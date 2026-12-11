@@ -89,6 +89,25 @@ cd .. && python scripts/05_register_render.py --id rel_1257786 --file output/tve
 * Если такой хеш уже рендерился — `04_prepare_props.py` печатает `skip: no changes`, `render_one.py` не запускает Remotion.
 * Изменили счётчик категории в `data/stub/content.json` → новый хеш → `tverskoy_v2.mp4`, `v1` остаётся.
 
+## Массовый прогон на своём ПК
+
+```bash
+# границы порциями (уже скачанное не трогается)
+python scripts/02_fetch_geometry.py --limit 12
+python scripts/03_validate_geometry.py
+
+# план и пакетный рендер с продолжением
+python scripts/render_all.py --dry-run
+python scripts/render_all.py --limit 10
+python scripts/render_all.py                 # доделать всё остальное
+```
+
+Пакет идёт по каталогу, пропускает уже отрендеренное, пишет сводку в
+`logs/render_all_report.txt` и останавливается после 5 ошибок подряд.
+Ctrl+C безопасен: при следующем запуске продолжит с того же места.
+
+Оценка: ~70 с на район → 132 района ≈ 2.5 часа на 4-ядерном ПК.
+
 ## Лимиты 5 $/сутки: что где запускать
 
 | Задача | Лимит | Решение |

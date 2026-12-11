@@ -49,10 +49,13 @@ def validate_item(item: dict, prepared_boundary, max_points: int) -> dict:
     """Валидирует один объект. Возвращает обновлённые поля + статус."""
     path = catalog.geo_path(item["id"])
     if not path.exists():
-        # Различимые причины: «не нашли в OSM» и «есть файл, но битый» — разные
-        # состояния, первое лечится повторным запуском 02, второе — нет.
-        note = item.get("geometryNote") or "нет файла data/geo/*.geojson"
-        return {"status": "skipped", "statusReason": note}
+        # Три разных состояния, их нельзя смешивать:
+        # * geometryNote — 02 ходил в OSM и не нашёл объект → skipped (терминально);
+        # * файла нет, но 02 ещё не запускали → pending (лечится, это не ошибка).
+        note = item.get("geometryNote")
+        if note:
+            return {"status": "skipped", "statusReason": note}
+        return {"status": "pending", "statusReason": "геометрия ещё не скачана (запустите 02)"}
 
     data = read_json(path)
     features = data.get("features") or []
@@ -194,7 +197,7 @@ def main() -> int:
     if args.category in ("micros", "micro", "all"):
         paths.append(config.MICROS_CATALOG)
 
-    totals = {"geometry_ok": 0, "skipped": 0}
+    totals = {"geometry_ok": 0, "skipped": 0, "pending": 0, "rendered": 0}
     for path in paths:
         if not path.exists():
             print(f"Нет каталога {path} — пропускаю")
@@ -206,6 +209,13 @@ def main() -> int:
             selected = [catalog.find_item(items, i) for i in args.only]
             selected = [s for s in selected if s]
         else:
+            # «skipped» из-за отсутствия файла — это не терминальный статус:
+            # такой район просто ещё не скачан, возвращаем его в работу.
+            for i in items:
+                if i.get("status") == "skipped" and not catalog.geo_path(i["id"]).exists() and not i.get("geometryNote"):
+                    i["status"] = "pending"
+                    i["statusReason"] = None
+
             selected = [
                 i
                 for i in items
@@ -238,7 +248,11 @@ def main() -> int:
 
         catalog.write_catalog(path, items, extra={k: v for k, v in data.items() if k not in ("items", "count", "generatedAt")})
 
-    print(f"Итог: geometry_ok={totals.get('geometry_ok', 0)}, skipped={totals.get('skipped', 0)}")
+    print(
+        f"Итог: geometry_ok={totals.get('geometry_ok', 0)}, "
+        f"skipped={totals.get('skipped', 0)}, "
+        f"pending={totals.get('pending', 0)}"
+    )
 
     # Контрольные районы из ТЗ
     if config.DISTRICTS_CATALOG.exists():

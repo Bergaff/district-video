@@ -1,4 +1,82 @@
 {
+  "rel_1250526": {
+    "dataHash": "sha1:3624e5d4da767856355d62dcccde812a8b291222",
+    "name": "Алексеевский",
+    "propsFile": "data/props/rel_1250526.json",
+    "renders": [
+      {
+        "dataHash": "sha1:3624e5d4da767856355d62dcccde812a8b291222",
+        "file": "output/alekseevskiy_v1.mp4",
+        "renderedAt": "2026-12-11T08:00:06Z",
+        "version": 1
+      }
+    ]
+  },
+  "rel_1250618": {
+    "dataHash": "sha1:d344facb98303d3066f68825d697b396b55ce1bb",
+    "name": "Свиблово",
+    "propsFile": "data/props/rel_1250618.json",
+    "renders": [
+      {
+        "dataHash": "sha1:d344facb98303d3066f68825d697b396b55ce1bb",
+        "file": "output/sviblovo_v1.mp4",
+        "renderedAt": "2026-12-11T08:00:39Z",
+        "version": 1
+      }
+    ]
+  },
+  "rel_1250619": {
+    "dataHash": "sha1:b0d5d5f09243d8f0de63e11eddf58e42860d84bf",
+    "name": "Останкинский",
+    "propsFile": "data/props/rel_1250619.json",
+    "renders": [
+      {
+        "dataHash": "sha1:b0d5d5f09243d8f0de63e11eddf58e42860d84bf",
+        "file": "output/ostankinskiy_v1.mp4",
+        "renderedAt": "2026-12-11T08:01:11Z",
+        "version": 1
+      }
+    ]
+  },
+  "rel_1250724": {
+    "dataHash": "sha1:767c02526bacb7d26e983a6cec671dfce57be89d",
+    "name": "Марфино",
+    "propsFile": "data/props/rel_1250724.json",
+    "renders": [
+      {
+        "dataHash": "sha1:767c02526bacb7d26e983a6cec671dfce57be89d",
+        "file": "output/marfino_v1.mp4",
+        "renderedAt": "2026-12-11T08:01:42Z",
+        "version": 1
+      }
+    ]
+  },
+  "rel_1252407": {
+    "dataHash": "sha1:dcedbf419a5849287ae04a2fcbfe92c30c64e7c2",
+    "name": "Марьина Роща",
+    "propsFile": "data/props/rel_1252407.json",
+    "renders": [
+      {
+        "dataHash": "sha1:dcedbf419a5849287ae04a2fcbfe92c30c64e7c2",
+        "file": "output/marina-roshcha_v1.mp4",
+        "renderedAt": "2026-12-11T08:02:14Z",
+        "version": 1
+      }
+    ]
+  },
+  "rel_1252424": {
+    "dataHash": "sha1:6cd2b2cb43350a71d846651f95ba0727e1238fda",
+    "name": "Бутырский",
+    "propsFile": "data/props/rel_1252424.json",
+    "renders": [
+      {
+        "dataHash": "sha1:6cd2b2cb43350a71d846651f95ba0727e1238fda",
+        "file": "output/butyrskiy_v1.mp4",
+        "renderedAt": "2026-12-11T08:02:45Z",
+        "version": 1
+      }
+    ]
+  },
   "rel_1255987": {
     "dataHash": "sha1:31e3fbe7f993e6e56851664b6fc2b7069a737e9e",
     "name": "Хамовники",

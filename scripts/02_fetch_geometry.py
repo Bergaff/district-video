@@ -243,6 +243,8 @@ def update_boundary(refresh: bool) -> int:
 def main() -> int:
     parser = argparse.ArgumentParser(description="Задача 2: геометрия из OSM")
     parser.add_argument("--only", nargs="*", help="ID/slug/имена объектов")
+    parser.add_argument("--limit", type=int, default=0, help="скачать не больше N объектов за раз (0 = все)")
+    parser.add_argument("--okrug", help="только один округ (например, Центральный)")
     parser.add_argument("--category", default="district", help="district | micros | all")
     parser.add_argument("--force", action="store_true", help="качать заново, игнорируя кэш файлов")
     parser.add_argument("--boundary", action="store_true", help="обновить границу Москвы")
@@ -282,6 +284,8 @@ def main() -> int:
                     selected.append(item)
         else:
             selected = [i for i in items if item_status_target(i)]
+            if args.okrug:
+                selected = [i for i in selected if i.get("okrug") == args.okrug]
 
         # Кэш по имени файла
         pending = []
@@ -291,6 +295,10 @@ def main() -> int:
                 total_cached += 1
                 continue
             pending.append(item)
+
+        if args.limit and len(pending) > args.limit:
+            print(f"  ограничение --limit {args.limit}: остальные объекты будут в следующий раз")
+            pending = pending[: args.limit]
 
         print(f"{path.name}: выбрано {len(selected)}, кэш {len(selected) - len(pending)}, качать {len(pending)}")
 

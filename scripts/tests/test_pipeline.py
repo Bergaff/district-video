@@ -219,3 +219,57 @@ class WindowsScriptsTests(unittest.TestCase):
             targets = set(re.findall(r"goto (\w+)", text))
             missing = targets - labels
             self.assertFalse(missing, f"{path.name}: goto на несуществующие метки {missing}")
+
+
+class PendingVsSkippedTests(unittest.TestCase):
+    """«Не скачано» (pending) и «не нашли в OSM» (skipped) — разные состояния."""
+
+    def test_missing_file_is_pending(self):
+        from importlib import import_module
+
+        validate = import_module("03_validate_geometry")
+        item = {"id": "rel_000", "name": "Тест", "category": "district"}
+        result = validate.validate_item(item, None, 250)
+        self.assertEqual(result["status"], "pending")
+        self.assertIn("ещё не скачана", result["statusReason"])
+
+    def test_geometry_note_means_skipped(self):
+        from importlib import import_module
+
+        validate = import_module("03_validate_geometry")
+        item = {"id": "rel_000", "name": "Тест", "category": "district", "geometryNote": "не нашли в OSM"}
+        result = validate.validate_item(item, None, 250)
+        self.assertEqual(result["status"], "skipped")
+        self.assertEqual(result["statusReason"], "не нашли в OSM")
+
+
+class RenderAllTests(unittest.TestCase):
+    def test_extract_error_prefers_real_reason(self):
+        from importlib import import_module
+
+        render_all = import_module("render_all")
+        output = "\n".join(
+            [
+                "────────────────────────",
+                "Шаг 2: валидация",
+                "────────────────────────",
+                "! rel_1: статус pending (нет геометрии) — рендер невозможен",
+                "────────────────────────",
+                "Итог: ОШИБКА (код 1)",
+                "────────────────────────",
+                "Полный лог: /tmp/x.log",
+                "Завершено: 2026-12-11 08:02:46",
+            ]
+        )
+        reason = render_all.extract_error(output)
+        self.assertIn("pending", reason)
+        self.assertNotIn("Завершено", reason)
+
+    def test_done_items_ignore_without_props(self):
+        from importlib import import_module
+
+        render_all = import_module("render_all")
+        reg = {"rel_1": {"renders": [{"version": 1}]}, "rel_2": {"renders": []}}
+        done = render_all.done_items(reg)
+        # rel_2 без рендеров не считается готовым
+        self.assertEqual(done, {"rel_1"} if render_all.propslib.path("rel_1").exists() else set())

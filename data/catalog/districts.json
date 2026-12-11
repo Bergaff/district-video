@@ -1,78 +1,228 @@
 {
   "count": 132,
-  "generatedAt": "2026-12-11T07:54:19Z",
+  "generatedAt": "2026-12-11T08:02:45Z",
   "items": [
     {
+      "areaKm2": 5.173,
+      "bbox": [
+        37.635,
+        55.78936,
+        37.670694,
+        55.83328
+      ],
       "category": "district",
+      "center": [
+        37.648999,
+        55.811043
+      ],
+      "geometryFile": "data/geo/rel_1250526.geojson",
+      "geometrySource": "snapshot(osm-dump)",
+      "hasPolygon": true,
       "id": "rel_1250526",
+      "lastRender": {
+        "file": "output/alekseevskiy_v1.mp4",
+        "renderedAt": "2026-12-11T08:00:06Z",
+        "version": 1
+      },
       "name": "Алексеевский",
       "nameRaw": "Алексеевский район",
       "okrug": "Северо-Восточный",
       "osmId": 1250526,
       "osmType": "relation",
+      "pointsCount": 129,
+      "propsFile": "data/props/rel_1250526.json",
+      "propsHash": "sha1:3624e5d4da767856355d62dcccde812a8b291222",
+      "simplified": false,
       "slug": "alekseevskiy",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending"
+      "status": "rendered",
+      "statusReason": null,
+      "updatedAt": "2026-12-11T07:59:35Z"
     },
     {
+      "areaKm2": 4.411,
+      "bbox": [
+        37.625007,
+        55.840825,
+        37.671943,
+        55.865323
+      ],
       "category": "district",
+      "center": [
+        37.647244,
+        55.852771
+      ],
+      "geometryFile": "data/geo/rel_1250618.geojson",
+      "geometrySource": "snapshot(osm-dump)",
+      "hasPolygon": true,
       "id": "rel_1250618",
+      "lastRender": {
+        "file": "output/sviblovo_v1.mp4",
+        "renderedAt": "2026-12-11T08:00:39Z",
+        "version": 1
+      },
       "name": "Свиблово",
       "nameRaw": "район Свиблово",
       "okrug": "Северо-Восточный",
       "osmId": 1250618,
       "osmType": "relation",
+      "pointsCount": 177,
+      "propsFile": "data/props/rel_1250618.json",
+      "propsHash": "sha1:d344facb98303d3066f68825d697b396b55ce1bb",
+      "simplified": false,
       "slug": "sviblovo",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending"
+      "status": "rendered",
+      "statusReason": null,
+      "updatedAt": "2026-12-11T08:00:07Z"
     },
     {
+      "areaKm2": 12.499,
+      "bbox": [
+        37.580406,
+        55.796945,
+        37.649627,
+        55.859248
+      ],
       "category": "district",
+      "center": [
+        37.624933,
+        55.827478
+      ],
+      "geometryFile": "data/geo/rel_1250619.geojson",
+      "geometrySource": "snapshot(osm-dump)",
+      "hasPolygon": true,
       "id": "rel_1250619",
+      "lastRender": {
+        "file": "output/ostankinskiy_v1.mp4",
+        "renderedAt": "2026-12-11T08:01:11Z",
+        "version": 1
+      },
       "name": "Останкинский",
       "nameRaw": "Останкинский район",
       "okrug": "Северо-Восточный",
       "osmId": 1250619,
       "osmType": "relation",
+      "pointsCount": 160,
+      "propsFile": "data/props/rel_1250619.json",
+      "propsHash": "sha1:b0d5d5f09243d8f0de63e11eddf58e42860d84bf",
+      "simplified": false,
       "slug": "ostankinskiy",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending"
+      "status": "rendered",
+      "statusReason": null,
+      "updatedAt": "2026-12-11T08:00:39Z"
     },
     {
+      "areaKm2": 2.098,
+      "bbox": [
+        37.573772,
+        55.817655,
+        37.603591,
+        55.848476
+      ],
       "category": "district",
+      "center": [
+        37.591418,
+        55.833062
+      ],
+      "geometryFile": "data/geo/rel_1250724.geojson",
+      "geometrySource": "snapshot(osm-dump)",
+      "hasPolygon": true,
       "id": "rel_1250724",
+      "lastRender": {
+        "file": "output/marfino_v1.mp4",
+        "renderedAt": "2026-12-11T08:01:42Z",
+        "version": 1
+      },
       "name": "Марфино",
       "nameRaw": "район Марфино",
       "okrug": "Северо-Восточный",
       "osmId": 1250724,
       "osmType": "relation",
+      "pointsCount": 204,
+      "propsFile": "data/props/rel_1250724.json",
+      "propsHash": "sha1:767c02526bacb7d26e983a6cec671dfce57be89d",
+      "simplified": false,
       "slug": "marfino",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending"
+      "status": "rendered",
+      "statusReason": null,
+      "updatedAt": "2026-12-11T08:01:11Z"
     },
     {
+      "areaKm2": 4.675,
+      "bbox": [
+        37.588904,
+        55.782548,
+        37.634957,
+        55.810707
+      ],
       "category": "district",
+      "center": [
+        37.613636,
+        55.796371
+      ],
+      "geometryFile": "data/geo/rel_1252407.geojson",
+      "geometrySource": "snapshot(osm-dump)",
+      "hasPolygon": true,
       "id": "rel_1252407",
+      "lastRender": {
+        "file": "output/marina-roshcha_v1.mp4",
+        "renderedAt": "2026-12-11T08:02:14Z",
+        "version": 1
+      },
       "name": "Марьина Роща",
       "nameRaw": "район Марьина Роща",
       "okrug": "Северо-Восточный",
       "osmId": 1252407,
       "osmType": "relation",
+      "pointsCount": 134,
+      "propsFile": "data/props/rel_1252407.json",
+      "propsHash": "sha1:dcedbf419a5849287ae04a2fcbfe92c30c64e7c2",
+      "simplified": false,
       "slug": "marina-roshcha",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending"
+      "status": "rendered",
+      "statusReason": null,
+      "updatedAt": "2026-12-11T08:01:43Z"
     },
     {
+      "areaKm2": 5.019,
+      "bbox": [
+        37.573566,
+        55.792463,
+        37.613589,
+        55.834804
+      ],
       "category": "district",
+      "center": [
+        37.593055,
+        55.814597
+      ],
+      "geometryFile": "data/geo/rel_1252424.geojson",
+      "geometrySource": "snapshot(osm-dump)",
+      "hasPolygon": true,
       "id": "rel_1252424",
+      "lastRender": {
+        "file": "output/butyrskiy_v1.mp4",
+        "renderedAt": "2026-12-11T08:02:45Z",
+        "version": 1
+      },
       "name": "Бутырский",
       "nameRaw": "Бутырский район",
       "okrug": "Северо-Восточный",
       "osmId": 1252424,
       "osmType": "relation",
+      "pointsCount": 126,
+      "propsFile": "data/props/rel_1252424.json",
+      "propsHash": "sha1:6cd2b2cb43350a71d846651f95ba0727e1238fda",
+      "simplified": false,
       "slug": "butyrskiy",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending"
+      "status": "rendered",
+      "statusReason": null,
+      "updatedAt": "2026-12-11T07:59:22Z"
     },
     {
       "category": "district",
@@ -84,7 +234,8 @@
       "osmType": "relation",
       "slug": "losinoostrovskiy",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending"
+      "status": "pending",
+      "statusReason": "геометрия ещё не скачана (запустите 02)"
     },
     {
       "category": "district",
@@ -96,7 +247,8 @@
       "osmType": "relation",
       "slug": "babushkinskiy",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending"
+      "status": "pending",
+      "statusReason": "геометрия ещё не скачана (запустите 02)"
     },
     {
       "category": "district",
@@ -108,7 +260,8 @@
       "osmType": "relation",
       "slug": "ryazanskiy",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending"
+      "status": "pending",
+      "statusReason": "геометрия ещё не скачана (запустите 02)"
     },
     {
       "category": "district",
@@ -120,7 +273,8 @@
       "osmType": "relation",
       "slug": "kosino-ukhtomskiy",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending"
+      "status": "pending",
+      "statusReason": "геометрия ещё не скачана (запустите 02)"
     },
     {
       "category": "district",
@@ -132,7 +286,8 @@
       "osmType": "relation",
       "slug": "nekrasovka",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending"
+      "status": "pending",
+      "statusReason": "геометрия ещё не скачана (запустите 02)"
     },
     {
       "category": "district",
@@ -144,7 +299,8 @@
       "osmType": "relation",
       "slug": "novokosino",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending"
+      "status": "pending",
+      "statusReason": "геометрия ещё не скачана (запустите 02)"
     },
     {
       "category": "district",
@@ -156,7 +312,8 @@
       "osmType": "relation",
       "slug": "severnoe-izmaylovo",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending"
+      "status": "pending",
+      "statusReason": "геометрия ещё не скачана (запустите 02)"
     },
     {
       "category": "district",
@@ -168,7 +325,8 @@
       "osmType": "relation",
       "slug": "vostochnoe-izmaylovo",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending"
+      "status": "pending",
+      "statusReason": "геометрия ещё не скачана (запустите 02)"
     },
     {
       "category": "district",
@@ -180,7 +338,8 @@
       "osmType": "relation",
       "slug": "vostochnyy",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending"
+      "status": "pending",
+      "statusReason": "геометрия ещё не скачана (запустите 02)"
     },
     {
       "category": "district",
@@ -192,7 +351,8 @@
       "osmType": "relation",
       "slug": "zamoskvoreche",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending"
+      "status": "pending",
+      "statusReason": "геометрия ещё не скачана (запустите 02)"
     },
     {
       "areaKm2": 10.051,
@@ -241,7 +401,8 @@
       "osmType": "relation",
       "slug": "krasnoselskiy",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending"
+      "status": "pending",
+      "statusReason": "геометрия ещё не скачана (запустите 02)"
     },
     {
       "category": "district",
@@ -253,7 +414,8 @@
       "osmType": "relation",
       "slug": "yuzhnoe-butovo",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending"
+      "status": "pending",
+      "statusReason": "геометрия ещё не скачана (запустите 02)"
     },
     {
       "category": "district",
@@ -265,7 +427,8 @@
       "osmType": "relation",
       "slug": "severnoe-butovo",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending"
+      "status": "pending",
+      "statusReason": "геометрия ещё не скачана (запустите 02)"
     },
     {
       "category": "district",
@@ -277,7 +440,8 @@
       "osmType": "relation",
       "slug": "mozhayskiy",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending"
+      "status": "pending",
+      "statusReason": "геометрия ещё не скачана (запустите 02)"
     },
     {
       "areaKm2": 2.078,
@@ -363,7 +527,8 @@
       "osmType": "relation",
       "slug": "presnenskiy",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending"
+      "status": "pending",
+      "statusReason": "геометрия ещё не скачана (запустите 02)"
     },
     {
       "category": "district",
@@ -375,7 +540,8 @@
       "osmType": "relation",
       "slug": "taganskiy",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending"
+      "status": "pending",
+      "statusReason": "геометрия ещё не скачана (запустите 02)"
     },
     {
       "category": "district",
@@ -387,7 +553,8 @@
       "osmType": "relation",
       "slug": "yakimanka",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending"
+      "status": "pending",
+      "statusReason": "геометрия ещё не скачана (запустите 02)"
     },
     {
       "category": "district",
@@ -399,7 +566,8 @@
       "osmType": "relation",
       "slug": "nizhegorodskiy",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending"
+      "status": "pending",
+      "statusReason": "геометрия ещё не скачана (запустите 02)"
     },
     {
       "category": "district",
@@ -411,7 +579,8 @@
       "osmType": "relation",
       "slug": "lefortovo",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending"
+      "status": "pending",
+      "statusReason": "геометрия ещё не скачана (запустите 02)"
     },
     {
       "category": "district",
@@ -423,7 +592,8 @@
       "osmType": "relation",
       "slug": "yuzhnoportovyy",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending"
+      "status": "pending",
+      "statusReason": "геометрия ещё не скачана (запустите 02)"
     },
     {
       "category": "district",
@@ -435,7 +605,8 @@
       "osmType": "relation",
       "slug": "danilovskiy",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending"
+      "status": "pending",
+      "statusReason": "геометрия ещё не скачана (запустите 02)"
     },
     {
       "category": "district",
@@ -447,7 +618,8 @@
       "osmType": "relation",
       "slug": "akademicheskiy",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending"
+      "status": "pending",
+      "statusReason": "геометрия ещё не скачана (запустите 02)"
     },
     {
       "category": "district",
@@ -459,7 +631,8 @@
       "osmType": "relation",
       "slug": "cheremushki",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending"
+      "status": "pending",
+      "statusReason": "геометрия ещё не скачана (запустите 02)"
     },
     {
       "category": "district",
@@ -471,7 +644,8 @@
       "osmType": "relation",
       "slug": "gagarinskiy",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending"
+      "status": "pending",
+      "statusReason": "геометрия ещё не скачана (запустите 02)"
     },
     {
       "category": "district",
@@ -483,7 +657,8 @@
       "osmType": "relation",
       "slug": "lomonosovskiy",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending"
+      "status": "pending",
+      "statusReason": "геометрия ещё не скачана (запустите 02)"
     },
     {
       "category": "district",
@@ -495,7 +670,8 @@
       "osmType": "relation",
       "slug": "kotlovka",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending"
+      "status": "pending",
+      "statusReason": "геометрия ещё не скачана (запустите 02)"
     },
     {
       "category": "district",
@@ -507,7 +683,8 @@
       "osmType": "relation",
       "slug": "zyuzino",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending"
+      "status": "pending",
+      "statusReason": "геометрия ещё не скачана (запустите 02)"
     },
     {
       "category": "district",
@@ -519,7 +696,8 @@
       "osmType": "relation",
       "slug": "obruchevskiy",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending"
+      "status": "pending",
+      "statusReason": "геометрия ещё не скачана (запустите 02)"
     },
     {
       "category": "district",
@@ -531,7 +709,8 @@
       "osmType": "relation",
       "slug": "prospekt-vernadskogo",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending"
+      "status": "pending",
+      "statusReason": "геометрия ещё не скачана (запустите 02)"
     },
     {
       "category": "district",
@@ -543,7 +722,8 @@
       "osmType": "relation",
       "slug": "troparevo-nikulino",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending"
+      "status": "pending",
+      "statusReason": "геометрия ещё не скачана (запустите 02)"
     },
     {
       "category": "district",
@@ -555,7 +735,8 @@
       "osmType": "relation",
       "slug": "ochakovo-matveevskoe",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending"
+      "status": "pending",
+      "statusReason": "геометрия ещё не скачана (запустите 02)"
     },
     {
       "category": "district",
@@ -567,7 +748,8 @@
       "osmType": "relation",
       "slug": "novogireevo",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending"
+      "status": "pending",
+      "statusReason": "геометрия ещё не скачана (запустите 02)"
     },
     {
       "category": "district",
@@ -579,7 +761,8 @@
       "osmType": "relation",
       "slug": "perovo",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending"
+      "status": "pending",
+      "statusReason": "геометрия ещё не скачана (запустите 02)"
     },
     {
       "category": "district",
@@ -591,7 +774,8 @@
       "osmType": "relation",
       "slug": "sokolinaya-gora",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending"
+      "status": "pending",
+      "statusReason": "геометрия ещё не скачана (запустите 02)"
     },
     {
       "category": "district",
@@ -603,7 +787,8 @@
       "osmType": "relation",
       "slug": "preobrazhenskoe",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending"
+      "status": "pending",
+      "statusReason": "геометрия ещё не скачана (запустите 02)"
     },
     {
       "category": "district",
@@ -615,7 +800,8 @@
       "osmType": "relation",
       "slug": "bogorodskoe",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending"
+      "status": "pending",
+      "statusReason": "геометрия ещё не скачана (запустите 02)"
     },
     {
       "category": "district",
@@ -627,7 +813,8 @@
       "osmType": "relation",
       "slug": "metrogorodok",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending"
+      "status": "pending",
+      "statusReason": "геометрия ещё не скачана (запустите 02)"
     },
     {
       "category": "district",
@@ -639,7 +826,8 @@
       "osmType": "relation",
       "slug": "golyanovo",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending"
+      "status": "pending",
+      "statusReason": "геометрия ещё не скачана (запустите 02)"
     },
     {
       "category": "district",
@@ -651,7 +839,8 @@
       "osmType": "relation",
       "slug": "izmaylovo",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending"
+      "status": "pending",
+      "statusReason": "геометрия ещё не скачана (запустите 02)"
     },
     {
       "category": "district",
@@ -663,7 +852,8 @@
       "osmType": "relation",
       "slug": "ivanovskoe",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending"
+      "status": "pending",
+      "statusReason": "геометрия ещё не скачана (запустите 02)"
     },
     {
       "category": "district",
@@ -675,7 +865,8 @@
       "osmType": "relation",
       "slug": "kryukovo",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending"
+      "status": "pending",
+      "statusReason": "геометрия ещё не скачана (запустите 02)"
     },
     {
       "category": "district",
@@ -687,7 +878,8 @@
       "osmType": "relation",
       "slug": "staroe-kryukovo",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending"
+      "status": "pending",
+      "statusReason": "геометрия ещё не скачана (запустите 02)"
     },
     {
       "category": "district",
@@ -699,7 +891,8 @@
       "osmType": "relation",
       "slug": "silino",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending"
+      "status": "pending",
+      "statusReason": "геометрия ещё не скачана (запустите 02)"
     },
     {
       "category": "district",
@@ -711,7 +904,8 @@
       "osmType": "relation",
       "slug": "matushkino",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending"
+      "status": "pending",
+      "statusReason": "геометрия ещё не скачана (запустите 02)"
     },
     {
       "category": "district",
@@ -723,7 +917,8 @@
       "osmType": "relation",
       "slug": "savelki",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending"
+      "status": "pending",
+      "statusReason": "геометрия ещё не скачана (запустите 02)"
     },
     {
       "category": "district",
@@ -735,7 +930,8 @@
       "osmType": "relation",
       "slug": "bekasovo",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending"
+      "status": "pending",
+      "statusReason": "геометрия ещё не скачана (запустите 02)"
     },
     {
       "category": "district",
@@ -747,7 +943,8 @@
       "osmType": "relation",
       "slug": "troitsk",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending"
+      "status": "pending",
+      "statusReason": "геометрия ещё не скачана (запустите 02)"
     },
     {
       "category": "district",
@@ -759,7 +956,8 @@
       "osmType": "relation",
       "slug": "shcherbinka",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending"
+      "status": "pending",
+      "statusReason": "геометрия ещё не скачана (запустите 02)"
     },
     {
       "category": "district",
@@ -771,7 +969,8 @@
       "osmType": "relation",
       "slug": "voronovo",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending"
+      "status": "pending",
+      "statusReason": "геометрия ещё не скачана (запустите 02)"
     },
     {
       "category": "district",
@@ -783,7 +982,8 @@
       "osmType": "relation",
       "slug": "krasnopakhorskiy",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending"
+      "status": "pending",
+      "statusReason": "геометрия ещё не скачана (запустите 02)"
     },
     {
       "category": "district",
@@ -795,7 +995,8 @@
       "osmType": "relation",
       "slug": "basmannyy",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending"
+      "status": "pending",
+      "statusReason": "геометрия ещё не скачана (запустите 02)"
     },
     {
       "category": "district",
@@ -807,7 +1008,8 @@
       "osmType": "relation",
       "slug": "kuntsevo",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending"
+      "status": "pending",
+      "statusReason": "геометрия ещё не скачана (запустите 02)"
     },
     {
       "category": "district",
@@ -819,7 +1021,8 @@
       "osmType": "relation",
       "slug": "krylatskoe",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending"
+      "status": "pending",
+      "statusReason": "геометрия ещё не скачана (запустите 02)"
     },
     {
       "category": "district",
@@ -831,7 +1034,8 @@
       "osmType": "relation",
       "slug": "meshchanskiy",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending"
+      "status": "pending",
+      "statusReason": "геометрия ещё не скачана (запустите 02)"
     },
     {
       "category": "district",
@@ -843,7 +1047,8 @@
       "osmType": "relation",
       "slug": "sokolniki",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending"
+      "status": "pending",
+      "statusReason": "геометрия ещё не скачана (запустите 02)"
     },
     {
       "category": "district",
@@ -855,7 +1060,8 @@
       "osmType": "relation",
       "slug": "kommunarka",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending"
+      "status": "pending",
+      "statusReason": "геометрия ещё не скачана (запустите 02)"
     },
     {
       "category": "district",
@@ -867,7 +1073,8 @@
       "osmType": "relation",
       "slug": "filimonkovskiy",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending"
+      "status": "pending",
+      "statusReason": "геометрия ещё не скачана (запустите 02)"
     },
     {
       "category": "district",
@@ -879,7 +1086,8 @@
       "osmType": "relation",
       "slug": "vnukovo",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending"
+      "status": "pending",
+      "statusReason": "геометрия ещё не скачана (запустите 02)"
     },
     {
       "category": "district",
@@ -891,7 +1099,8 @@
       "osmType": "relation",
       "slug": "khoroshevo-mnevniki",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending"
+      "status": "pending",
+      "statusReason": "геометрия ещё не скачана (запустите 02)"
     },
     {
       "category": "district",
@@ -903,7 +1112,8 @@
       "osmType": "relation",
       "slug": "shchukino",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending"
+      "status": "pending",
+      "statusReason": "геометрия ещё не скачана (запустите 02)"
     },
     {
       "category": "district",
@@ -915,7 +1125,8 @@
       "osmType": "relation",
       "slug": "strogino",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending"
+      "status": "pending",
+      "statusReason": "геометрия ещё не скачана (запустите 02)"
     },
     {
       "category": "district",
@@ -927,7 +1138,8 @@
       "osmType": "relation",
       "slug": "mitino",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending"
+      "status": "pending",
+      "statusReason": "геометрия ещё не скачана (запустите 02)"
     },
     {
       "category": "district",
@@ -939,7 +1151,8 @@
       "osmType": "relation",
       "slug": "kurkino",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending"
+      "status": "pending",
+      "statusReason": "геометрия ещё не скачана (запустите 02)"
     },
     {
       "category": "district",
@@ -951,7 +1164,8 @@
       "osmType": "relation",
       "slug": "kuzminki",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending"
+      "status": "pending",
+      "statusReason": "геометрия ещё не скачана (запустите 02)"
     },
     {
       "category": "district",
@@ -963,7 +1177,8 @@
       "osmType": "relation",
       "slug": "donskoy",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending"
+      "status": "pending",
+      "statusReason": "геометрия ещё не скачана (запустите 02)"
     },
     {
       "category": "district",
@@ -975,7 +1190,8 @@
       "osmType": "relation",
       "slug": "levoberezhnyy",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending"
+      "status": "pending",
+      "statusReason": "геометрия ещё не скачана (запустите 02)"
     },
     {
       "category": "district",
@@ -987,7 +1203,8 @@
       "osmType": "relation",
       "slug": "khovrino",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending"
+      "status": "pending",
+      "statusReason": "геометрия ещё не скачана (запустите 02)"
     },
     {
       "category": "district",
@@ -999,7 +1216,8 @@
       "osmType": "relation",
       "slug": "zapadnoe-degunino",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending"
+      "status": "pending",
+      "statusReason": "геометрия ещё не скачана (запустите 02)"
     },
     {
       "category": "district",
@@ -1011,7 +1229,8 @@
       "osmType": "relation",
       "slug": "timiryazevskiy",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending"
+      "status": "pending",
+      "statusReason": "геометрия ещё не скачана (запустите 02)"
     },
     {
       "category": "district",
@@ -1023,7 +1242,8 @@
       "osmType": "relation",
       "slug": "koptevo",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending"
+      "status": "pending",
+      "statusReason": "геометрия ещё не скачана (запустите 02)"
     },
     {
       "category": "district",
@@ -1035,7 +1255,8 @@
       "osmType": "relation",
       "slug": "dmitrovskiy",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending"
+      "status": "pending",
+      "statusReason": "геометрия ещё не скачана (запустите 02)"
     },
     {
       "category": "district",
@@ -1047,7 +1268,8 @@
       "osmType": "relation",
       "slug": "severnoe-tushino",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending"
+      "status": "pending",
+      "statusReason": "геометрия ещё не скачана (запустите 02)"
     },
     {
       "category": "district",
@@ -1059,7 +1281,8 @@
       "osmType": "relation",
       "slug": "sokol",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending"
+      "status": "pending",
+      "statusReason": "геометрия ещё не скачана (запустите 02)"
     },
     {
       "category": "district",
@@ -1071,7 +1294,8 @@
       "osmType": "relation",
       "slug": "savelovskiy",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending"
+      "status": "pending",
+      "statusReason": "геометрия ещё не скачана (запустите 02)"
     },
     {
       "category": "district",
@@ -1083,7 +1307,8 @@
       "osmType": "relation",
       "slug": "otradnoe",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending"
+      "status": "pending",
+      "statusReason": "геометрия ещё не скачана (запустите 02)"
     },
     {
       "category": "district",
@@ -1095,7 +1320,8 @@
       "osmType": "relation",
       "slug": "molzhaninovskiy",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending"
+      "status": "pending",
+      "statusReason": "геометрия ещё не скачана (запустите 02)"
     },
     {
       "category": "district",
@@ -1107,7 +1333,8 @@
       "osmType": "relation",
       "slug": "severnyy",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending"
+      "status": "pending",
+      "statusReason": "геометрия ещё не скачана (запустите 02)"
     },
     {
       "category": "district",
@@ -1119,7 +1346,8 @@
       "osmType": "relation",
       "slug": "vostochnoe-degunino",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending"
+      "status": "pending",
+      "statusReason": "геометрия ещё не скачана (запустите 02)"
     },
     {
       "category": "district",
@@ -1131,7 +1359,8 @@
       "osmType": "relation",
       "slug": "golovinskiy",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending"
+      "status": "pending",
+      "statusReason": "геометрия ещё не скачана (запустите 02)"
     },
     {
       "category": "district",
@@ -1143,7 +1372,8 @@
       "osmType": "relation",
       "slug": "begovoy",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending"
+      "status": "pending",
+      "statusReason": "геометрия ещё не скачана (запустите 02)"
     },
     {
       "category": "district",
@@ -1155,7 +1385,8 @@
       "osmType": "relation",
       "slug": "khoroshevskiy",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending"
+      "status": "pending",
+      "statusReason": "геометрия ещё не скачана (запустите 02)"
     },
     {
       "category": "district",
@@ -1167,7 +1398,8 @@
       "osmType": "relation",
       "slug": "voykovskiy",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending"
+      "status": "pending",
+      "statusReason": "геометрия ещё не скачана (запустите 02)"
     },
     {
       "category": "district",
@@ -1179,7 +1411,8 @@
       "osmType": "relation",
       "slug": "aeroport",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending"
+      "status": "pending",
+      "statusReason": "геометрия ещё не скачана (запустите 02)"
     },
     {
       "category": "district",
@@ -1191,7 +1424,8 @@
       "osmType": "relation",
       "slug": "yuzhnoe-tushino",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending"
+      "status": "pending",
+      "statusReason": "геометрия ещё не скачана (запустите 02)"
     },
     {
       "category": "district",
@@ -1203,7 +1437,8 @@
       "osmType": "relation",
       "slug": "pokrovskoe-streshnevo",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending"
+      "status": "pending",
+      "statusReason": "геометрия ещё не скачана (запустите 02)"
     },
     {
       "category": "district",
@@ -1215,7 +1450,8 @@
       "osmType": "relation",
       "slug": "beskudnikovskiy",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending"
+      "status": "pending",
+      "statusReason": "геометрия ещё не скачана (запустите 02)"
     },
     {
       "category": "district",
@@ -1227,7 +1463,8 @@
       "osmType": "relation",
       "slug": "altufevskiy",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending"
+      "status": "pending",
+      "statusReason": "геометрия ещё не скачана (запустите 02)"
     },
     {
       "category": "district",
@@ -1239,7 +1476,8 @@
       "osmType": "relation",
       "slug": "lianozovo",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending"
+      "status": "pending",
+      "statusReason": "геометрия ещё не скачана (запустите 02)"
     },
     {
       "category": "district",
@@ -1251,7 +1489,8 @@
       "osmType": "relation",
       "slug": "bibirevo",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending"
+      "status": "pending",
+      "statusReason": "геометрия ещё не скачана (запустите 02)"
     },
     {
       "category": "district",
@@ -1263,7 +1502,8 @@
       "osmType": "relation",
       "slug": "severnoe-medvedkovo",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending"
+      "status": "pending",
+      "statusReason": "геометрия ещё не скачана (запустите 02)"
     },
     {
       "category": "district",
@@ -1275,7 +1515,8 @@
       "osmType": "relation",
       "slug": "yuzhnoe-medvedkovo",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending"
+      "status": "pending",
+      "statusReason": "геометрия ещё не скачана (запустите 02)"
     },
     {
       "category": "district",
@@ -1287,7 +1528,8 @@
       "osmType": "relation",
       "slug": "fili-davydkovo",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending"
+      "status": "pending",
+      "statusReason": "геометрия ещё не скачана (запустите 02)"
     },
     {
       "category": "district",
@@ -1299,7 +1541,8 @@
       "osmType": "relation",
       "slug": "filevskiy-park",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending"
+      "status": "pending",
+      "statusReason": "геометрия ещё не скачана (запустите 02)"
     },
     {
       "category": "district",
@@ -1311,7 +1554,8 @@
       "osmType": "relation",
       "slug": "dorogomilovo",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending"
+      "status": "pending",
+      "statusReason": "геометрия ещё не скачана (запустите 02)"
     },
     {
       "category": "district",
@@ -1323,7 +1567,8 @@
       "osmType": "relation",
       "slug": "ramenki",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending"
+      "status": "pending",
+      "statusReason": "геометрия ещё не скачана (запустите 02)"
     },
     {
       "category": "district",
@@ -1335,7 +1580,8 @@
       "osmType": "relation",
       "slug": "solntsevo",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending"
+      "status": "pending",
+      "statusReason": "геометрия ещё не скачана (запустите 02)"
     },
     {
       "category": "district",
@@ -1347,7 +1593,8 @@
       "osmType": "relation",
       "slug": "novo-peredelkino",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending"
+      "status": "pending",
+      "statusReason": "геометрия ещё не скачана (запустите 02)"
     },
     {
       "category": "district",
@@ -1359,7 +1606,8 @@
       "osmType": "relation",
       "slug": "yaroslavskiy",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending"
+      "status": "pending",
+      "statusReason": "геометрия ещё не скачана (запустите 02)"
     },
     {
       "category": "district",
@@ -1371,7 +1619,8 @@
       "osmType": "relation",
       "slug": "rostokino",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending"
+      "status": "pending",
+      "statusReason": "геометрия ещё не скачана (запустите 02)"
     },
     {
       "category": "district",
@@ -1383,7 +1632,8 @@
       "osmType": "relation",
       "slug": "tekstilshchiki",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending"
+      "status": "pending",
+      "statusReason": "геометрия ещё не скачана (запустите 02)"
     },
     {
       "category": "district",
@@ -1395,7 +1645,8 @@
       "osmType": "relation",
       "slug": "lyublino",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending"
+      "status": "pending",
+      "statusReason": "геометрия ещё не скачана (запустите 02)"
     },
     {
       "category": "district",
@@ -1407,7 +1658,8 @@
       "osmType": "relation",
       "slug": "kapotnya",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending"
+      "status": "pending",
+      "statusReason": "геометрия ещё не скачана (запустите 02)"
     },
     {
       "category": "district",
@@ -1419,7 +1671,8 @@
       "osmType": "relation",
       "slug": "marino",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending"
+      "status": "pending",
+      "statusReason": "геометрия ещё не скачана (запустите 02)"
     },
     {
       "category": "district",
@@ -1431,7 +1684,8 @@
       "osmType": "relation",
       "slug": "pechatniki",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending"
+      "status": "pending",
+      "statusReason": "геометрия ещё не скачана (запустите 02)"
     },
     {
       "category": "district",
@@ -1443,7 +1697,8 @@
       "osmType": "relation",
       "slug": "nagatinskiy-zaton",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending"
+      "status": "pending",
+      "statusReason": "геометрия ещё не скачана (запустите 02)"
     },
     {
       "category": "district",
@@ -1455,7 +1710,8 @@
       "osmType": "relation",
       "slug": "moskvoreche-saburovo",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending"
+      "status": "pending",
+      "statusReason": "геометрия ещё не скачана (запустите 02)"
     },
     {
       "category": "district",
@@ -1467,7 +1723,8 @@
       "osmType": "relation",
       "slug": "orekhovo-borisovo-severnoe",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending"
+      "status": "pending",
+      "statusReason": "геометрия ещё не скачана (запустите 02)"
     },
     {
       "category": "district",
@@ -1479,7 +1736,8 @@
       "osmType": "relation",
       "slug": "orekhovo-borisovo-yuzhnoe",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending"
+      "status": "pending",
+      "statusReason": "геометрия ещё не скачана (запустите 02)"
     },
     {
       "category": "district",
@@ -1491,7 +1749,8 @@
       "osmType": "relation",
       "slug": "zyablikovo",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending"
+      "status": "pending",
+      "statusReason": "геометрия ещё не скачана (запустите 02)"
     },
     {
       "category": "district",
@@ -1503,7 +1762,8 @@
       "osmType": "relation",
       "slug": "brateevo",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending"
+      "status": "pending",
+      "statusReason": "геометрия ещё не скачана (запустите 02)"
     },
     {
       "category": "district",
@@ -1515,7 +1775,8 @@
       "osmType": "relation",
       "slug": "nagatino-sadovniki",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending"
+      "status": "pending",
+      "statusReason": "геометрия ещё не скачана (запустите 02)"
     },
     {
       "category": "district",
@@ -1527,7 +1788,8 @@
       "osmType": "relation",
       "slug": "nagornyy",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending"
+      "status": "pending",
+      "statusReason": "геометрия ещё не скачана (запустите 02)"
     },
     {
       "category": "district",
@@ -1539,7 +1801,8 @@
       "osmType": "relation",
       "slug": "chertanovo-severnoe",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending"
+      "status": "pending",
+      "statusReason": "геометрия ещё не скачана (запустите 02)"
     },
     {
       "category": "district",
@@ -1551,7 +1814,8 @@
       "osmType": "relation",
       "slug": "vykhino-zhulebino",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending"
+      "status": "pending",
+      "statusReason": "геометрия ещё не скачана (запустите 02)"
     },
     {
       "category": "district",
@@ -1563,7 +1827,8 @@
       "osmType": "relation",
       "slug": "veshnyaki",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending"
+      "status": "pending",
+      "statusReason": "геометрия ещё не скачана (запустите 02)"
     },
     {
       "category": "district",
@@ -1575,7 +1840,8 @@
       "osmType": "relation",
       "slug": "biryulevo-vostochnoe",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending"
+      "status": "pending",
+      "statusReason": "геометрия ещё не скачана (запустите 02)"
     },
     {
       "category": "district",
@@ -1587,7 +1853,8 @@
       "osmType": "relation",
       "slug": "tsaritsyno",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending"
+      "status": "pending",
+      "statusReason": "геометрия ещё не скачана (запустите 02)"
     },
     {
       "category": "district",
@@ -1599,7 +1866,8 @@
       "osmType": "relation",
       "slug": "biryulevo-zapadnoe",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending"
+      "status": "pending",
+      "statusReason": "геометрия ещё не скачана (запустите 02)"
     },
     {
       "category": "district",
@@ -1611,7 +1879,8 @@
       "osmType": "relation",
       "slug": "chertanovo-yuzhnoe",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending"
+      "status": "pending",
+      "statusReason": "геометрия ещё не скачана (запустите 02)"
     },
     {
       "category": "district",
@@ -1623,7 +1892,8 @@
       "osmType": "relation",
       "slug": "chertanovo-tsentralnoe",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending"
+      "status": "pending",
+      "statusReason": "геометрия ещё не скачана (запустите 02)"
     },
     {
       "category": "district",
@@ -1635,7 +1905,8 @@
       "osmType": "relation",
       "slug": "yasenevo",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending"
+      "status": "pending",
+      "statusReason": "геометрия ещё не скачана (запустите 02)"
     },
     {
       "category": "district",
@@ -1647,7 +1918,8 @@
       "osmType": "relation",
       "slug": "teplyy-stan",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending"
+      "status": "pending",
+      "statusReason": "геометрия ещё не скачана (запустите 02)"
     },
     {
       "category": "district",
@@ -1659,7 +1931,8 @@
       "osmType": "relation",
       "slug": "konkovo",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending"
+      "status": "pending",
+      "statusReason": "геометрия ещё не скачана (запустите 02)"
     }
   ],
   "version": 1
