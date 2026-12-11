@@ -1,6 +1,6 @@
 {
-  "count": 27,
-  "generatedAt": "2026-12-11T07:21:38Z",
+  "count": 26,
+  "generatedAt": "2026-12-11T07:36:22Z",
   "items": [
     {
       "category": "point",
@@ -81,19 +81,6 @@
       "statusReason": null
     },
     {
-      "category": "excluded",
-      "id": "rel_1275551",
-      "name": "район Пресненский",
-      "nameRaw": "район Пресненский",
-      "okrug": null,
-      "osmId": 1275551,
-      "osmType": "relation",
-      "slug": "rayon-presnenskiy",
-      "source": "data/raw/moscow_micros.csv",
-      "status": "skipped",
-      "statusReason": "excluded by rules (СНТ/ТСЖ/КП)"
-    },
-    {
       "category": "residential_complex",
       "id": "rel_12769223",
       "name": "ЗИЛАРТ",
@@ -159,7 +146,8 @@
       "statusReason": null
     },
     {
-      "category": "excluded",
+      "category": "micro",
+      "geometryNote": "не нашли геометрию в OSM (Nominatim/Overpass)",
       "id": "rel_14309893",
       "name": "Новая Трёхгорка",
       "nameRaw": "Микрорайон Новая Трёхгорка",
@@ -169,7 +157,7 @@
       "slug": "novaya-trekhgorka",
       "source": "data/raw/moscow_micros.csv",
       "status": "skipped",
-      "statusReason": "excluded by rules (СНТ/ТСЖ/КП)"
+      "statusReason": "не нашли геометрию в OSM (Nominatim/Overpass)"
     },
     {
       "category": "residential_complex",

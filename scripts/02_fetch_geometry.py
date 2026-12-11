@@ -109,7 +109,13 @@ def save_feature(item: dict, feature: dict) -> Path:
     item["areaKm2"] = props.get("areaKm2")
     item["simplified"] = props["simplified"]
     item["geometrySource"] = props["source"]
+    item.pop("geometryNote", None)
     return path
+
+
+def mark_missing(item: dict, note: str = "не нашли геометрию в OSM (Nominatim/Overpass)") -> None:
+    """Геометрии нет — запоминаем причину для 03_validate_geometry."""
+    item["geometryNote"] = note
 
 
 def fetch_batch(items: list[dict], use_overpass: bool, use_nominatim: bool, use_snapshots: bool) -> dict[str, dict]:
@@ -304,7 +310,7 @@ def main() -> int:
                     save_feature(item, feature)
                     total_ok += 1
                 else:
-                    item["statusReason"] = item.get("statusReason") or "geometry not found in OSM sources"
+                    mark_missing(item)
                     total_empty += 1
             if start + batch_size < len(pending):
                 time.sleep(config.OVERPASS_PAUSE_SECONDS)

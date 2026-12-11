@@ -49,7 +49,10 @@ def validate_item(item: dict, prepared_boundary, max_points: int) -> dict:
     """Валидирует один объект. Возвращает обновлённые поля + статус."""
     path = catalog.geo_path(item["id"])
     if not path.exists():
-        return {"status": "skipped", "statusReason": "нет файла data/geo/*.geojson"}
+        # Различимые причины: «не нашли в OSM» и «есть файл, но битый» — разные
+        # состояния, первое лечится повторным запуском 02, второе — нет.
+        note = item.get("geometryNote") or "нет файла data/geo/*.geojson"
+        return {"status": "skipped", "statusReason": note}
 
     data = read_json(path)
     features = data.get("features") or []
@@ -211,7 +214,14 @@ def main() -> int:
             ]
 
         for item in selected:
+            # Без файла геометрии всё равно фиксируем причину в каталоге:
+            # «не нашли в OSM» или «файл потерян/битый».
             if not catalog.geo_path(item["id"]).exists():
+                result = validate_item(item, prepared, args.max_points)
+                status = result.pop("status")
+                item["status"] = status
+                item["statusReason"] = result.pop("statusReason", None)
+                totals[status] = totals.get(status, 0) + 1
                 continue
             prev = {k: item.get(k) for k in ("pointsCount", "bbox", "center", "areaKm2", "status")}
             result = validate_item(item, prepared, args.max_points)

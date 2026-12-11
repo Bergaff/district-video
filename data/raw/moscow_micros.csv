@@ -1,6 +1,6 @@
 id,osmType,osmId,nameRaw,name,category,okrug,source
 rel_7264191,relation,7264191,СНТ «Речник»,,excluded,,nominatim/osm
-rel_14309893,relation,14309893,Микрорайон Новая Трёхгорка,,excluded,,nominatim/osm
+rel_14309893,relation,14309893,Микрорайон Новая Трёхгорка,,,,nominatim/osm
 rel_5511887,relation,5511887,СНТ «Дары Природы»,,excluded,,nominatim/osm
 rel_12549858,relation,12549858,ТСЖ «Вик»,,excluded,,nominatim/osm
 way_169672234,way,169672234,ТСЖ «Приполярное»,,excluded,,nominatim/osm
@@ -25,5 +25,3 @@ way_120412368,way,120412368,9-й микрорайон Северного,,micro,
 way_625737374,way,625737374,Микрорайон 7А Северного,,micro,,nominatim/osm
 node_4379061181,node,4379061181,Лужники,,point,,nominatim/osm
 node_4254266964,node,4254266964,квартал 538,,point,,nominatim/osm
-node_2331513033,node,2331513033,Лужники,,point,,nominatim/osm
-rel_1275551,relation,1275551,район Пресненский,,excluded,,nominatim/osm
