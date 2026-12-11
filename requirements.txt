@@ -1,0 +1,4 @@
+# Python 3.11+ (работает в Colab и GitHub Actions)
+requests>=2.31
+shapely>=2.0
+pytest>=8.0

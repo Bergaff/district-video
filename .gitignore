@@ -1,0 +1,30 @@
+# Видео и артефакты рендера (см. ТЗ: mp4 в git не коммитятся)
+output/*
+!output/.gitkeep
+
+# Node
+node_modules/
+remotion/node_modules/
+.remotion/
+*.tsbuildinfo
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+.cache/
+.mypy_cache/
+.ruff_cache/
+
+# ОС / редакторы
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Локальные артефакты
+*.log
+Chromium/
+camoufox/

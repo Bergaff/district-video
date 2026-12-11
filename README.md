@@ -1,1 +1,96 @@
-# district-video
+# moscow-map-videos
+
+Пайплайн рекламных вертикальных видео про районы Москвы: **OSM → каталог → геометрия → props → Remotion → mp4 → реестр**.
+
+Каждое видео — 8 секунд, 1080×1920, 30 fps: вылет карты → отрисовка контура района → заливка → карточки категорий → отзыв и ИИ-строка → CTA. Повторный запуск не рендерит одно и то же: сравнение по `dataHash` и реестру версий `{slug}_v{n}.mp4`.
+
+```
+data/raw/*.csv ──▶ 01 каталог ──▶ data/catalog/*.json
+                                   │
+                    02 геометрия ◀─┘  (Overpass → Nominatim → снимки OSM)
+                                   │
+                    03 валидация ◀─┘  (замкнутость, внутри Москвы, ≤250 точек)
+                                   │
+                    04 props ──────┘  (sha1 dataHash, «skip: no changes»)
+                                   │
+                    05 render (Remotion 4) ──▶ output/{slug}_v{n}.mp4
+                                   │
+                    06 registry ◀──┘  (дедупликация, история версий, git-коммит)
+```
+
+## Три команды, которые нужны чаще всего
+
+```bash
+# 1) обновить каталог (районы + микрорайоны)
+python scripts/01_build_catalog.py && python scripts/01_build_catalog.py --check
+
+# 2) подготовить один район: геометрия → валидация → props
+python scripts/02_fetch_geometry.py --only rel_1257786
+python scripts/03_validate_geometry.py --only rel_1257786
+python scripts/04_prepare_props.py --id rel_1257786
+
+# 3) отрендерить один район (Remotion 4, Node 20)
+cd remotion && npm install
+npx remotion render src/index.ts DistrictAd ../output/tverskoy_v1.mp4 \
+  --props=../data/props/rel_1257786.json
+cd .. && python scripts/05_register_render.py --id rel_1257786 --file output/tverskoy_v1.mp4
+```
+
+Одной командой всё вместе: `python scripts/render_one.py --id Тверской` (или `windows\render_one.bat Тверской`).
+
+## Что внутри
+
+| Путь | Назначение |
+| --- | --- |
+| `scripts/01_build_catalog.py` | CSV → `data/catalog/districts.json` и `micros.json`: нормализация имён, классификация, дедупликация |
+| `scripts/02_fetch_geometry.py` | Overpass пачками по 10–15 ID, кэш по файлу; Nominatim и снимки OSM как резерв |
+| `scripts/03_validate_geometry.py` | замкнутость контуров, мультиполигоны, центр внутри Москвы, Дуглас-Пекер до 120–250 точек, bbox/центр |
+| `scripts/04_prepare_props.py` | props для Remotion + `dataHash` (sha1) и сверка с реестром |
+| `scripts/05_register_render.py` | запись в `data/registry.json`, версии, опциональный git-коммит |
+| `scripts/render_one.py` | сквозной запуск: 02 → 03 → 04 → Remotion → 05 |
+| `remotion/` | шаблон `DistrictAd` (1080×1920, 30 fps, 240 кадров) |
+| `windows/` | батники для Windows 10 (рендер без облачных лимитов) |
+| `notebooks/colab_pipeline.ipynb` | задачи 1–4 в Colab, ячейка за ячейкой |
+| `data/seed/` | стартовый каталог: 132 района Москвы (после реформы 2024) и 27 микрорайонов/ЖК |
+| `data/sources/` | снимки OSM (граница Москвы RU-MOW, 119 районов, 13 объектов ТиНАО/ЗелАО) |
+
+## Данные
+
+* **Каталог районов — 132 записи** (12 округов, реформа ТиНАО 2024 года), ноль дублей имени, у каждой записи `osmType`/`osmId`.
+* **Микрорайоны** классифицируются по правилам ТЗ: СНТ/ДНТ/ЖСК/ТСЖ/КП → `excluded`, ЖК/апарт → `residential_complex`, `node` → `point`, остальное → `micro`. Подмосковье отсекается проверкой «центр внутри границы Москвы».
+* **Сырые CSV**: если появится `data/raw/moscow_admin.csv` / `moscow_micros.csv`, скрипт 01 прочитает их вместо сида. Подробности — [docs/DATA.md](docs/DATA.md).
+
+## Рендер
+
+* Remotion 4, Node 20, `DistrictAd`: `1080×1920`, `30 fps`, `240` кадров.
+* Шрифты (Unbounded, Manrope) и иконки Twemoji встроены base64 — рендеру не нужна сеть.
+* Тайминги — только через `useCurrentFrame()`; проекция Web Mercator + fit считается в `remotion/src/lib/projection.ts`.
+* Имя файла: `{slug}_v{n}.mp4`, `n` растёт при изменении данных, старые файлы не удаляются.
+
+## Дедупликация
+
+* `dataHash = sha1(нормализованный props без meta)` записан в props и в реестр.
+* Если такой хеш уже рендерился — `04_prepare_props.py` печатает `skip: no changes`, `render_one.py` не запускает Remotion.
+* Изменили счётчик категории в `data/stub/content.json` → новый хеш → `tverskoy_v2.mp4`, `v1` остаётся.
+
+## Лимиты 5 $/сутки: что где запускать
+
+| Задача | Лимит | Решение |
+| --- | --- | --- |
+| Каталог, геометрия, валидация, props, реестр | не упираются | Python локально, Colab, GitHub Actions |
+| Chromium + Remotion (браузерные часы) | упирается | Windows-батник или публичный GitHub Actions (`npm ci` + `npx remotion render`, бесплатно) |
+
+Инструкция: [windows/README.md](windows/README.md). Ручной workflow: `.github/workflows/render.yml` (`workflow_dispatch` → ID района → mp4 в artifacts).
+
+## CI
+
+* `.github/workflows/ci.yml` — тесты Python, проверка каталога, TypeScript + рендер одного кадра в Remotion.
+* `.github/workflows/render.yml` — ручной рендер района (второй этап; cron подключать после стабильных ручных прогонов).
+
+## Требования
+
+* Python 3.11+, `requests`, `shapely` (`pip install -r requirements.txt`)
+* Node.js 20, `npm ci` в `remotion/`
+* Видео в git не коммитятся: `output/` в `.gitignore`.
+
+Лицензии данных: OSM ODbL (геометрия), karen07/moscow-geo — AGPL-3.0 (снимок границ), Twemoji — CC-BY 4.0. См. [docs/DATA.md](docs/DATA.md).

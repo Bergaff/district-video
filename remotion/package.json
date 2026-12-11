@@ -1,0 +1,27 @@
+{
+  "name": "moscow-map-videos-remotion",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Remotion-шаблон DistrictAd для moscow-map-videos",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "render": "remotion render src/index.ts DistrictAd",
+    "typecheck": "tsc --noEmit",
+    "bundle": "remotion bundle src/index.ts",
+    "render:tverskoy": "remotion render src/index.ts DistrictAd ../output/tverskoy_v1.mp4 --props=../data/props/rel_1257786.json"
+  },
+  "dependencies": {
+    "@fontsource/manrope": "5.3.2",
+    "@fontsource/unbounded": "5.3.1",
+    "@remotion/cli": "4.0.549",
+    "@twemoji/svg": "15.0.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.549"
+  },
+  "devDependencies": {
+    "@types/react": "18.3.12",
+    "@types/react-dom": "18.3.1",
+    "typescript": "5.6.3"
+  }
+}

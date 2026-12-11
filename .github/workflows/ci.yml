@@ -1,0 +1,72 @@
+name: ci
+
+on:
+  push:
+    branches: [main, "ares/**", "arena/**"]
+  pull_request:
+
+jobs:
+  python:
+    name: Данные (python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+      - name: Зависимости
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+      - name: Тесты
+        run: python -m unittest discover -s scripts/tests -v
+      - name: Каталоги валидны (132 района, без дублей)
+        run: python scripts/01_build_catalog.py --check
+      - name: Проверка реестра и props Тверского
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          registry = json.loads(Path("data/registry.json").read_text())
+          props = json.loads(Path("data/props/rel_1257786.json").read_text())
+          districts = json.loads(Path("data/catalog/districts.json").read_text())
+          assert len(districts["items"]) >= 125, "в districts.json меньше 125 районов"
+          assert props["district"]["id"] == "rel_1257786"
+          assert len(props["district"]["polygon"]) <= 251, "в полигоне больше 250 точек"
+          assert "rel_1257786" in registry
+          print("OK: каталог", len(districts["items"]), "props", len(props["district"]["polygon"]), "points")
+          PY
+
+  remotion:
+    name: Remotion (typecheck + sample frame)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: remotion/package-lock.json
+      - name: Установка зависимостей
+        working-directory: remotion
+        run: npm ci
+      - name: TypeScript
+        working-directory: remotion
+        run: npx tsc --noEmit
+      - name: Рендер одного кадра (проверка, что Chromium в CI работает)
+        working-directory: remotion
+        run: |
+          npx remotion still src/index.ts DistrictAd /tmp/frame.png \
+            --frame=210 \
+            --props=../data/props/rel_1257786.json
+      - name: Загрузить кадр как артефакт
+        uses: actions/upload-artifact@v4
+        with:
+          name: sample-frame
+          path: /tmp/frame.png
+          if-no-files-found: warn

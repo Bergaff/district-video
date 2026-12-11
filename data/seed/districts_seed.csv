@@ -1,0 +1,133 @@
+id,osmType,osmId,nameRaw,name,category,okrug,source
+rel_1257484,relation,1257484,район Арбат,Арбат,district,Центральный,karen07/moscow-geo
+rel_2162195,relation,2162195,Басманный район,Басманный,district,Центральный,karen07/moscow-geo
+rel_1255942,relation,1255942,район Замоскворечье,Замоскворечье,district,Центральный,karen07/moscow-geo
+rel_1257218,relation,1257218,Красносельский район,Красносельский,district,Центральный,karen07/moscow-geo
+rel_364001,relation,364001,Мещанский район,Мещанский,district,Центральный,karen07/moscow-geo
+rel_1275551,relation,1275551,Пресненский район,Пресненский,district,Центральный,karen07/moscow-geo
+rel_1275608,relation,1275608,Таганский район,Таганский,district,Центральный,karen07/moscow-geo
+rel_1257786,relation,1257786,Тверской район,Тверской,district,Центральный,karen07/moscow-geo
+rel_1255987,relation,1255987,район Хамовники,Хамовники,district,Центральный,karen07/moscow-geo
+rel_1275627,relation,1275627,район Якиманка,Якиманка,district,Центральный,karen07/moscow-geo
+rel_446079,relation,446079,район Аэропорт,Аэропорт,district,Северный,karen07/moscow-geo
+rel_445298,relation,445298,район Беговой,Беговой,district,Северный,karen07/moscow-geo
+rel_446082,relation,446082,Бескудниковский район,Бескудниковский,district,Северный,karen07/moscow-geo
+rel_446078,relation,446078,Войковский район,Войковский,district,Северный,karen07/moscow-geo
+rel_445285,relation,445285,район Восточное Дегунино,Восточное Дегунино,district,Северный,karen07/moscow-geo
+rel_445297,relation,445297,Головинский район,Головинский,district,Северный,karen07/moscow-geo
+rel_445278,relation,445278,Дмитровский район,Дмитровский,district,Северный,karen07/moscow-geo
+rel_445275,relation,445275,район Западное Дегунино,Западное Дегунино,district,Северный,karen07/moscow-geo
+rel_445277,relation,445277,район Коптево,Коптево,district,Северный,karen07/moscow-geo
+rel_445273,relation,445273,район Левобережный,Левобережный,district,Северный,karen07/moscow-geo
+rel_445283,relation,445283,Молжаниновский район,Молжаниновский,district,Северный,karen07/moscow-geo
+rel_445281,relation,445281,Савёловский район,Савёловский,district,Северный,karen07/moscow-geo
+rel_445280,relation,445280,район Сокол,Сокол,district,Северный,karen07/moscow-geo
+rel_445276,relation,445276,Тимирязевский район,Тимирязевский,district,Северный,karen07/moscow-geo
+rel_445274,relation,445274,район Ховрино,Ховрино,district,Северный,karen07/moscow-geo
+rel_445299,relation,445299,Хорошёвский район,Хорошёвский,district,Северный,karen07/moscow-geo
+rel_1250526,relation,1250526,Алексеевский район,Алексеевский,district,Северо-Восточный,karen07/moscow-geo
+rel_446083,relation,446083,Алтуфьевский район,Алтуфьевский,district,Северо-Восточный,karen07/moscow-geo
+rel_1252465,relation,1252465,Бабушкинский район,Бабушкинский,district,Северо-Восточный,karen07/moscow-geo
+rel_446085,relation,446085,район Бибирево,Бибирево,district,Северо-Восточный,karen07/moscow-geo
+rel_1252424,relation,1252424,Бутырский район,Бутырский,district,Северо-Восточный,karen07/moscow-geo
+rel_446084,relation,446084,район Лианозово,Лианозово,district,Северо-Восточный,karen07/moscow-geo
+rel_1252448,relation,1252448,Лосиноостровский район,Лосиноостровский,district,Северо-Восточный,karen07/moscow-geo
+rel_1250724,relation,1250724,район Марфино,Марфино,district,Северо-Восточный,karen07/moscow-geo
+rel_1252407,relation,1252407,район Марьина Роща,Марьина Роща,district,Северо-Восточный,karen07/moscow-geo
+rel_1250619,relation,1250619,Останкинский район,Останкинский,district,Северо-Восточный,karen07/moscow-geo
+rel_445282,relation,445282,район Отрадное,Отрадное,district,Северо-Восточный,karen07/moscow-geo
+rel_446272,relation,446272,район Ростокино,Ростокино,district,Северо-Восточный,karen07/moscow-geo
+rel_1250618,relation,1250618,район Свиблово,Свиблово,district,Северо-Восточный,karen07/moscow-geo
+rel_446086,relation,446086,район Северное Медведково,Северное Медведково,district,Северо-Восточный,karen07/moscow-geo
+rel_445284,relation,445284,район Северный,Северный,district,Северо-Восточный,karen07/moscow-geo
+rel_446087,relation,446087,район Южное Медведково,Южное Медведково,district,Северо-Восточный,karen07/moscow-geo
+rel_446271,relation,446271,Ярославский район,Ярославский,district,Северо-Восточный,karen07/moscow-geo
+rel_1319060,relation,1319060,район Богородское,Богородское,district,Восточный,karen07/moscow-geo
+rel_574667,relation,574667,район Вешняки,Вешняки,district,Восточный,karen07/moscow-geo
+rel_1255704,relation,1255704,район Восточное Измайлово,Восточное Измайлово,district,Восточный,karen07/moscow-geo
+rel_1255775,relation,1255775,район Восточный,Восточный,district,Восточный,karen07/moscow-geo
+rel_1319142,relation,1319142,район Гольяново,Гольяново,district,Восточный,karen07/moscow-geo
+rel_1319263,relation,1319263,район Ивановское,Ивановское,district,Восточный,karen07/moscow-geo
+rel_1319245,relation,1319245,район Измайлово,Измайлово,district,Восточный,karen07/moscow-geo
+rel_1255576,relation,1255576,район Косино-Ухтомский,Косино-Ухтомский,district,Восточный,karen07/moscow-geo
+rel_1319078,relation,1319078,район Метрогородок,Метрогородок,district,Восточный,karen07/moscow-geo
+rel_1298976,relation,1298976,район Новогиреево,Новогиреево,district,Восточный,karen07/moscow-geo
+rel_1255602,relation,1255602,район Новокосино,Новокосино,district,Восточный,karen07/moscow-geo
+rel_1299013,relation,1299013,район Перово,Перово,district,Восточный,karen07/moscow-geo
+rel_1299106,relation,1299106,район Преображенское,Преображенское,district,Восточный,karen07/moscow-geo
+rel_1255680,relation,1255680,район Северное Измайлово,Северное Измайлово,district,Восточный,karen07/moscow-geo
+rel_1299031,relation,1299031,район Соколиная Гора,Соколиная Гора,district,Восточный,karen07/moscow-geo
+rel_364551,relation,364551,район Сокольники,Сокольники,district,Восточный,karen07/moscow-geo
+rel_548619,relation,548619,район Выхино-Жулебино,Выхино-Жулебино,district,Юго-Восточный,karen07/moscow-geo
+rel_455208,relation,455208,район Капотня,Капотня,district,Юго-Восточный,karen07/moscow-geo
+rel_444812,relation,444812,район Кузьминки,Кузьминки,district,Юго-Восточный,karen07/moscow-geo
+rel_1278064,relation,1278064,район Лефортово,Лефортово,district,Юго-Восточный,karen07/moscow-geo
+rel_455203,relation,455203,район Люблино,Люблино,district,Юго-Восточный,karen07/moscow-geo
+rel_455222,relation,455222,район Марьино,Марьино,district,Юго-Восточный,karen07/moscow-geo
+rel_1255577,relation,1255577,район Некрасовка,Некрасовка,district,Юго-Восточный,karen07/moscow-geo
+rel_1278046,relation,1278046,Нижегородский район,Нижегородский,district,Юго-Восточный,karen07/moscow-geo
+rel_455451,relation,455451,район Печатники,Печатники,district,Юго-Восточный,karen07/moscow-geo
+rel_1255563,relation,1255563,Рязанский район,Рязанский,district,Юго-Восточный,karen07/moscow-geo
+rel_455184,relation,455184,район Текстильщики,Текстильщики,district,Юго-Восточный,karen07/moscow-geo
+rel_1278096,relation,1278096,Южнопортовый район,Южнопортовый,district,Юго-Восточный,karen07/moscow-geo
+rel_950639,relation,950639,район Бирюлёво Восточное,Бирюлёво Восточное,district,Южный,karen07/moscow-geo
+rel_950658,relation,950658,район Бирюлёво Западное,Бирюлёво Западное,district,Южный,karen07/moscow-geo
+rel_531287,relation,531287,район Братеево,Братеево,district,Южный,karen07/moscow-geo
+rel_1281209,relation,1281209,Даниловский район,Даниловский,district,Южный,karen07/moscow-geo
+rel_444908,relation,444908,Донской район,Донской,district,Южный,karen07/moscow-geo
+rel_531264,relation,531264,район Зябликово,Зябликово,district,Южный,karen07/moscow-geo
+rel_455528,relation,455528,район Москворечье-Сабурово,Москворечье-Сабурово,district,Южный,karen07/moscow-geo
+rel_535655,relation,535655,район Нагатино-Садовники,Нагатино-Садовники,district,Южный,karen07/moscow-geo
+rel_455460,relation,455460,район Нагатинский Затон,Нагатинский Затон,district,Южный,karen07/moscow-geo
+rel_535662,relation,535662,Нагорный район,Нагорный,district,Южный,karen07/moscow-geo
+rel_455539,relation,455539,район Орехово-Борисово Северное,Орехово-Борисово Северное,district,Южный,karen07/moscow-geo
+rel_456807,relation,456807,Орехово-Борисово Южное,Орехово-Борисово Южное,district,Южный,karen07/moscow-geo
+rel_950641,relation,950641,район Царицыно,Царицыно,district,Южный,karen07/moscow-geo
+rel_535680,relation,535680,район Чертаново Северное,Чертаново Северное,district,Южный,karen07/moscow-geo
+rel_951305,relation,951305,район Чертаново Центральное,Чертаново Центральное,district,Южный,karen07/moscow-geo
+rel_950664,relation,950664,район Чертаново Южное,Чертаново Южное,district,Южный,karen07/moscow-geo
+rel_1281220,relation,1281220,Академический район,Академический,district,Юго-Западный,karen07/moscow-geo
+rel_1281648,relation,1281648,Гагаринский район,Гагаринский,district,Юго-Западный,karen07/moscow-geo
+rel_1292286,relation,1292286,район Зюзино,Зюзино,district,Юго-Западный,karen07/moscow-geo
+rel_952191,relation,952191,район Коньково,Коньково,district,Юго-Западный,karen07/moscow-geo
+rel_1292211,relation,1292211,район Котловка,Котловка,district,Юго-Западный,karen07/moscow-geo
+rel_1281702,relation,1281702,Ломоносовский район,Ломоносовский,district,Юго-Западный,karen07/moscow-geo
+rel_1292499,relation,1292499,Обручевский район,Обручевский,district,Юго-Западный,karen07/moscow-geo
+rel_1257455,relation,1257455,район Северное Бутово,Северное Бутово,district,Юго-Западный,karen07/moscow-geo
+rel_951336,relation,951336,район Тёплый Стан,Тёплый Стан,district,Юго-Западный,karen07/moscow-geo
+rel_1281263,relation,1281263,район Черёмушки,Черёмушки,district,Юго-Западный,karen07/moscow-geo
+rel_1257403,relation,1257403,район Южное Бутово,Южное Бутово,district,Юго-Западный,karen07/moscow-geo
+rel_951334,relation,951334,район Ясенево,Ясенево,district,Юго-Западный,karen07/moscow-geo
+rel_446114,relation,446114,район Дорогомилово,Дорогомилово,district,Западный,karen07/moscow-geo
+rel_240229,relation,240229,район Крылатское,Крылатское,district,Западный,karen07/moscow-geo
+rel_226927,relation,226927,район Кунцево,Кунцево,district,Западный,karen07/moscow-geo
+rel_1257472,relation,1257472,Можайский район,Можайский,district,Западный,karen07/moscow-geo
+rel_446117,relation,446117,Ново-Переделкино,Ново-Переделкино,district,Западный,karen07/moscow-geo
+rel_1292749,relation,1292749,район Очаково-Матвеевское,Очаково-Матвеевское,district,Западный,karen07/moscow-geo
+rel_1292679,relation,1292679,район Проспект Вернадского,Проспект Вернадского,district,Западный,karen07/moscow-geo
+rel_446115,relation,446115,район Раменки,Раменки,district,Западный,karen07/moscow-geo
+rel_446116,relation,446116,район Солнцево,Солнцево,district,Западный,karen07/moscow-geo
+rel_1292731,relation,1292731,Тропарёво-Никулино,Тропарёво-Никулино,district,Западный,karen07/moscow-geo
+rel_446111,relation,446111,район Фили-Давыдково,Фили-Давыдково,district,Западный,karen07/moscow-geo
+rel_446112,relation,446112,район Филёвский Парк,Филёвский Парк,district,Западный,karen07/moscow-geo
+rel_442741,relation,442741,район Куркино,Куркино,district,Северо-Западный,karen07/moscow-geo
+rel_442733,relation,442733,район Митино,Митино,district,Северо-Западный,karen07/moscow-geo
+rel_446081,relation,446081,район Покровское-Стрешнево,Покровское-Стрешнево,district,Северо-Западный,karen07/moscow-geo
+rel_445279,relation,445279,район Северное Тушино,Северное Тушино,district,Северо-Западный,karen07/moscow-geo
+rel_434560,relation,434560,район Строгино,Строгино,district,Северо-Западный,karen07/moscow-geo
+rel_428431,relation,428431,район Хорошёво-Мнёвники,Хорошёво-Мнёвники,district,Северо-Западный,karen07/moscow-geo
+rel_431464,relation,431464,район Щукино,Щукино,district,Северо-Западный,karen07/moscow-geo
+rel_446080,relation,446080,район Южное Тушино,Южное Тушино,district,Северо-Западный,karen07/moscow-geo
+rel_1320371,relation,1320371,район Крюково,Крюково,district,Зеленоградский,nominatim/osm
+rel_1320566,relation,1320566,район Матушкино,Матушкино,district,Зеленоградский,nominatim/osm
+rel_1320570,relation,1320570,район Савёлки,Савёлки,district,Зеленоградский,nominatim/osm
+rel_1320510,relation,1320510,район Силино,Силино,district,Зеленоградский,nominatim/osm
+rel_1320424,relation,1320424,район Старое Крюково,Старое Крюково,district,Зеленоградский,nominatim/osm
+rel_380708,relation,380708,район Внуково,Внуково,district,Новомосковский,nominatim/osm
+rel_380704,relation,380704,район Коммунарка,Коммунарка,district,Новомосковский,nominatim/osm
+rel_380705,relation,380705,Филимонковский район,Филимонковский,district,Новомосковский,nominatim/osm
+rel_1703095,relation,1703095,район Щербинка,Щербинка,district,Новомосковский,nominatim/osm
+rel_1693596,relation,1693596,район Бекасово,Бекасово,district,Троицкий,nominatim/osm
+rel_2092922,relation,2092922,район Вороново,Вороново,district,Троицкий,nominatim/osm
+rel_2092925,relation,2092925,район Краснопахорский,Краснопахорский,district,Троицкий,nominatim/osm
+rel_1703093,relation,1703093,район Троицк,Троицк,district,Троицкий,nominatim/osm

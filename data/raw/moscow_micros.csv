@@ -1,0 +1,29 @@
+id,osmType,osmId,nameRaw,name,category,okrug,source
+rel_7264191,relation,7264191,СНТ «Речник»,,excluded,,nominatim/osm
+rel_14309893,relation,14309893,Микрорайон Новая Трёхгорка,,excluded,,nominatim/osm
+rel_5511887,relation,5511887,СНТ «Дары Природы»,,excluded,,nominatim/osm
+rel_12549858,relation,12549858,ТСЖ «Вик»,,excluded,,nominatim/osm
+way_169672234,way,169672234,ТСЖ «Приполярное»,,excluded,,nominatim/osm
+rel_11173543,relation,11173543,Коттеджный посёлок,,excluded,,nominatim/osm
+rel_12769223,relation,12769223,Жилой комплекс «ЗИЛАРТ»,,residential_complex,,nominatim/osm
+rel_7186935,relation,7186935,Жилой комплекс «Алые Паруса»,,residential_complex,,nominatim/osm
+rel_7090386,relation,7090386,Жилой комплекс «Capital Towers»,,residential_complex,,nominatim/osm
+rel_14466395,relation,14466395,Жилой комплекс «Wellton Park»,,residential_complex,,nominatim/osm
+rel_15686450,relation,15686450,Жилой комплекс «Румянцево-Парк»,,residential_complex,,nominatim/osm
+rel_13986398,relation,13986398,Жилой комплекс «Изумрудные холмы»,,residential_complex,,nominatim/osm
+rel_4203267,relation,4203267,9-й квартал Новых Черёмушек,,micro,,nominatim/osm
+rel_14530497,relation,14530497,Квартал Достоинство,,micro,,nominatim/osm
+rel_11898852,relation,11898852,Квартал «Искра-Парк»,,micro,,nominatim/osm
+rel_14182071,relation,14182071,Жилой квартал «Фили Сити»,,residential_complex,,nominatim/osm
+rel_14615493,relation,14615493,Жилой квартал «Парк Легенд»,,residential_complex,,nominatim/osm
+rel_13725622,relation,13725622,Кожухово,,micro,,nominatim/osm
+rel_3105246,relation,3105246,микрорайон Северное Чертаново,,micro,,nominatim/osm
+rel_14034809,relation,14034809,2-й микрорайон Северного,,micro,,nominatim/osm
+rel_12728771,relation,12728771,Микрорайон 7В Северного,,micro,,nominatim/osm
+way_944218568,way,944218568,Микрорайон 7Б Северного,,micro,,nominatim/osm
+way_120412368,way,120412368,9-й микрорайон Северного,,micro,,nominatim/osm
+way_625737374,way,625737374,Микрорайон 7А Северного,,micro,,nominatim/osm
+node_4379061181,node,4379061181,Лужники,,point,,nominatim/osm
+node_4254266964,node,4254266964,квартал 538,,point,,nominatim/osm
+node_2331513033,node,2331513033,Лужники,,point,,nominatim/osm
+rel_1275551,relation,1275551,район Пресненский,,excluded,,nominatim/osm

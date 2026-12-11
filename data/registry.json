@@ -1,0 +1,28 @@
+{
+  "rel_1257484": {
+    "dataHash": "sha1:7f8ca77fc16bf2577a27bb4a75a05535ab742960",
+    "name": "Арбат",
+    "propsFile": "data/props/rel_1257484.json",
+    "renders": [
+      {
+        "dataHash": "sha1:7f8ca77fc16bf2577a27bb4a75a05535ab742960",
+        "file": "output/arbat_v1.mp4",
+        "renderedAt": "2026-12-11T07:24:00Z",
+        "version": 1
+      }
+    ]
+  },
+  "rel_1257786": {
+    "dataHash": "sha1:14275333609b9a4818bff717a7e5d2b4924d9536",
+    "name": "Тверской",
+    "propsFile": "data/props/rel_1257786.json",
+    "renders": [
+      {
+        "dataHash": "sha1:14275333609b9a4818bff717a7e5d2b4924d9536",
+        "file": "output/tverskoy_v1.mp4",
+        "renderedAt": "2026-12-11T07:17:54Z",
+        "version": 1
+      }
+    ]
+  }
+}
