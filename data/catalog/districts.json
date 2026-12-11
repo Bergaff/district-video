@@ -1,6 +1,6 @@
 {
   "count": 132,
-  "generatedAt": "2026-12-11T07:25:54Z",
+  "generatedAt": "2026-12-11T07:27:21Z",
   "items": [
     {
       "category": "district",
@@ -290,9 +290,9 @@
       "hasPolygon": true,
       "id": "rel_1257484",
       "lastRender": {
-        "file": "output/arbat_v1.mp4",
-        "renderedAt": "2026-12-11T07:24:00Z",
-        "version": 1
+        "file": "output/arbat_v2.mp4",
+        "renderedAt": "2026-12-11T07:27:21Z",
+        "version": 2
       },
       "name": "Арбат",
       "nameRaw": "район Арбат",
@@ -301,7 +301,7 @@
       "osmType": "relation",
       "pointsCount": 128,
       "propsFile": "data/props/rel_1257484.json",
-      "propsHash": "sha1:7f8ca77fc16bf2577a27bb4a75a05535ab742960",
+      "propsHash": "sha1:83c3fd41fa33087b8ede90441d1035b8fc3c17ad",
       "simplified": false,
       "slug": "arbat",
       "source": "data/raw/moscow_admin.csv",

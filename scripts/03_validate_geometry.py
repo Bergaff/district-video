@@ -124,25 +124,33 @@ def validate_item(item: dict, prepared_boundary, max_points: int) -> dict:
         }
 
     new_geometry = geo.geom_to_geojson_geometry(simplified_geom)
+    geometry_unchanged = new_geometry == feature.get("geometry")
     points_count = geo.count_points(simplified_geom)
     bbox = geo.bbox_of(simplified_geom)
     center = geo.centroid_lonlat(simplified_geom)
     area = geo.geojson_area_km2(simplified_geom)
 
-    feature["geometry"] = new_geometry
-    feature["properties"].update(
-        {
-            "hasPolygon": True,
-            "simplified": was_simplified,
-            "pointsCount": points_count,
-            "pointsBeforeSimplify": geo.count_points(geom),
-            "bbox": bbox,
-            "center": center,
-            "areaKm2": area,
-            "validatedAt": now_iso(),
-        }
-    )
-    write_json_compact(path, data)
+    updated_props = {
+        "hasPolygon": True,
+        "simplified": was_simplified,
+        "pointsCount": points_count,
+        "pointsBeforeSimplify": geo.count_points(geom),
+        "bbox": bbox,
+        "center": center,
+        "areaKm2": area,
+    }
+    # Пишем файл, только если поменялась геометрия или свойства (validatedAt
+    # не считаем: иначе повторный прогон даёт пустой дифф в git).
+    props_changed = any(feature["properties"].get(k) != v for k, v in updated_props.items())
+    if geometry_unchanged and not props_changed:
+        write_needed = False
+    else:
+        write_needed = True
+    if write_needed:
+        feature["geometry"] = new_geometry
+        feature["properties"].update(updated_props)
+        feature["properties"]["validatedAt"] = now_iso()
+        write_json_compact(path, data)
 
     status = "geometry_ok"
     reason = None

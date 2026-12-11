@@ -1,6 +1,6 @@
 {
   "rel_1257484": {
-    "dataHash": "sha1:7f8ca77fc16bf2577a27bb4a75a05535ab742960",
+    "dataHash": "sha1:83c3fd41fa33087b8ede90441d1035b8fc3c17ad",
     "name": "Арбат",
     "propsFile": "data/props/rel_1257484.json",
     "renders": [
@@ -9,6 +9,12 @@
         "file": "output/arbat_v1.mp4",
         "renderedAt": "2026-12-11T07:24:00Z",
         "version": 1
+      },
+      {
+        "dataHash": "sha1:83c3fd41fa33087b8ede90441d1035b8fc3c17ad",
+        "file": "output/arbat_v2.mp4",
+        "renderedAt": "2026-12-11T07:27:17Z",
+        "version": 2
       }
     ]
   },

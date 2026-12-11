@@ -70,7 +70,12 @@ def register_render(
     record["dataHash"] = data_hash
     if props_file:
         record["propsFile"] = props_file
-    record.setdefault("renders", []).append(
+    renders_list = record.setdefault("renders", [])
+    # Повторная регистрация того же файла с тем же hash — не плодим дубли.
+    for render in renders_list:
+        if render.get("file") == file and render.get("dataHash") == data_hash:
+            return record
+    renders_list.append(
         {
             "file": file,
             "renderedAt": rendered_at,
