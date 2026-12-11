@@ -1,4 +1,17 @@
 {
+  "rel_1255987": {
+    "dataHash": "sha1:ace5010a1d517616034bc2e790f6c99b9b6d7755",
+    "name": "Хамовники",
+    "propsFile": "data/props/rel_1255987.json",
+    "renders": [
+      {
+        "dataHash": "sha1:ace5010a1d517616034bc2e790f6c99b9b6d7755",
+        "file": "output/khamovniki_v1.mp4",
+        "renderedAt": "2026-12-11T07:34:04Z",
+        "version": 1
+      }
+    ]
+  },
   "rel_1257484": {
     "dataHash": "sha1:83c3fd41fa33087b8ede90441d1035b8fc3c17ad",
     "name": "Арбат",

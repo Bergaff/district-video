@@ -1,6 +1,6 @@
 {
   "count": 132,
-  "generatedAt": "2026-12-11T07:27:21Z",
+  "generatedAt": "2026-12-11T07:34:04Z",
   "items": [
     {
       "category": "district",
@@ -211,16 +211,23 @@
       "geometrySource": "snapshot(osm-dump)",
       "hasPolygon": true,
       "id": "rel_1255987",
+      "lastRender": {
+        "file": "output/khamovniki_v1.mp4",
+        "renderedAt": "2026-12-11T07:34:04Z",
+        "version": 1
+      },
       "name": "Хамовники",
       "nameRaw": "район Хамовники",
       "okrug": "Центральный",
       "osmId": 1255987,
       "osmType": "relation",
       "pointsCount": 207,
+      "propsFile": "data/props/rel_1255987.json",
+      "propsHash": "sha1:ace5010a1d517616034bc2e790f6c99b9b6d7755",
       "simplified": false,
       "slug": "khamovniki",
       "source": "data/raw/moscow_admin.csv",
-      "status": "geometry_ok",
+      "status": "rendered",
       "statusReason": null,
       "updatedAt": "2026-12-11T07:21:50Z"
     },
