@@ -1,6 +1,6 @@
 {
   "count": 132,
-  "generatedAt": "2026-12-11T08:16:46Z",
+  "generatedAt": "2026-12-16T17:50:53Z",
   "items": [
     {
       "areaKm2": 5.173,
@@ -225,134 +225,324 @@
       "updatedAt": "2026-12-11T07:59:22Z"
     },
     {
+      "areaKm2": 5.358,
+      "bbox": [
+        37.675111,
+        55.861563,
+        37.719707,
+        55.8952
+      ],
       "category": "district",
+      "center": [
+        37.693898,
+        55.878173
+      ],
+      "geometryFile": "data/geo/rel_1252448.geojson",
+      "geometrySource": "snapshot(osm-dump)",
+      "hasPolygon": true,
       "id": "rel_1252448",
       "name": "Лосиноостровский",
       "nameRaw": "Лосиноостровский район",
       "okrug": "Северо-Восточный",
       "osmId": 1252448,
       "osmType": "relation",
+      "pointsCount": 163,
+      "propsFile": "data/props/rel_1252448.json",
+      "propsHash": "sha1:86f359f01093e41baf0f412779f64757770d30b6",
+      "simplified": false,
       "slug": "losinoostrovskiy",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending",
-      "statusReason": "геометрия ещё не скачана (запустите 02)"
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-16T17:50:50Z"
     },
     {
+      "areaKm2": 4.924,
+      "bbox": [
+        37.641722,
+        55.850425,
+        37.683492,
+        55.883854
+      ],
       "category": "district",
+      "center": [
+        37.663002,
+        55.867217
+      ],
+      "geometryFile": "data/geo/rel_1252465.geojson",
+      "geometrySource": "snapshot(osm-dump)",
+      "hasPolygon": true,
       "id": "rel_1252465",
       "name": "Бабушкинский",
       "nameRaw": "Бабушкинский район",
       "okrug": "Северо-Восточный",
       "osmId": 1252465,
       "osmType": "relation",
+      "pointsCount": 167,
+      "propsFile": "data/props/rel_1252465.json",
+      "propsHash": "sha1:57c85e2b27e32cda8d2270c37b0e9fcf590800f8",
+      "simplified": true,
       "slug": "babushkinskiy",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending",
-      "statusReason": "геометрия ещё не скачана (запустите 02)"
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-16T17:50:50Z"
     },
     {
+      "areaKm2": 6.379,
+      "bbox": [
+        37.735658,
+        55.707374,
+        37.799118,
+        55.734154
+      ],
       "category": "district",
+      "center": [
+        37.770665,
+        55.720703
+      ],
+      "geometryFile": "data/geo/rel_1255563.geojson",
+      "geometrySource": "snapshot(osm-dump)",
+      "hasPolygon": true,
       "id": "rel_1255563",
       "name": "Рязанский",
       "nameRaw": "Рязанский район",
       "okrug": "Юго-Восточный",
       "osmId": 1255563,
       "osmType": "relation",
+      "pointsCount": 127,
+      "propsFile": "data/props/rel_1255563.json",
+      "propsHash": "sha1:ee7df1d68ab8b30adbf05816664423af8ace0727",
+      "simplified": true,
       "slug": "ryazanskiy",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending",
-      "statusReason": "геометрия ещё не скачана (запустите 02)"
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-16T17:50:50Z"
     },
     {
+      "areaKm2": 15.278,
+      "bbox": [
+        37.836024,
+        55.695298,
+        37.94565,
+        55.73256
+      ],
       "category": "district",
+      "center": [
+        37.88208,
+        55.713562
+      ],
+      "geometryFile": "data/geo/rel_1255576.geojson",
+      "geometrySource": "snapshot(osm-dump)",
+      "hasPolygon": true,
       "id": "rel_1255576",
       "name": "Косино-Ухтомский",
       "nameRaw": "район Косино-Ухтомский",
       "okrug": "Восточный",
       "osmId": 1255576,
       "osmType": "relation",
+      "pointsCount": 226,
+      "propsFile": "data/props/rel_1255576.json",
+      "propsHash": "sha1:69ac56ac681e473a1ce7f955f1e80a746225b94f",
+      "simplified": false,
       "slug": "kosino-ukhtomskiy",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending",
-      "statusReason": "геометрия ещё не скачана (запустите 02)"
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-16T17:50:50Z"
     },
     {
+      "areaKm2": 11.282,
+      "bbox": [
+        37.906128,
+        55.673656,
+        37.967428,
+        55.720872
+      ],
       "category": "district",
+      "center": [
+        37.942268,
+        55.697349
+      ],
+      "geometryFile": "data/geo/rel_1255577.geojson",
+      "geometrySource": "snapshot(osm-dump)",
+      "hasPolygon": true,
       "id": "rel_1255577",
       "name": "Некрасовка",
       "nameRaw": "район Некрасовка",
       "okrug": "Юго-Восточный",
       "osmId": 1255577,
       "osmType": "relation",
+      "pointsCount": 232,
+      "propsFile": "data/props/rel_1255577.json",
+      "propsHash": "sha1:8fb778696008c3ea537b0a785cba7df57cdc707a",
+      "simplified": false,
       "slug": "nekrasovka",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending",
-      "statusReason": "геометрия ещё не скачана (запустите 02)"
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-16T17:50:50Z"
     },
     {
+      "areaKm2": 3.768,
+      "bbox": [
+        37.840416,
+        55.730487,
+        37.890953,
+        55.74934
+      ],
       "category": "district",
+      "center": [
+        37.86031,
+        55.739857
+      ],
+      "geometryFile": "data/geo/rel_1255602.geojson",
+      "geometrySource": "snapshot(osm-dump)",
+      "hasPolygon": true,
       "id": "rel_1255602",
       "name": "Новокосино",
       "nameRaw": "район Новокосино",
       "okrug": "Восточный",
       "osmId": 1255602,
       "osmType": "relation",
+      "pointsCount": 82,
+      "propsFile": "data/props/rel_1255602.json",
+      "propsHash": "sha1:54c7e34a5ba664ab6ef07a8692694575f84cbf85",
+      "simplified": false,
       "slug": "novokosino",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending",
-      "statusReason": "геометрия ещё не скачана (запустите 02)"
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-16T17:50:50Z"
     },
     {
+      "areaKm2": 4.157,
+      "bbox": [
+        37.750848,
+        55.802138,
+        37.843762,
+        55.814972
+      ],
       "category": "district",
+      "center": [
+        37.807905,
+        55.808611
+      ],
+      "geometryFile": "data/geo/rel_1255680.geojson",
+      "geometrySource": "snapshot(osm-dump)",
+      "hasPolygon": true,
       "id": "rel_1255680",
       "name": "Северное Измайлово",
       "nameRaw": "район Северное Измайлово",
       "okrug": "Восточный",
       "osmId": 1255680,
       "osmType": "relation",
+      "pointsCount": 142,
+      "propsFile": "data/props/rel_1255680.json",
+      "propsHash": "sha1:a4b88d6be4d9a84a00ffb788e9119f429ea467d9",
+      "simplified": false,
       "slug": "severnoe-izmaylovo",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending",
-      "statusReason": "геометрия ещё не скачана (запустите 02)"
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-16T17:50:50Z"
     },
     {
+      "areaKm2": 3.808,
+      "bbox": [
+        37.799433,
+        55.787654,
+        37.842025,
+        55.803686
+      ],
       "category": "district",
+      "center": [
+        37.82337,
+        55.795664
+      ],
+      "geometryFile": "data/geo/rel_1255704.geojson",
+      "geometrySource": "snapshot(osm-dump)",
+      "hasPolygon": true,
       "id": "rel_1255704",
       "name": "Восточное Измайлово",
       "nameRaw": "район Восточное Измайлово",
       "okrug": "Восточный",
       "osmId": 1255704,
       "osmType": "relation",
+      "pointsCount": 165,
+      "propsFile": "data/props/rel_1255704.json",
+      "propsHash": "sha1:0b87a98892723b2780b9f2c289942f3c1b7a4565",
+      "simplified": false,
       "slug": "vostochnoe-izmaylovo",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending",
-      "statusReason": "геометрия ещё не скачана (запустите 02)"
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-16T17:50:50Z"
     },
     {
+      "areaKm2": 3.345,
+      "bbox": [
+        37.790034,
+        55.804208,
+        37.899336,
+        56.009703
+      ],
       "category": "district",
+      "center": [
+        37.862586,
+        55.81337
+      ],
+      "geometryFile": "data/geo/rel_1255775.geojson",
+      "geometrySource": "snapshot(osm-dump)",
+      "hasPolygon": true,
       "id": "rel_1255775",
       "name": "Восточный",
       "nameRaw": "район Восточный",
       "okrug": "Восточный",
       "osmId": 1255775,
       "osmType": "relation",
+      "pointsCount": 153,
+      "propsFile": "data/props/rel_1255775.json",
+      "propsHash": "sha1:4bc5ccebe0908fd2171573fd058c5bb2dd33b36b",
+      "simplified": false,
       "slug": "vostochnyy",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending",
-      "statusReason": "геометрия ещё не скачана (запустите 02)"
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-16T17:50:50Z"
     },
     {
+      "areaKm2": 4.275,
+      "bbox": [
+        37.615077,
+        55.720289,
+        37.654211,
+        55.749217
+      ],
       "category": "district",
+      "center": [
+        37.636268,
+        55.734691
+      ],
+      "geometryFile": "data/geo/rel_1255942.geojson",
+      "geometrySource": "snapshot(osm-dump)",
+      "hasPolygon": true,
       "id": "rel_1255942",
       "name": "Замоскворечье",
       "nameRaw": "район Замоскворечье",
       "okrug": "Центральный",
       "osmId": 1255942,
       "osmType": "relation",
+      "pointsCount": 125,
+      "propsFile": "data/props/rel_1255942.json",
+      "propsHash": "sha1:bc9820ebe9c736dd88cb81ec3af02ecbaa7dcede",
+      "simplified": true,
       "slug": "zamoskvoreche",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending",
-      "statusReason": "геометрия ещё не скачана (запустите 02)"
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-16T17:50:50Z"
     },
     {
       "areaKm2": 10.051,
@@ -392,56 +582,132 @@
       "updatedAt": "2026-12-11T07:21:50Z"
     },
     {
+      "areaKm2": 4.982,
+      "bbox": [
+        37.628352,
+        55.759829,
+        37.688267,
+        55.793011
+      ],
       "category": "district",
+      "center": [
+        37.655501,
+        55.776425
+      ],
+      "geometryFile": "data/geo/rel_1257218.geojson",
+      "geometrySource": "snapshot(osm-dump)",
+      "hasPolygon": true,
       "id": "rel_1257218",
       "name": "Красносельский",
       "nameRaw": "Красносельский район",
       "okrug": "Центральный",
       "osmId": 1257218,
       "osmType": "relation",
+      "pointsCount": 148,
+      "propsFile": "data/props/rel_1257218.json",
+      "propsHash": "sha1:f528753b20a8df62f23f94524e19411fb3339bd8",
+      "simplified": true,
       "slug": "krasnoselskiy",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending",
-      "statusReason": "геометрия ещё не скачана (запустите 02)"
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-16T17:50:50Z"
     },
     {
+      "areaKm2": 18.335,
+      "bbox": [
+        37.47019,
+        55.516684,
+        37.589303,
+        55.560406
+      ],
       "category": "district",
+      "center": [
+        37.532536,
+        55.538697
+      ],
+      "geometryFile": "data/geo/rel_1257403.geojson",
+      "geometrySource": "snapshot(osm-dump)",
+      "hasPolygon": true,
       "id": "rel_1257403",
       "name": "Южное Бутово",
       "nameRaw": "район Южное Бутово",
       "okrug": "Юго-Западный",
       "osmId": 1257403,
       "osmType": "relation",
+      "pointsCount": 230,
+      "propsFile": "data/props/rel_1257403.json",
+      "propsHash": "sha1:51ac0412e095be543ceee9fa0f7e6ed8b4a542ad",
+      "simplified": true,
       "slug": "yuzhnoe-butovo",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending",
-      "statusReason": "геометрия ещё не скачана (запустите 02)"
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-16T17:50:50Z"
     },
     {
+      "areaKm2": 8.883,
+      "bbox": [
+        37.536846,
+        55.549109,
+        37.603577,
+        55.586994
+      ],
       "category": "district",
+      "center": [
+        37.574332,
+        55.568102
+      ],
+      "geometryFile": "data/geo/rel_1257455.geojson",
+      "geometrySource": "snapshot(osm-dump)",
+      "hasPolygon": true,
       "id": "rel_1257455",
       "name": "Северное Бутово",
       "nameRaw": "район Северное Бутово",
       "okrug": "Юго-Западный",
       "osmId": 1257455,
       "osmType": "relation",
+      "pointsCount": 195,
+      "propsFile": "data/props/rel_1257455.json",
+      "propsHash": "sha1:0656eafb040a98ca2f874f50ecf0b80bb2e48a3b",
+      "simplified": true,
       "slug": "severnoe-butovo",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending",
-      "statusReason": "геометрия ещё не скачана (запустите 02)"
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-16T17:50:50Z"
     },
     {
+      "areaKm2": 16.94,
+      "bbox": [
+        37.326228,
+        55.676299,
+        37.454962,
+        55.729921
+      ],
       "category": "district",
+      "center": [
+        37.396961,
+        55.703111
+      ],
+      "geometryFile": "data/geo/rel_1257472.geojson",
+      "geometrySource": "snapshot(osm-dump)",
+      "hasPolygon": true,
       "id": "rel_1257472",
       "name": "Можайский",
       "nameRaw": "Можайский район",
       "okrug": "Западный",
       "osmId": 1257472,
       "osmType": "relation",
+      "pointsCount": 248,
+      "propsFile": "data/props/rel_1257472.json",
+      "propsHash": "sha1:35bcd9a08f56a820ec9af36fd8d8af2f212ce4cc",
+      "simplified": true,
       "slug": "mozhayskiy",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending",
-      "statusReason": "геометрия ещё не скачана (запустите 02)"
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-16T17:50:51Z"
     },
     {
       "areaKm2": 2.078,
@@ -526,1421 +792,3492 @@
       "updatedAt": "2026-12-11T07:21:50Z"
     },
     {
+      "areaKm2": 11.616,
+      "bbox": [
+        37.51393,
+        55.744396,
+        37.60976,
+        55.775521
+      ],
       "category": "district",
+      "center": [
+        37.566242,
+        55.760022
+      ],
+      "geometryFile": "data/geo/rel_1275551.geojson",
+      "geometrySource": "snapshot(osm-dump)",
+      "hasPolygon": true,
       "id": "rel_1275551",
       "name": "Пресненский",
       "nameRaw": "Пресненский район",
       "okrug": "Центральный",
       "osmId": 1275551,
       "osmType": "relation",
+      "pointsCount": 149,
+      "propsFile": "data/props/rel_1275551.json",
+      "propsHash": "sha1:2242aadb256a8a3740c9038f569bf11ae3ccaae6",
+      "simplified": true,
       "slug": "presnenskiy",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending",
-      "statusReason": "геометрия ещё не скачана (запустите 02)"
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-16T17:50:51Z"
     },
     {
+      "areaKm2": 8.073,
+      "bbox": [
+        37.632075,
+        55.725825,
+        37.699835,
+        55.754768
+      ],
       "category": "district",
+      "center": [
+        37.671427,
+        55.74019
+      ],
+      "geometryFile": "data/geo/rel_1275608.geojson",
+      "geometrySource": "snapshot(osm-dump)",
+      "hasPolygon": true,
       "id": "rel_1275608",
       "name": "Таганский",
       "nameRaw": "Таганский район",
       "okrug": "Центральный",
       "osmId": 1275608,
       "osmType": "relation",
+      "pointsCount": 155,
+      "propsFile": "data/props/rel_1275608.json",
+      "propsHash": "sha1:8583e87aa3180e2ce02dbdcc8317590b920c3837",
+      "simplified": true,
       "slug": "taganskiy",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending",
-      "statusReason": "геометрия ещё не скачана (запустите 02)"
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-16T17:50:51Z"
     },
     {
+      "areaKm2": 4.79,
+      "bbox": [
+        37.577608,
+        55.710993,
+        37.626385,
+        55.749085
+      ],
       "category": "district",
+      "center": [
+        37.609783,
+        55.730046
+      ],
+      "geometryFile": "data/geo/rel_1275627.geojson",
+      "geometrySource": "snapshot(osm-dump)",
+      "hasPolygon": true,
       "id": "rel_1275627",
       "name": "Якиманка",
       "nameRaw": "район Якиманка",
       "okrug": "Центральный",
       "osmId": 1275627,
       "osmType": "relation",
+      "pointsCount": 135,
+      "propsFile": "data/props/rel_1275627.json",
+      "propsHash": "sha1:767acdd3e656054276e169f791ecbcde00e4eda0",
+      "simplified": true,
       "slug": "yakimanka",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending",
-      "statusReason": "геометрия ещё не скачана (запустите 02)"
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-16T17:50:51Z"
     },
     {
+      "areaKm2": 7.47,
+      "bbox": [
+        37.680405,
+        55.719738,
+        37.767519,
+        55.745946
+      ],
       "category": "district",
+      "center": [
+        37.729047,
+        55.732751
+      ],
+      "geometryFile": "data/geo/rel_1278046.geojson",
+      "geometrySource": "snapshot(osm-dump)",
+      "hasPolygon": true,
       "id": "rel_1278046",
       "name": "Нижегородский",
       "nameRaw": "Нижегородский район",
       "okrug": "Юго-Восточный",
       "osmId": 1278046,
       "osmType": "relation",
+      "pointsCount": 215,
+      "propsFile": "data/props/rel_1278046.json",
+      "propsHash": "sha1:7182dd8ef64183c2e89e7ec71f51a189a2cfd988",
+      "simplified": false,
       "slug": "nizhegorodskiy",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending",
-      "statusReason": "геометрия ещё не скачана (запустите 02)"
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-16T17:50:51Z"
     },
     {
+      "areaKm2": 9.002,
+      "bbox": [
+        37.670397,
+        55.733363,
+        37.736714,
+        55.775303
+      ],
       "category": "district",
+      "center": [
+        37.695413,
+        55.754203
+      ],
+      "geometryFile": "data/geo/rel_1278064.geojson",
+      "geometrySource": "snapshot(osm-dump)",
+      "hasPolygon": true,
       "id": "rel_1278064",
       "name": "Лефортово",
       "nameRaw": "район Лефортово",
       "okrug": "Юго-Восточный",
       "osmId": 1278064,
       "osmType": "relation",
+      "pointsCount": 169,
+      "propsFile": "data/props/rel_1278064.json",
+      "propsHash": "sha1:e54515fdbdec7f122d18f8eca80c4a066d9c2976",
+      "simplified": true,
       "slug": "lefortovo",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending",
-      "statusReason": "геометрия ещё не скачана (запустите 02)"
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-16T17:50:51Z"
     },
     {
+      "areaKm2": 4.558,
+      "bbox": [
+        37.66069,
+        55.697422,
+        37.700266,
+        55.731635
+      ],
       "category": "district",
+      "center": [
+        37.672106,
+        55.714451
+      ],
+      "geometryFile": "data/geo/rel_1278096.geojson",
+      "geometrySource": "snapshot(osm-dump)",
+      "hasPolygon": true,
       "id": "rel_1278096",
       "name": "Южнопортовый",
       "nameRaw": "Южнопортовый район",
       "okrug": "Юго-Восточный",
       "osmId": 1278096,
       "osmType": "relation",
+      "pointsCount": 171,
+      "propsFile": "data/props/rel_1278096.json",
+      "propsHash": "sha1:9e2e76b9355de13449218245d1582fe8a5674ebb",
+      "simplified": false,
       "slug": "yuzhnoportovyy",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending",
-      "statusReason": "геометрия ещё не скачана (запустите 02)"
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-16T17:50:51Z"
     },
     {
+      "areaKm2": 12.482,
+      "bbox": [
+        37.606134,
+        55.684272,
+        37.667811,
+        55.729465
+      ],
       "category": "district",
+      "center": [
+        37.63816,
+        55.706758
+      ],
+      "geometryFile": "data/geo/rel_1281209.geojson",
+      "geometrySource": "snapshot(osm-dump)",
+      "hasPolygon": true,
       "id": "rel_1281209",
       "name": "Даниловский",
       "nameRaw": "Даниловский район",
       "okrug": "Южный",
       "osmId": 1281209,
       "osmType": "relation",
+      "pointsCount": 123,
+      "propsFile": "data/props/rel_1281209.json",
+      "propsHash": "sha1:c8d977cc3bd05fe04456bc16a5f3e4c3701dc6ab",
+      "simplified": true,
       "slug": "danilovskiy",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending",
-      "statusReason": "геометрия ещё не скачана (запустите 02)"
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-16T17:50:51Z"
     },
     {
+      "areaKm2": 5.695,
+      "bbox": [
+        37.55222,
+        55.672747,
+        37.601542,
+        55.706327
+      ],
       "category": "district",
+      "center": [
+        37.577868,
+        55.689315
+      ],
+      "geometryFile": "data/geo/rel_1281220.geojson",
+      "geometrySource": "snapshot(osm-dump)",
+      "hasPolygon": true,
       "id": "rel_1281220",
       "name": "Академический",
       "nameRaw": "Академический район",
       "okrug": "Юго-Западный",
       "osmId": 1281220,
       "osmType": "relation",
+      "pointsCount": 119,
+      "propsFile": "data/props/rel_1281220.json",
+      "propsHash": "sha1:5a59e67c234a4c6afa2372275f93f0b65e905ad4",
+      "simplified": false,
       "slug": "akademicheskiy",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending",
-      "statusReason": "геометрия ещё не скачана (запустите 02)"
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-16T17:50:51Z"
     },
     {
+      "areaKm2": 5.46,
+      "bbox": [
+        37.53906,
+        55.649463,
+        37.585633,
+        55.68213
+      ],
       "category": "district",
+      "center": [
+        37.564752,
+        55.665151
+      ],
+      "geometryFile": "data/geo/rel_1281263.geojson",
+      "geometrySource": "snapshot(osm-dump)",
+      "hasPolygon": true,
       "id": "rel_1281263",
       "name": "Черёмушки",
       "nameRaw": "район Черёмушки",
       "okrug": "Юго-Западный",
       "osmId": 1281263,
       "osmType": "relation",
+      "pointsCount": 106,
+      "propsFile": "data/props/rel_1281263.json",
+      "propsHash": "sha1:aefb1f1da5cd5929d84e9f9a6e3b45a2be6b6402",
+      "simplified": false,
       "slug": "cheremushki",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending",
-      "statusReason": "геометрия ещё не скачана (запустите 02)"
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-16T17:50:51Z"
     },
     {
+      "areaKm2": 5.523,
+      "bbox": [
+        37.530053,
+        55.680811,
+        37.588753,
+        55.714206
+      ],
       "category": "district",
+      "center": [
+        37.557888,
+        55.698161
+      ],
+      "geometryFile": "data/geo/rel_1281648.geojson",
+      "geometrySource": "snapshot(osm-dump)",
+      "hasPolygon": true,
       "id": "rel_1281648",
       "name": "Гагаринский",
       "nameRaw": "Гагаринский район",
       "okrug": "Юго-Западный",
       "osmId": 1281648,
       "osmType": "relation",
+      "pointsCount": 108,
+      "propsFile": "data/props/rel_1281648.json",
+      "propsHash": "sha1:b56913bd55102c3b8b9213608b5a2c4748fc2366",
+      "simplified": false,
       "slug": "gagarinskiy",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending",
-      "statusReason": "геометрия ещё не скачана (запустите 02)"
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-16T17:50:51Z"
     },
     {
+      "areaKm2": 3.317,
+      "bbox": [
+        37.511662,
+        55.668219,
+        37.555562,
+        55.689929
+      ],
       "category": "district",
+      "center": [
+        37.532497,
+        55.679218
+      ],
+      "geometryFile": "data/geo/rel_1281702.geojson",
+      "geometrySource": "snapshot(osm-dump)",
+      "hasPolygon": true,
       "id": "rel_1281702",
       "name": "Ломоносовский",
       "nameRaw": "Ломоносовский район",
       "okrug": "Юго-Западный",
       "osmId": 1281702,
       "osmType": "relation",
+      "pointsCount": 178,
+      "propsFile": "data/props/rel_1281702.json",
+      "propsHash": "sha1:ccd2e8ce2881c25eabcaa4e60f41c292cdb31ce6",
+      "simplified": false,
       "slug": "lomonosovskiy",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending",
-      "statusReason": "геометрия ещё не скачана (запустите 02)"
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-16T17:50:51Z"
     },
     {
+      "areaKm2": 3.931,
+      "bbox": [
+        37.577986,
+        55.664083,
+        37.614921,
+        55.691552
+      ],
       "category": "district",
+      "center": [
+        37.596892,
+        55.677787
+      ],
+      "geometryFile": "data/geo/rel_1292211.geojson",
+      "geometrySource": "snapshot(osm-dump)",
+      "hasPolygon": true,
       "id": "rel_1292211",
       "name": "Котловка",
       "nameRaw": "район Котловка",
       "okrug": "Юго-Западный",
       "osmId": 1292211,
       "osmType": "relation",
+      "pointsCount": 213,
+      "propsFile": "data/props/rel_1292211.json",
+      "propsHash": "sha1:dfce6fd8233b72743d7cbadabb7a6f1b978f76eb",
+      "simplified": false,
       "slug": "kotlovka",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending",
-      "statusReason": "геометрия ещё не скачана (запустите 02)"
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-16T17:50:51Z"
     },
     {
+      "areaKm2": 5.369,
+      "bbox": [
+        37.563998,
+        55.641372,
+        37.613572,
+        55.666234
+      ],
       "category": "district",
+      "center": [
+        37.587032,
+        55.654264
+      ],
+      "geometryFile": "data/geo/rel_1292286.geojson",
+      "geometrySource": "snapshot(osm-dump)",
+      "hasPolygon": true,
       "id": "rel_1292286",
       "name": "Зюзино",
       "nameRaw": "район Зюзино",
       "okrug": "Юго-Западный",
       "osmId": 1292286,
       "osmType": "relation",
+      "pointsCount": 87,
+      "propsFile": "data/props/rel_1292286.json",
+      "propsHash": "sha1:4fbbb96b943613f53dd2537cf3d5a3fd9fc3f6cb",
+      "simplified": false,
       "slug": "zyuzino",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending",
-      "statusReason": "геометрия ещё не скачана (запустите 02)"
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-16T17:50:51Z"
     },
     {
+      "areaKm2": 6.044,
+      "bbox": [
+        37.482466,
+        55.642187,
+        37.555127,
+        55.673706
+      ],
       "category": "district",
+      "center": [
+        37.520461,
+        55.657644
+      ],
+      "geometryFile": "data/geo/rel_1292499.geojson",
+      "geometrySource": "snapshot(osm-dump)",
+      "hasPolygon": true,
       "id": "rel_1292499",
       "name": "Обручевский",
       "nameRaw": "Обручевский район",
       "okrug": "Юго-Западный",
       "osmId": 1292499,
       "osmType": "relation",
+      "pointsCount": 219,
+      "propsFile": "data/props/rel_1292499.json",
+      "propsHash": "sha1:84645265131239934320961b2eb1389a72020795",
+      "simplified": false,
       "slug": "obruchevskiy",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending",
-      "statusReason": "геометрия ещё не скачана (запустите 02)"
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-16T17:50:51Z"
     },
     {
+      "areaKm2": 4.658,
+      "bbox": [
+        37.473715,
+        55.661778,
+        37.52401,
+        55.688615
+      ],
       "category": "district",
+      "center": [
+        37.500329,
+        55.675415
+      ],
+      "geometryFile": "data/geo/rel_1292679.geojson",
+      "geometrySource": "snapshot(osm-dump)",
+      "hasPolygon": true,
       "id": "rel_1292679",
       "name": "Проспект Вернадского",
       "nameRaw": "район Проспект Вернадского",
       "okrug": "Западный",
       "osmId": 1292679,
       "osmType": "relation",
+      "pointsCount": 238,
+      "propsFile": "data/props/rel_1292679.json",
+      "propsHash": "sha1:37a50bf72b6324577d82145e3a75a0a4068e3b3a",
+      "simplified": true,
       "slug": "prospekt-vernadskogo",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending",
-      "statusReason": "геометрия ещё не скачана (запустите 02)"
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-16T17:50:51Z"
     },
     {
+      "areaKm2": 11.281,
+      "bbox": [
+        37.432266,
+        55.637049,
+        37.506709,
+        55.685713
+      ],
       "category": "district",
+      "center": [
+        37.46918,
+        55.660389
+      ],
+      "geometryFile": "data/geo/rel_1292731.geojson",
+      "geometrySource": "snapshot(osm-dump)",
+      "hasPolygon": true,
       "id": "rel_1292731",
       "name": "Тропарёво-Никулино",
       "nameRaw": "Тропарёво-Никулино",
       "okrug": "Западный",
       "osmId": 1292731,
       "osmType": "relation",
+      "pointsCount": 205,
+      "propsFile": "data/props/rel_1292731.json",
+      "propsHash": "sha1:6c90a699c83f072265ad7f9f8915488a7ddf8ab1",
+      "simplified": false,
       "slug": "troparevo-nikulino",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending",
-      "statusReason": "геометрия ещё не скачана (запустите 02)"
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-16T17:50:51Z"
     },
     {
+      "areaKm2": 17.56,
+      "bbox": [
+        37.402162,
+        55.662011,
+        37.494933,
+        55.721533
+      ],
       "category": "district",
+      "center": [
+        37.440355,
+        55.691958
+      ],
+      "geometryFile": "data/geo/rel_1292749.geojson",
+      "geometrySource": "snapshot(osm-dump)",
+      "hasPolygon": true,
       "id": "rel_1292749",
       "name": "Очаково-Матвеевское",
       "nameRaw": "район Очаково-Матвеевское",
       "okrug": "Западный",
       "osmId": 1292749,
       "osmType": "relation",
+      "pointsCount": 226,
+      "propsFile": "data/props/rel_1292749.json",
+      "propsHash": "sha1:a7c58b9e0ab9600e6697f5fc13d71af34864eacd",
+      "simplified": true,
       "slug": "ochakovo-matveevskoe",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending",
-      "statusReason": "геометрия ещё не скачана (запустите 02)"
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-16T17:50:51Z"
     },
     {
+      "areaKm2": 4.388,
+      "bbox": [
+        37.773211,
+        55.735506,
+        37.830819,
+        55.76024
+      ],
       "category": "district",
+      "center": [
+        37.807597,
+        55.747848
+      ],
+      "geometryFile": "data/geo/rel_1298976.geojson",
+      "geometrySource": "snapshot(osm-dump)",
+      "hasPolygon": true,
       "id": "rel_1298976",
       "name": "Новогиреево",
       "nameRaw": "район Новогиреево",
       "okrug": "Восточный",
       "osmId": 1298976,
       "osmType": "relation",
+      "pointsCount": 177,
+      "propsFile": "data/props/rel_1298976.json",
+      "propsHash": "sha1:5ad29ca1dffa164151bf4c24e2cb7abe2cdfbb12",
+      "simplified": false,
       "slug": "novogireevo",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending",
-      "statusReason": "геометрия ещё не скачана (запустите 02)"
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-16T17:50:51Z"
     },
     {
+      "areaKm2": 9.933,
+      "bbox": [
+        37.719612,
+        55.734154,
+        37.808701,
+        55.768007
+      ],
       "category": "district",
+      "center": [
+        37.753163,
+        55.751069
+      ],
+      "geometryFile": "data/geo/rel_1299013.geojson",
+      "geometrySource": "snapshot(osm-dump)",
+      "hasPolygon": true,
       "id": "rel_1299013",
       "name": "Перово",
       "nameRaw": "район Перово",
       "okrug": "Восточный",
       "osmId": 1299013,
       "osmType": "relation",
+      "pointsCount": 208,
+      "propsFile": "data/props/rel_1299013.json",
+      "propsHash": "sha1:5a2180830727964f2380df361f9a350eaf4ba4ab",
+      "simplified": false,
       "slug": "perovo",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending",
-      "statusReason": "геометрия ещё не скачана (запустите 02)"
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-16T17:50:51Z"
     },
     {
+      "areaKm2": 7.884,
+      "bbox": [
+        37.699276,
+        55.751979,
+        37.754216,
+        55.794051
+      ],
       "category": "district",
+      "center": [
+        37.730006,
+        55.773082
+      ],
+      "geometryFile": "data/geo/rel_1299031.geojson",
+      "geometrySource": "snapshot(osm-dump)",
+      "hasPolygon": true,
       "id": "rel_1299031",
       "name": "Соколиная Гора",
       "nameRaw": "район Соколиная Гора",
       "okrug": "Восточный",
       "osmId": 1299031,
       "osmType": "relation",
+      "pointsCount": 247,
+      "propsFile": "data/props/rel_1299031.json",
+      "propsHash": "sha1:20731bcb9000221bb4289789d068d41037019646",
+      "simplified": false,
       "slug": "sokolinaya-gora",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending",
-      "statusReason": "геометрия ещё не скачана (запустите 02)"
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-16T17:50:51Z"
     },
     {
+      "areaKm2": 5.57,
+      "bbox": [
+        37.698577,
+        55.782719,
+        37.746194,
+        55.809818
+      ],
       "category": "district",
+      "center": [
+        37.723959,
+        55.796116
+      ],
+      "geometryFile": "data/geo/rel_1299106.geojson",
+      "geometrySource": "snapshot(osm-dump)",
+      "hasPolygon": true,
       "id": "rel_1299106",
       "name": "Преображенское",
       "nameRaw": "район Преображенское",
       "okrug": "Восточный",
       "osmId": 1299106,
       "osmType": "relation",
+      "pointsCount": 137,
+      "propsFile": "data/props/rel_1299106.json",
+      "propsHash": "sha1:b749682f37a8bf03e19353800179a10d0caf1f47",
+      "simplified": true,
       "slug": "preobrazhenskoe",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending",
-      "statusReason": "геометрия ещё не скачана (запустите 02)"
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-16T17:50:51Z"
     },
     {
+      "areaKm2": 8.775,
+      "bbox": [
+        37.67021,
+        55.801343,
+        37.745931,
+        55.83874
+      ],
       "category": "district",
+      "center": [
+        37.703054,
+        55.819871
+      ],
+      "geometryFile": "data/geo/rel_1319060.geojson",
+      "geometrySource": "snapshot(osm-dump)",
+      "hasPolygon": true,
       "id": "rel_1319060",
       "name": "Богородское",
       "nameRaw": "район Богородское",
       "okrug": "Восточный",
       "osmId": 1319060,
       "osmType": "relation",
+      "pointsCount": 155,
+      "propsFile": "data/props/rel_1319060.json",
+      "propsHash": "sha1:eea3290b83190b93fc18f978bbae936d39553c35",
+      "simplified": true,
       "slug": "bogorodskoe",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending",
-      "statusReason": "геометрия ещё не скачана (запустите 02)"
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-16T17:50:51Z"
     },
     {
+      "areaKm2": 27.407,
+      "bbox": [
+        37.67021,
+        55.80903,
+        37.784858,
+        55.878405
+      ],
       "category": "district",
+      "center": [
+        37.731207,
+        55.844396
+      ],
+      "geometryFile": "data/geo/rel_1319078.geojson",
+      "geometrySource": "snapshot(osm-dump)",
+      "hasPolygon": true,
       "id": "rel_1319078",
       "name": "Метрогородок",
       "nameRaw": "район Метрогородок",
       "okrug": "Восточный",
       "osmId": 1319078,
       "osmType": "relation",
+      "pointsCount": 178,
+      "propsFile": "data/props/rel_1319078.json",
+      "propsHash": "sha1:48936efc3a461f4303c09a2ffae804c56d3ebfed",
+      "simplified": true,
       "slug": "metrogorodok",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending",
-      "statusReason": "геометрия ещё не скачана (запустите 02)"
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-16T17:50:51Z"
     },
     {
+      "areaKm2": 14.359,
+      "bbox": [
+        37.745929,
+        55.801356,
+        37.843552,
+        55.856442
+      ],
       "category": "district",
+      "center": [
+        37.806147,
+        55.828264
+      ],
+      "geometryFile": "data/geo/rel_1319142.geojson",
+      "geometrySource": "snapshot(osm-dump)",
+      "hasPolygon": true,
       "id": "rel_1319142",
       "name": "Гольяново",
       "nameRaw": "район Гольяново",
       "okrug": "Восточный",
       "osmId": 1319142,
       "osmType": "relation",
+      "pointsCount": 168,
+      "propsFile": "data/props/rel_1319142.json",
+      "propsHash": "sha1:27e5530212f7b72bea22769082d7226c29985f15",
+      "simplified": false,
       "slug": "golyanovo",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending",
-      "statusReason": "геометрия ещё не скачана (запустите 02)"
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-16T17:50:51Z"
     },
     {
+      "areaKm2": 15.021,
+      "bbox": [
+        37.742942,
+        55.759611,
+        37.805578,
+        55.802867
+      ],
       "category": "district",
+      "center": [
+        37.771999,
+        55.78152
+      ],
+      "geometryFile": "data/geo/rel_1319245.geojson",
+      "geometrySource": "snapshot(osm-dump)",
+      "hasPolygon": true,
       "id": "rel_1319245",
       "name": "Измайлово",
       "nameRaw": "район Измайлово",
       "okrug": "Восточный",
       "osmId": 1319245,
       "osmType": "relation",
+      "pointsCount": 201,
+      "propsFile": "data/props/rel_1319245.json",
+      "propsHash": "sha1:f5a0e165132d64c69f9b9bad0f061f67bd5632f5",
+      "simplified": false,
       "slug": "izmaylovo",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending",
-      "statusReason": "геометрия ещё не скачана (запустите 02)"
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-16T17:50:51Z"
     },
     {
+      "areaKm2": 10.118,
+      "bbox": [
+        37.799756,
+        55.746158,
+        37.850676,
+        55.790219
+      ],
       "category": "district",
+      "center": [
+        37.823562,
+        55.768343
+      ],
+      "geometryFile": "data/geo/rel_1319263.geojson",
+      "geometrySource": "snapshot(osm-dump)",
+      "hasPolygon": true,
       "id": "rel_1319263",
       "name": "Ивановское",
       "nameRaw": "район Ивановское",
       "okrug": "Восточный",
       "osmId": 1319263,
       "osmType": "relation",
+      "pointsCount": 137,
+      "propsFile": "data/props/rel_1319263.json",
+      "propsHash": "sha1:39df6b96eeff1eeca9ca393c6d4bdb6db001f8fa",
+      "simplified": true,
       "slug": "ivanovskoe",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending",
-      "statusReason": "геометрия ещё не скачана (запустите 02)"
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-16T17:50:51Z"
     },
     {
+      "areaKm2": 10.618,
+      "bbox": [
+        37.14409,
+        55.948013,
+        37.220795,
+        55.999226
+      ],
       "category": "district",
+      "center": [
+        37.173207,
+        55.972195
+      ],
+      "geometryFile": "data/geo/rel_1320371.geojson",
+      "geometrySource": "snapshot(osm-dump)",
+      "hasPolygon": true,
       "id": "rel_1320371",
       "name": "Крюково",
       "nameRaw": "район Крюково",
       "okrug": "Зеленоградский",
       "osmId": 1320371,
       "osmType": "relation",
+      "pointsCount": 205,
+      "propsFile": "data/props/rel_1320371.json",
+      "propsHash": "sha1:df3ab743e3e0771b85a270d1f9782bbfcaede743",
+      "simplified": true,
       "slug": "kryukovo",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending",
-      "statusReason": "геометрия ещё не скачана (запустите 02)"
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-16T17:50:51Z"
     },
     {
+      "areaKm2": 4.391,
+      "bbox": [
+        37.173264,
+        55.969242,
+        37.22637,
+        55.991653
+      ],
       "category": "district",
+      "center": [
+        37.19694,
+        55.980852
+      ],
+      "geometryFile": "data/geo/rel_1320424.geojson",
+      "geometrySource": "snapshot(osm-dump)",
+      "hasPolygon": true,
       "id": "rel_1320424",
       "name": "Старое Крюково",
       "nameRaw": "район Старое Крюково",
       "okrug": "Зеленоградский",
       "osmId": 1320424,
       "osmType": "relation",
+      "pointsCount": 224,
+      "propsFile": "data/props/rel_1320424.json",
+      "propsHash": "sha1:3428a8023888e1a8276491a01c7e0212a0aa6d4d",
+      "simplified": true,
       "slug": "staroe-kryukovo",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending",
-      "statusReason": "геометрия ещё не скачана (запустите 02)"
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-16T17:50:51Z"
     },
     {
+      "areaKm2": 9.61,
+      "bbox": [
+        37.131603,
+        55.980434,
+        37.205223,
+        56.021225
+      ],
       "category": "district",
+      "center": [
+        37.175442,
+        56.000655
+      ],
+      "geometryFile": "data/geo/rel_1320510.geojson",
+      "geometrySource": "snapshot(osm-dump)",
+      "hasPolygon": true,
       "id": "rel_1320510",
       "name": "Силино",
       "nameRaw": "район Силино",
       "okrug": "Зеленоградский",
       "osmId": 1320510,
       "osmType": "relation",
+      "pointsCount": 230,
+      "propsFile": "data/props/rel_1320510.json",
+      "propsHash": "sha1:d9c14cc13dfa4d991100be87bfc8064d7337852c",
+      "simplified": true,
       "slug": "silino",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending",
-      "statusReason": "геометрия ещё не скачана (запустите 02)"
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-16T17:50:51Z"
     },
     {
+      "areaKm2": 4.658,
+      "bbox": [
+        37.178528,
+        55.987,
+        37.23119,
+        56.018597
+      ],
       "category": "district",
+      "center": [
+        37.212158,
+        56.002685
+      ],
+      "geometryFile": "data/geo/rel_1320566.geojson",
+      "geometrySource": "snapshot(osm-dump)",
+      "hasPolygon": true,
       "id": "rel_1320566",
       "name": "Матушкино",
       "nameRaw": "район Матушкино",
       "okrug": "Зеленоградский",
       "osmId": 1320566,
       "osmType": "relation",
+      "pointsCount": 193,
+      "propsFile": "data/props/rel_1320566.json",
+      "propsHash": "sha1:3940184dad610f3ce54b3df92f11e2f8ce371c0e",
+      "simplified": false,
       "slug": "matushkino",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending",
-      "statusReason": "геометрия ещё не скачана (запустите 02)"
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-16T17:50:51Z"
     },
     {
+      "areaKm2": 7.673,
+      "bbox": [
+        37.209496,
+        55.966873,
+        37.26829,
+        56.00462
+      ],
       "category": "district",
+      "center": [
+        37.241447,
+        55.985679
+      ],
+      "geometryFile": "data/geo/rel_1320570.geojson",
+      "geometrySource": "snapshot(osm-dump)",
+      "hasPolygon": true,
       "id": "rel_1320570",
       "name": "Савёлки",
       "nameRaw": "район Савёлки",
       "okrug": "Зеленоградский",
       "osmId": 1320570,
       "osmType": "relation",
+      "pointsCount": 224,
+      "propsFile": "data/props/rel_1320570.json",
+      "propsHash": "sha1:f2d5a31e44a109f17a745813e7d97bc3745f9129",
+      "simplified": true,
       "slug": "savelki",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending",
-      "statusReason": "геометрия ещё не скачана (запустите 02)"
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-16T17:50:51Z"
     },
     {
+      "areaKm2": 61.145,
+      "bbox": [
+        36.8031,
+        55.31127,
+        37.010994,
+        55.455772
+      ],
       "category": "district",
+      "center": [
+        36.887326,
+        55.385344
+      ],
+      "geometryFile": "data/geo/rel_1693596.geojson",
+      "geometrySource": "snapshot(osm-dump)",
+      "hasPolygon": true,
       "id": "rel_1693596",
       "name": "Бекасово",
       "nameRaw": "район Бекасово",
       "okrug": "Троицкий",
       "osmId": 1693596,
       "osmType": "relation",
+      "pointsCount": 242,
+      "propsFile": "data/props/rel_1693596.json",
+      "propsHash": "sha1:df8c802d24db251da3ac17e186ef379375bcdc6e",
+      "simplified": true,
       "slug": "bekasovo",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending",
-      "statusReason": "геометрия ещё не скачана (запустите 02)"
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-16T17:50:51Z"
     },
     {
+      "areaKm2": 16.284,
+      "bbox": [
+        37.26002,
+        55.447727,
+        37.32802,
+        55.510906
+      ],
       "category": "district",
+      "center": [
+        37.29803,
+        55.47941
+      ],
+      "geometryFile": "data/geo/rel_1703093.geojson",
+      "geometrySource": "snapshot(osm-dump)",
+      "hasPolygon": true,
       "id": "rel_1703093",
       "name": "Троицк",
       "nameRaw": "район Троицк",
       "okrug": "Троицкий",
       "osmId": 1703093,
       "osmType": "relation",
+      "pointsCount": 248,
+      "propsFile": "data/props/rel_1703093.json",
+      "propsHash": "sha1:b4c4d7b743f738d401f552d8a54711774619b225",
+      "simplified": true,
       "slug": "troitsk",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending",
-      "statusReason": "геометрия ещё не скачана (запустите 02)"
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-16T17:50:51Z"
     },
     {
+      "areaKm2": 7.608,
+      "bbox": [
+        37.50508,
+        55.487095,
+        37.577126,
+        55.5225
+      ],
       "category": "district",
+      "center": [
+        37.560598,
+        55.505083
+      ],
+      "geometryFile": "data/geo/rel_1703095.geojson",
+      "geometrySource": "snapshot(osm-dump)",
+      "hasPolygon": true,
       "id": "rel_1703095",
       "name": "Щербинка",
       "nameRaw": "район Щербинка",
       "okrug": "Новомосковский",
       "osmId": 1703095,
       "osmType": "relation",
+      "pointsCount": 234,
+      "propsFile": "data/props/rel_1703095.json",
+      "propsHash": "sha1:d55a79bcf2b0556ce0308144026295b9339b7a05",
+      "simplified": true,
       "slug": "shcherbinka",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending",
-      "statusReason": "геометрия ещё не скачана (запустите 02)"
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-16T17:50:51Z"
     },
     {
+      "areaKm2": 205.423,
+      "bbox": [
+        36.970215,
+        55.239265,
+        37.276863,
+        55.402557
+      ],
       "category": "district",
+      "center": [
+        37.121851,
+        55.321638
+      ],
+      "geometryFile": "data/geo/rel_2092922.geojson",
+      "geometrySource": "snapshot(osm-dump)",
+      "hasPolygon": true,
       "id": "rel_2092922",
       "name": "Вороново",
       "nameRaw": "район Вороново",
       "okrug": "Троицкий",
       "osmId": 2092922,
       "osmType": "relation",
+      "pointsCount": 175,
+      "propsFile": "data/props/rel_2092922.json",
+      "propsHash": "sha1:b26eb59c78e9ab53835b0f2e5edeed0ded0bcd02",
+      "simplified": true,
       "slug": "voronovo",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending",
-      "statusReason": "геометрия ещё не скачана (запустите 02)"
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-16T17:50:51Z"
     },
     {
+      "areaKm2": 86.824,
+      "bbox": [
+        37.150093,
+        55.358078,
+        37.36254,
+        55.47555
+      ],
       "category": "district",
+      "center": [
+        37.27223,
+        55.417192
+      ],
+      "geometryFile": "data/geo/rel_2092925.geojson",
+      "geometrySource": "snapshot(osm-dump)",
+      "hasPolygon": true,
       "id": "rel_2092925",
       "name": "Краснопахорский",
       "nameRaw": "район Краснопахорский",
       "okrug": "Троицкий",
       "osmId": 2092925,
       "osmType": "relation",
+      "pointsCount": 232,
+      "propsFile": "data/props/rel_2092925.json",
+      "propsHash": "sha1:80ada71911ab39970532bb441e893201f80f5bfe",
+      "simplified": true,
       "slug": "krasnopakhorskiy",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending",
-      "statusReason": "геометрия ещё не скачана (запустите 02)"
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-16T17:50:51Z"
     },
     {
+      "areaKm2": 8.382,
+      "bbox": [
+        37.627868,
+        55.750749,
+        37.713529,
+        55.782047
+      ],
       "category": "district",
+      "center": [
+        37.663774,
+        55.766236
+      ],
+      "geometryFile": "data/geo/rel_2162195.geojson",
+      "geometrySource": "snapshot(osm-dump)",
+      "hasPolygon": true,
       "id": "rel_2162195",
       "name": "Басманный",
       "nameRaw": "Басманный район",
       "okrug": "Центральный",
       "osmId": 2162195,
       "osmType": "relation",
+      "pointsCount": 216,
+      "propsFile": "data/props/rel_2162195.json",
+      "propsHash": "sha1:e19ac72291f78d422e111abb76d6b43a44e900c2",
+      "simplified": true,
       "slug": "basmannyy",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending",
-      "statusReason": "геометрия ещё не скачана (запустите 02)"
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-16T17:50:51Z"
     },
     {
+      "areaKm2": 52.096,
+      "bbox": [
+        36.888079,
+        55.705367,
+        37.447611,
+        55.812592
+      ],
       "category": "district",
+      "center": [
+        37.009007,
+        55.733169
+      ],
+      "geometryFile": "data/geo/rel_226927.geojson",
+      "geometrySource": "snapshot(osm-dump)",
+      "hasPolygon": true,
       "id": "rel_226927",
       "name": "Кунцево",
       "nameRaw": "район Кунцево",
       "okrug": "Западный",
       "osmId": 226927,
       "osmType": "relation",
+      "pointsCount": 192,
+      "propsFile": "data/props/rel_226927.json",
+      "propsHash": "sha1:6edce590465096795d102a0f58ef83f2f01c7a91",
+      "simplified": true,
       "slug": "kuntsevo",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending",
-      "statusReason": "геометрия ещё не скачана (запустите 02)"
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-16T17:50:51Z"
     },
     {
+      "areaKm2": 12.161,
+      "bbox": [
+        37.365388,
+        55.744826,
+        37.464663,
+        55.777327
+      ],
       "category": "district",
+      "center": [
+        37.425934,
+        55.761287
+      ],
+      "geometryFile": "data/geo/rel_240229.geojson",
+      "geometrySource": "snapshot(osm-dump)",
+      "hasPolygon": true,
       "id": "rel_240229",
       "name": "Крылатское",
       "nameRaw": "район Крылатское",
       "okrug": "Западный",
       "osmId": 240229,
       "osmType": "relation",
+      "pointsCount": 107,
+      "propsFile": "data/props/rel_240229.json",
+      "propsHash": "sha1:44296aad811dc64c2bf7688ce6cc326630ab928b",
+      "simplified": false,
       "slug": "krylatskoe",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending",
-      "statusReason": "геометрия ещё не скачана (запустите 02)"
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-16T17:50:51Z"
     },
     {
+      "areaKm2": 4.504,
+      "bbox": [
+        37.612449,
+        55.758991,
+        37.64484,
+        55.79717
+      ],
       "category": "district",
+      "center": [
+        37.629185,
+        55.777892
+      ],
+      "geometryFile": "data/geo/rel_364001.geojson",
+      "geometrySource": "snapshot(osm-dump)",
+      "hasPolygon": true,
       "id": "rel_364001",
       "name": "Мещанский",
       "nameRaw": "Мещанский район",
       "okrug": "Центральный",
       "osmId": 364001,
       "osmType": "relation",
+      "pointsCount": 171,
+      "propsFile": "data/props/rel_364001.json",
+      "propsHash": "sha1:f2d8f48cbb2cc0eb1cb9d03a757aee656cac6a84",
+      "simplified": true,
       "slug": "meshchanskiy",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending",
-      "statusReason": "геометрия ещё не скачана (запустите 02)"
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-16T17:50:51Z"
     },
     {
+      "areaKm2": 10.217,
+      "bbox": [
+        37.650116,
+        55.781886,
+        37.705496,
+        55.824394
+      ],
       "category": "district",
+      "center": [
+        37.676558,
+        55.803107
+      ],
+      "geometryFile": "data/geo/rel_364551.geojson",
+      "geometrySource": "snapshot(osm-dump)",
+      "hasPolygon": true,
       "id": "rel_364551",
       "name": "Сокольники",
       "nameRaw": "район Сокольники",
       "okrug": "Восточный",
       "osmId": 364551,
       "osmType": "relation",
+      "pointsCount": 220,
+      "propsFile": "data/props/rel_364551.json",
+      "propsHash": "sha1:3bdaa0004e36c152453eadffdcd5423fc6d8905f",
+      "simplified": false,
       "slug": "sokolniki",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending",
-      "statusReason": "геометрия ещё не скачана (запустите 02)"
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-16T17:50:51Z"
     },
     {
+      "areaKm2": 66.648,
+      "bbox": [
+        37.368275,
+        55.526558,
+        37.5548,
+        55.620975
+      ],
       "category": "district",
+      "center": [
+        37.456578,
+        55.574019
+      ],
+      "geometryFile": "data/geo/rel_380704.geojson",
+      "geometrySource": "snapshot(osm-dump)",
+      "hasPolygon": true,
       "id": "rel_380704",
       "name": "Коммунарка",
       "nameRaw": "район Коммунарка",
       "okrug": "Новомосковский",
       "osmId": 380704,
       "osmType": "relation",
+      "pointsCount": 225,
+      "propsFile": "data/props/rel_380704.json",
+      "propsHash": "sha1:dab609e3f13bdfca3352cdac7ecc70c89817a04e",
+      "simplified": true,
       "slug": "kommunarka",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending",
-      "statusReason": "геометрия ещё не скачана (запустите 02)"
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-16T17:50:51Z"
     },
     {
+      "areaKm2": 35.687,
+      "bbox": [
+        37.247425,
+        55.53844,
+        37.40605,
+        55.59927
+      ],
       "category": "district",
+      "center": [
+        37.309429,
+        55.568688
+      ],
+      "geometryFile": "data/geo/rel_380705.geojson",
+      "geometrySource": "snapshot(osm-dump)",
+      "hasPolygon": true,
       "id": "rel_380705",
       "name": "Филимонковский",
       "nameRaw": "Филимонковский район",
       "okrug": "Новомосковский",
       "osmId": 380705,
       "osmType": "relation",
+      "pointsCount": 239,
+      "propsFile": "data/props/rel_380705.json",
+      "propsHash": "sha1:e93eff1ecd24fea112d4783b6d84ad0fd42e0066",
+      "simplified": true,
       "slug": "filimonkovskiy",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending",
-      "statusReason": "геометрия ещё не скачана (запустите 02)"
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-16T17:50:51Z"
     },
     {
+      "areaKm2": 25.51,
+      "bbox": [
+        37.216236,
+        55.601765,
+        37.347446,
+        55.664448
+      ],
       "category": "district",
+      "center": [
+        37.293643,
+        55.632995
+      ],
+      "geometryFile": "data/geo/rel_380708.geojson",
+      "geometrySource": "snapshot(osm-dump)",
+      "hasPolygon": true,
       "id": "rel_380708",
       "name": "Внуково",
       "nameRaw": "район Внуково",
       "okrug": "Новомосковский",
       "osmId": 380708,
       "osmType": "relation",
+      "pointsCount": 243,
+      "propsFile": "data/props/rel_380708.json",
+      "propsHash": "sha1:fbdd3f39c90b4312360cb3ae9922715b513ff526",
+      "simplified": true,
       "slug": "vnukovo",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending",
-      "statusReason": "геометрия ещё не скачана (запустите 02)"
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-16T17:50:51Z"
     },
     {
+      "areaKm2": 18.004,
+      "bbox": [
+        37.403088,
+        55.740602,
+        37.521943,
+        55.794494
+      ],
       "category": "district",
+      "center": [
+        37.503563,
+        55.767629
+      ],
+      "geometryFile": "data/geo/rel_428431.geojson",
+      "geometrySource": "snapshot(osm-dump)",
+      "hasPolygon": true,
       "id": "rel_428431",
       "name": "Хорошёво-Мнёвники",
       "nameRaw": "район Хорошёво-Мнёвники",
       "okrug": "Северо-Западный",
       "osmId": 428431,
       "osmType": "relation",
+      "pointsCount": 159,
+      "propsFile": "data/props/rel_428431.json",
+      "propsHash": "sha1:1e2bf7f19bfa3b07157070eadf22de7d7f4c1324",
+      "simplified": true,
       "slug": "khoroshevo-mnevniki",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending",
-      "statusReason": "геометрия ещё не скачана (запустите 02)"
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-16T17:50:51Z"
     },
     {
+      "areaKm2": 7.933,
+      "bbox": [
+        37.446102,
+        55.787653,
+        37.503821,
+        55.815419
+      ],
       "category": "district",
+      "center": [
+        37.472291,
+        55.800912
+      ],
+      "geometryFile": "data/geo/rel_431464.geojson",
+      "geometrySource": "snapshot(osm-dump)",
+      "hasPolygon": true,
       "id": "rel_431464",
       "name": "Щукино",
       "nameRaw": "район Щукино",
       "okrug": "Северо-Западный",
       "osmId": 431464,
       "osmType": "relation",
+      "pointsCount": 207,
+      "propsFile": "data/props/rel_431464.json",
+      "propsHash": "sha1:63b82b11ff3b9fcb4f7df5896a42ef93f3057781",
+      "simplified": false,
       "slug": "shchukino",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending",
-      "statusReason": "геометрия ещё не скачана (запустите 02)"
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-16T17:50:51Z"
     },
     {
+      "areaKm2": 16.716,
+      "bbox": [
+        37.36724,
+        55.770927,
+        37.447634,
+        55.82917
+      ],
       "category": "district",
+      "center": [
+        37.414432,
+        55.800037
+      ],
+      "geometryFile": "data/geo/rel_434560.geojson",
+      "geometrySource": "snapshot(osm-dump)",
+      "hasPolygon": true,
       "id": "rel_434560",
       "name": "Строгино",
       "nameRaw": "район Строгино",
       "okrug": "Северо-Западный",
       "osmId": 434560,
       "osmType": "relation",
+      "pointsCount": 198,
+      "propsFile": "data/props/rel_434560.json",
+      "propsHash": "sha1:0b3413cc1d441f84d9ce8316114dbc23ac6f543b",
+      "simplified": false,
       "slug": "strogino",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending",
-      "statusReason": "геометрия ещё не скачана (запустите 02)"
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-16T17:50:51Z"
     },
     {
+      "areaKm2": 12.519,
+      "bbox": [
+        37.332044,
+        55.821284,
+        37.396145,
+        55.868362
+      ],
       "category": "district",
+      "center": [
+        37.368577,
+        55.844519
+      ],
+      "geometryFile": "data/geo/rel_442733.geojson",
+      "geometrySource": "snapshot(osm-dump)",
+      "hasPolygon": true,
       "id": "rel_442733",
       "name": "Митино",
       "nameRaw": "район Митино",
       "okrug": "Северо-Западный",
       "osmId": 442733,
       "osmType": "relation",
+      "pointsCount": 212,
+      "propsFile": "data/props/rel_442733.json",
+      "propsHash": "sha1:bfff3364355d057cc1d6e0008f3064054a1efa10",
+      "simplified": true,
       "slug": "mitino",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending",
-      "statusReason": "геометрия ещё не скачана (запустите 02)"
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-16T17:50:51Z"
     },
     {
+      "areaKm2": 7.702,
+      "bbox": [
+        37.361778,
+        55.870958,
+        37.430951,
+        55.912844
+      ],
       "category": "district",
+      "center": [
+        37.390113,
+        55.891922
+      ],
+      "geometryFile": "data/geo/rel_442741.geojson",
+      "geometrySource": "snapshot(osm-dump)",
+      "hasPolygon": true,
       "id": "rel_442741",
       "name": "Куркино",
       "nameRaw": "район Куркино",
       "okrug": "Северо-Западный",
       "osmId": 442741,
       "osmType": "relation",
+      "pointsCount": 213,
+      "propsFile": "data/props/rel_442741.json",
+      "propsHash": "sha1:daa3ac8392c00d68cbc62835195079fb63032632",
+      "simplified": true,
       "slug": "kurkino",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending",
-      "statusReason": "геометрия ещё не скачана (запустите 02)"
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-16T17:50:51Z"
     },
     {
+      "areaKm2": 7.967,
+      "bbox": [
+        37.745233,
+        55.680188,
+        37.805698,
+        55.716843
+      ],
       "category": "district",
+      "center": [
+        37.771738,
+        55.698132
+      ],
+      "geometryFile": "data/geo/rel_444812.geojson",
+      "geometrySource": "snapshot(osm-dump)",
+      "hasPolygon": true,
       "id": "rel_444812",
       "name": "Кузьминки",
       "nameRaw": "район Кузьминки",
       "okrug": "Юго-Восточный",
       "osmId": 444812,
       "osmType": "relation",
+      "pointsCount": 148,
+      "propsFile": "data/props/rel_444812.json",
+      "propsHash": "sha1:fe4d73ed153f2e9ce52bc0227dc75c29ca5ba579",
+      "simplified": true,
       "slug": "kuzminki",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending",
-      "statusReason": "геометрия ещё не скачана (запустите 02)"
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-16T17:50:51Z"
     },
     {
+      "areaKm2": 5.676,
+      "bbox": [
+        37.58214,
+        55.689086,
+        37.628868,
+        55.721427
+      ],
       "category": "district",
+      "center": [
+        37.599304,
+        55.705353
+      ],
+      "geometryFile": "data/geo/rel_444908.geojson",
+      "geometrySource": "snapshot(osm-dump)",
+      "hasPolygon": true,
       "id": "rel_444908",
       "name": "Донской",
       "nameRaw": "Донской район",
       "okrug": "Южный",
       "osmId": 444908,
       "osmType": "relation",
+      "pointsCount": 124,
+      "propsFile": "data/props/rel_444908.json",
+      "propsHash": "sha1:491b8cc4fddeb74a2e105150e2e864f3fb3a2db0",
+      "simplified": true,
       "slug": "donskoy",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending",
-      "statusReason": "геометрия ещё не скачана (запустите 02)"
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-16T17:50:51Z"
     },
     {
+      "areaKm2": 6.39,
+      "bbox": [
+        37.436484,
+        55.847118,
+        37.496806,
+        55.884165
+      ],
       "category": "district",
+      "center": [
+        37.465829,
+        55.8657
+      ],
+      "geometryFile": "data/geo/rel_445273.geojson",
+      "geometrySource": "snapshot(osm-dump)",
+      "hasPolygon": true,
       "id": "rel_445273",
       "name": "Левобережный",
       "nameRaw": "район Левобережный",
       "okrug": "Северный",
       "osmId": 445273,
       "osmType": "relation",
+      "pointsCount": 246,
+      "propsFile": "data/props/rel_445273.json",
+      "propsHash": "sha1:0418019d4dcc8e805c9e3068a8088c41e33e1566",
+      "simplified": false,
       "slug": "levoberezhnyy",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending",
-      "statusReason": "геометрия ещё не скачана (запустите 02)"
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-16T17:50:51Z"
     },
     {
+      "areaKm2": 5.257,
+      "bbox": [
+        37.462493,
+        55.852523,
+        37.514195,
+        55.885299
+      ],
       "category": "district",
+      "center": [
+        37.494431,
+        55.868762
+      ],
+      "geometryFile": "data/geo/rel_445274.geojson",
+      "geometrySource": "snapshot(osm-dump)",
+      "hasPolygon": true,
       "id": "rel_445274",
       "name": "Ховрино",
       "nameRaw": "район Ховрино",
       "okrug": "Северный",
       "osmId": 445274,
       "osmType": "relation",
+      "pointsCount": 195,
+      "propsFile": "data/props/rel_445274.json",
+      "propsHash": "sha1:f11b85488fefc1520fccbdd51f8da2c06ead8def",
+      "simplified": false,
       "slug": "khovrino",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending",
-      "statusReason": "геометрия ещё не скачана (запустите 02)"
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-16T17:50:51Z"
     },
     {
+      "areaKm2": 7.59,
+      "bbox": [
+        37.473697,
+        55.848356,
+        37.566907,
+        55.892817
+      ],
       "category": "district",
+      "center": [
+        37.520878,
+        55.870515
+      ],
+      "geometryFile": "data/geo/rel_445275.geojson",
+      "geometrySource": "snapshot(osm-dump)",
+      "hasPolygon": true,
       "id": "rel_445275",
       "name": "Западное Дегунино",
       "nameRaw": "район Западное Дегунино",
       "okrug": "Северный",
       "osmId": 445275,
       "osmType": "relation",
+      "pointsCount": 245,
+      "propsFile": "data/props/rel_445275.json",
+      "propsHash": "sha1:d60538c7058a20c48fb7388ad886e43ff3c76f31",
+      "simplified": false,
       "slug": "zapadnoe-degunino",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending",
-      "statusReason": "геометрия ещё не скачана (запустите 02)"
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-16T17:50:51Z"
     },
     {
+      "areaKm2": 10.489,
+      "bbox": [
+        37.531778,
+        55.804883,
+        37.58473,
+        55.84973
+      ],
       "category": "district",
+      "center": [
+        37.55318,
+        55.827527
+      ],
+      "geometryFile": "data/geo/rel_445276.geojson",
+      "geometrySource": "snapshot(osm-dump)",
+      "hasPolygon": true,
       "id": "rel_445276",
       "name": "Тимирязевский",
       "nameRaw": "Тимирязевский район",
       "okrug": "Северный",
       "osmId": 445276,
       "osmType": "relation",
+      "pointsCount": 209,
+      "propsFile": "data/props/rel_445276.json",
+      "propsHash": "sha1:230b1af58b8cb7443623a38c205d58833d67161b",
+      "simplified": false,
       "slug": "timiryazevskiy",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending",
-      "statusReason": "геометрия ещё не скачана (запустите 02)"
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-16T17:50:51Z"
     },
     {
+      "areaKm2": 4.784,
+      "bbox": [
+        37.504837,
+        55.811897,
+        37.560539,
+        55.848356
+      ],
       "category": "district",
+      "center": [
+        37.521663,
+        55.830146
+      ],
+      "geometryFile": "data/geo/rel_445277.geojson",
+      "geometrySource": "snapshot(osm-dump)",
+      "hasPolygon": true,
       "id": "rel_445277",
       "name": "Коптево",
       "nameRaw": "район Коптево",
       "okrug": "Северный",
       "osmId": 445277,
       "osmType": "relation",
+      "pointsCount": 123,
+      "propsFile": "data/props/rel_445277.json",
+      "propsHash": "sha1:d20e1a85d6d2557090ac316f0c72314a21b6959e",
+      "simplified": true,
       "slug": "koptevo",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending",
-      "statusReason": "геометрия ещё не скачана (запустите 02)"
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-16T17:50:51Z"
     },
     {
+      "areaKm2": 7.059,
+      "bbox": [
+        37.496254,
+        55.872827,
+        37.551978,
+        55.907567
+      ],
       "category": "district",
+      "center": [
+        37.525615,
+        55.889929
+      ],
+      "geometryFile": "data/geo/rel_445278.geojson",
+      "geometrySource": "snapshot(osm-dump)",
+      "hasPolygon": true,
       "id": "rel_445278",
       "name": "Дмитровский",
       "nameRaw": "Дмитровский район",
       "okrug": "Северный",
       "osmId": 445278,
       "osmType": "relation",
+      "pointsCount": 196,
+      "propsFile": "data/props/rel_445278.json",
+      "propsHash": "sha1:12c6b4cdec74c4213095a7f726257b1ad44b8099",
+      "simplified": false,
       "slug": "dmitrovskiy",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending",
-      "statusReason": "геометрия ещё не скачана (запустите 02)"
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-16T17:50:51Z"
     },
     {
+      "areaKm2": 9.221,
+      "bbox": [
+        37.393752,
+        55.848744,
+        37.460847,
+        55.879579
+      ],
       "category": "district",
+      "center": [
+        37.428226,
+        55.863656
+      ],
+      "geometryFile": "data/geo/rel_445279.geojson",
+      "geometrySource": "snapshot(osm-dump)",
+      "hasPolygon": true,
       "id": "rel_445279",
       "name": "Северное Тушино",
       "nameRaw": "район Северное Тушино",
       "okrug": "Северо-Западный",
       "osmId": 445279,
       "osmType": "relation",
+      "pointsCount": 168,
+      "propsFile": "data/props/rel_445279.json",
+      "propsHash": "sha1:041a2e5b56fdec915341ab34279015d05c67ed9a",
+      "simplified": false,
       "slug": "severnoe-tushino",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending",
-      "statusReason": "геометрия ещё не скачана (запустите 02)"
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-16T17:50:51Z"
     },
     {
+      "areaKm2": 3.5,
+      "bbox": [
+        37.486858,
+        55.791084,
+        37.520439,
+        55.815334
+      ],
       "category": "district",
+      "center": [
+        37.507896,
+        55.803236
+      ],
+      "geometryFile": "data/geo/rel_445280.geojson",
+      "geometrySource": "snapshot(osm-dump)",
+      "hasPolygon": true,
       "id": "rel_445280",
       "name": "Сокол",
       "nameRaw": "район Сокол",
       "okrug": "Северный",
       "osmId": 445280,
       "osmType": "relation",
+      "pointsCount": 121,
+      "propsFile": "data/props/rel_445280.json",
+      "propsHash": "sha1:31a0ff434e03a9e0961730c9f4f199642e758241",
+      "simplified": false,
       "slug": "sokol",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending",
-      "statusReason": "геометрия ещё не скачана (запустите 02)"
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-16T17:50:51Z"
     },
     {
+      "areaKm2": 2.64,
+      "bbox": [
+        37.548461,
+        55.79141,
+        37.58653,
+        55.808287
+      ],
       "category": "district",
+      "center": [
+        37.570189,
+        55.799883
+      ],
+      "geometryFile": "data/geo/rel_445281.geojson",
+      "geometrySource": "snapshot(osm-dump)",
+      "hasPolygon": true,
       "id": "rel_445281",
       "name": "Савёловский",
       "nameRaw": "Савёловский район",
       "okrug": "Северный",
       "osmId": 445281,
       "osmType": "relation",
+      "pointsCount": 158,
+      "propsFile": "data/props/rel_445281.json",
+      "propsHash": "sha1:2b436d5f95b30fee3a679d52b6cba04b062912f1",
+      "simplified": false,
       "slug": "savelovskiy",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending",
-      "statusReason": "геометрия ещё не скачана (запустите 02)"
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-16T17:50:51Z"
     },
     {
+      "areaKm2": 10.034,
+      "bbox": [
+        37.571371,
+        55.846482,
+        37.635109,
+        55.880334
+      ],
       "category": "district",
+      "center": [
+        37.603778,
+        55.863444
+      ],
+      "geometryFile": "data/geo/rel_445282.geojson",
+      "geometrySource": "snapshot(osm-dump)",
+      "hasPolygon": true,
       "id": "rel_445282",
       "name": "Отрадное",
       "nameRaw": "район Отрадное",
       "okrug": "Северо-Восточный",
       "osmId": 445282,
       "osmType": "relation",
+      "pointsCount": 203,
+      "propsFile": "data/props/rel_445282.json",
+      "propsHash": "sha1:86ab1db251536cba93c416193392e53d31d0466e",
+      "simplified": true,
       "slug": "otradnoe",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending",
-      "statusReason": "геометрия ещё не скачана (запустите 02)"
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-16T17:50:51Z"
     },
     {
+      "areaKm2": 15.847,
+      "bbox": [
+        37.33132,
+        55.908196,
+        37.422458,
+        55.95729
+      ],
       "category": "district",
+      "center": [
+        37.372819,
+        55.932844
+      ],
+      "geometryFile": "data/geo/rel_445283.geojson",
+      "geometrySource": "snapshot(osm-dump)",
+      "hasPolygon": true,
       "id": "rel_445283",
       "name": "Молжаниновский",
       "nameRaw": "Молжаниновский район",
       "okrug": "Северный",
       "osmId": 445283,
       "osmType": "relation",
+      "pointsCount": 224,
+      "propsFile": "data/props/rel_445283.json",
+      "propsHash": "sha1:fe9fe4692f8e1f44cf6ec77146b162139586a8bd",
+      "simplified": true,
       "slug": "molzhaninovskiy",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending",
-      "statusReason": "геометрия ещё не скачана (запустите 02)"
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-16T17:50:51Z"
     },
     {
+      "areaKm2": 10.544,
+      "bbox": [
+        37.519235,
+        55.907117,
+        37.580707,
+        55.957772
+      ],
       "category": "district",
+      "center": [
+        37.543036,
+        55.93254
+      ],
+      "geometryFile": "data/geo/rel_445284.geojson",
+      "geometrySource": "snapshot(osm-dump)",
+      "hasPolygon": true,
       "id": "rel_445284",
       "name": "Северный",
       "nameRaw": "район Северный",
       "okrug": "Северо-Восточный",
       "osmId": 445284,
       "osmType": "relation",
+      "pointsCount": 140,
+      "propsFile": "data/props/rel_445284.json",
+      "propsHash": "sha1:5d8715236852749b46996e64395bc984b3b27248",
+      "simplified": false,
       "slug": "severnyy",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending",
-      "statusReason": "геометрия ещё не скачана (запустите 02)"
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-16T17:50:51Z"
     },
     {
+      "areaKm2": 3.867,
+      "bbox": [
+        37.543045,
+        55.854421,
+        37.574681,
+        55.897775
+      ],
       "category": "district",
+      "center": [
+        37.563295,
+        55.875872
+      ],
+      "geometryFile": "data/geo/rel_445285.geojson",
+      "geometrySource": "snapshot(osm-dump)",
+      "hasPolygon": true,
       "id": "rel_445285",
       "name": "Восточное Дегунино",
       "nameRaw": "район Восточное Дегунино",
       "okrug": "Северный",
       "osmId": 445285,
       "osmType": "relation",
+      "pointsCount": 198,
+      "propsFile": "data/props/rel_445285.json",
+      "propsHash": "sha1:231f6489afea250bc25c02c287568651e08a291c",
+      "simplified": false,
       "slug": "vostochnoe-degunino",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending",
-      "statusReason": "геометрия ещё не скачана (запустите 02)"
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-16T17:50:51Z"
     },
     {
+      "areaKm2": 8.828,
+      "bbox": [
+        37.464463,
+        55.837167,
+        37.555184,
+        55.86769
+      ],
       "category": "district",
+      "center": [
+        37.52237,
+        55.851948
+      ],
+      "geometryFile": "data/geo/rel_445297.geojson",
+      "geometrySource": "snapshot(osm-dump)",
+      "hasPolygon": true,
       "id": "rel_445297",
       "name": "Головинский",
       "nameRaw": "Головинский район",
       "okrug": "Северный",
       "osmId": 445297,
       "osmType": "relation",
+      "pointsCount": 240,
+      "propsFile": "data/props/rel_445297.json",
+      "propsHash": "sha1:854e8fcf86afcf4f989cf5758d0337e42ce3a0a0",
+      "simplified": false,
       "slug": "golovinskiy",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending",
-      "statusReason": "геометрия ещё не скачана (запустите 02)"
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-16T17:50:51Z"
     },
     {
+      "areaKm2": 4.048,
+      "bbox": [
+        37.540873,
+        55.773408,
+        37.588633,
+        55.793438
+      ],
       "category": "district",
+      "center": [
+        37.565247,
+        55.783368
+      ],
+      "geometryFile": "data/geo/rel_445298.geojson",
+      "geometrySource": "snapshot(osm-dump)",
+      "hasPolygon": true,
       "id": "rel_445298",
       "name": "Беговой",
       "nameRaw": "район Беговой",
       "okrug": "Северный",
       "osmId": 445298,
       "osmType": "relation",
+      "pointsCount": 149,
+      "propsFile": "data/props/rel_445298.json",
+      "propsHash": "sha1:8d3c56fa6d191edc25d508bbae2a9217e1c3c40f",
+      "simplified": false,
       "slug": "begovoy",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending",
-      "statusReason": "геометрия ещё не скачана (запустите 02)"
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-16T17:50:51Z"
     },
     {
+      "areaKm2": 8.535,
+      "bbox": [
+        37.503821,
+        55.759846,
+        37.55503,
+        55.803737
+      ],
       "category": "district",
+      "center": [
+        37.525464,
+        55.781661
+      ],
+      "geometryFile": "data/geo/rel_445299.geojson",
+      "geometrySource": "snapshot(osm-dump)",
+      "hasPolygon": true,
       "id": "rel_445299",
       "name": "Хорошёвский",
       "nameRaw": "Хорошёвский район",
       "okrug": "Северный",
       "osmId": 445299,
       "osmType": "relation",
+      "pointsCount": 249,
+      "propsFile": "data/props/rel_445299.json",
+      "propsHash": "sha1:52a72c1e5945ab01c6841e92c0a0548ccb51656c",
+      "simplified": false,
       "slug": "khoroshevskiy",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending",
-      "statusReason": "геометрия ещё не скачана (запустите 02)"
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-16T17:50:51Z"
     },
     {
+      "areaKm2": 5.321,
+      "bbox": [
+        37.471678,
+        55.814751,
+        37.521615,
+        55.841335
+      ],
       "category": "district",
+      "center": [
+        37.49544,
+        55.82807
+      ],
+      "geometryFile": "data/geo/rel_446078.geojson",
+      "geometrySource": "snapshot(osm-dump)",
+      "hasPolygon": true,
       "id": "rel_446078",
       "name": "Войковский",
       "nameRaw": "Войковский район",
       "okrug": "Северный",
       "osmId": 446078,
       "osmType": "relation",
+      "pointsCount": 202,
+      "propsFile": "data/props/rel_446078.json",
+      "propsHash": "sha1:e90f0c032eceef906e1ccce5424249e8fc0defe2",
+      "simplified": false,
       "slug": "voykovskiy",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending",
-      "statusReason": "геометрия ещё не скачана (запустите 02)"
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-16T17:50:51Z"
     },
     {
+      "areaKm2": 4.658,
+      "bbox": [
+        37.51101,
+        55.785482,
+        37.574496,
+        55.815609
+      ],
       "category": "district",
+      "center": [
+        37.543849,
+        55.80051
+      ],
+      "geometryFile": "data/geo/rel_446079.geojson",
+      "geometrySource": "snapshot(osm-dump)",
+      "hasPolygon": true,
       "id": "rel_446079",
       "name": "Аэропорт",
       "nameRaw": "район Аэропорт",
       "okrug": "Северный",
       "osmId": 446079,
       "osmType": "relation",
+      "pointsCount": 164,
+      "propsFile": "data/props/rel_446079.json",
+      "propsHash": "sha1:a12956c95c713361d116d0e1f09b7cfd27489795",
+      "simplified": false,
       "slug": "aeroport",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending",
-      "statusReason": "геометрия ещё не скачана (запустите 02)"
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-16T17:50:51Z"
     },
     {
+      "areaKm2": 7.873,
+      "bbox": [
+        37.391822,
+        55.831742,
+        37.470349,
+        55.853004
+      ],
       "category": "district",
+      "center": [
+        37.43197,
+        55.842532
+      ],
+      "geometryFile": "data/geo/rel_446080.geojson",
+      "geometrySource": "snapshot(osm-dump)",
+      "hasPolygon": true,
       "id": "rel_446080",
       "name": "Южное Тушино",
       "nameRaw": "район Южное Тушино",
       "okrug": "Северо-Западный",
       "osmId": 446080,
       "osmType": "relation",
+      "pointsCount": 228,
+      "propsFile": "data/props/rel_446080.json",
+      "propsHash": "sha1:457c4a5c4285a22848077092baedc57498b622ff",
+      "simplified": false,
       "slug": "yuzhnoe-tushino",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending",
-      "statusReason": "геометрия ещё не скачана (запустите 02)"
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-16T17:50:51Z"
     },
     {
+      "areaKm2": 13.062,
+      "bbox": [
+        37.394439,
+        55.806548,
+        37.493366,
+        55.842726
+      ],
       "category": "district",
+      "center": [
+        37.450401,
+        55.825025
+      ],
+      "geometryFile": "data/geo/rel_446081.geojson",
+      "geometrySource": "snapshot(osm-dump)",
+      "hasPolygon": true,
       "id": "rel_446081",
       "name": "Покровское-Стрешнево",
       "nameRaw": "район Покровское-Стрешнево",
       "okrug": "Северо-Западный",
       "osmId": 446081,
       "osmType": "relation",
+      "pointsCount": 213,
+      "propsFile": "data/props/rel_446081.json",
+      "propsHash": "sha1:f6425939327f04e22495bee5a947fe25121c4518",
+      "simplified": false,
       "slug": "pokrovskoe-streshnevo",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending",
-      "statusReason": "геометрия ещё не скачана (запустите 02)"
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-16T17:50:51Z"
     },
     {
+      "areaKm2": 3.288,
+      "bbox": [
+        37.529658,
+        55.848476,
+        37.573772,
+        55.879081
+      ],
       "category": "district",
+      "center": [
+        37.557322,
+        55.863739
+      ],
+      "geometryFile": "data/geo/rel_446082.geojson",
+      "geometrySource": "snapshot(osm-dump)",
+      "hasPolygon": true,
       "id": "rel_446082",
       "name": "Бескудниковский",
       "nameRaw": "Бескудниковский район",
       "okrug": "Северный",
       "osmId": 446082,
       "osmType": "relation",
+      "pointsCount": 249,
+      "propsFile": "data/props/rel_446082.json",
+      "propsHash": "sha1:2d05071d72b6a559e99ba6e14c7bc92b258477e3",
+      "simplified": false,
       "slug": "beskudnikovskiy",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending",
-      "statusReason": "геометрия ещё не скачана (запустите 02)"
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-16T17:50:51Z"
     },
     {
+      "areaKm2": 3.288,
+      "bbox": [
+        37.567405,
+        55.869533,
+        37.607541,
+        55.887302
+      ],
       "category": "district",
+      "center": [
+        37.58677,
+        55.878695
+      ],
+      "geometryFile": "data/geo/rel_446083.geojson",
+      "geometrySource": "snapshot(osm-dump)",
+      "hasPolygon": true,
       "id": "rel_446083",
       "name": "Алтуфьевский",
       "nameRaw": "Алтуфьевский район",
       "okrug": "Северо-Восточный",
       "osmId": 446083,
       "osmType": "relation",
+      "pointsCount": 73,
+      "propsFile": "data/props/rel_446083.json",
+      "propsHash": "sha1:b8caeb105d3cb04027469cf1177793f6c67f76e3",
+      "simplified": false,
       "slug": "altufevskiy",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending",
-      "statusReason": "геометрия ещё не скачана (запустите 02)"
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-16T17:50:51Z"
     },
     {
+      "areaKm2": 5.631,
+      "bbox": [
+        37.536834,
+        55.886951,
+        37.590977,
+        55.913656
+      ],
       "category": "district",
+      "center": [
+        37.566279,
+        55.900157
+      ],
+      "geometryFile": "data/geo/rel_446084.geojson",
+      "geometrySource": "snapshot(osm-dump)",
+      "hasPolygon": true,
       "id": "rel_446084",
       "name": "Лианозово",
       "nameRaw": "район Лианозово",
       "okrug": "Северо-Восточный",
       "osmId": 446084,
       "osmType": "relation",
+      "pointsCount": 68,
+      "propsFile": "data/props/rel_446084.json",
+      "propsHash": "sha1:fc689c3b5adaba4c43496709c7f55d8669246b16",
+      "simplified": false,
       "slug": "lianozovo",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending",
-      "statusReason": "геометрия ещё не скачана (запустите 02)"
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-16T17:50:51Z"
     },
     {
+      "areaKm2": 6.397,
+      "bbox": [
+        37.586677,
+        55.879108,
+        37.644067,
+        55.913624
+      ],
       "category": "district",
+      "center": [
+        37.612989,
+        55.895319
+      ],
+      "geometryFile": "data/geo/rel_446085.geojson",
+      "geometrySource": "snapshot(osm-dump)",
+      "hasPolygon": true,
       "id": "rel_446085",
       "name": "Бибирево",
       "nameRaw": "район Бибирево",
       "okrug": "Северо-Восточный",
       "osmId": 446085,
       "osmType": "relation",
+      "pointsCount": 176,
+      "propsFile": "data/props/rel_446085.json",
+      "propsHash": "sha1:4863b01db792b5981069d913c4808981138bc06f",
+      "simplified": false,
       "slug": "bibirevo",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending",
-      "statusReason": "геометрия ещё не скачана (запустите 02)"
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-16T17:50:51Z"
     },
     {
+      "areaKm2": 5.704,
+      "bbox": [
+        37.619648,
+        55.876609,
+        37.685259,
+        55.897837
+      ],
       "category": "district",
+      "center": [
+        37.65177,
+        55.887222
+      ],
+      "geometryFile": "data/geo/rel_446086.geojson",
+      "geometrySource": "snapshot(osm-dump)",
+      "hasPolygon": true,
       "id": "rel_446086",
       "name": "Северное Медведково",
       "nameRaw": "район Северное Медведково",
       "okrug": "Северо-Восточный",
       "osmId": 446086,
       "osmType": "relation",
+      "pointsCount": 215,
+      "propsFile": "data/props/rel_446086.json",
+      "propsHash": "sha1:4d3e62439b7dc52df0df025e6300ae97266fbf94",
+      "simplified": false,
       "slug": "severnoe-medvedkovo",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending",
-      "statusReason": "геометрия ещё не скачана (запустите 02)"
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-16T17:50:51Z"
     },
     {
+      "areaKm2": 3.874,
+      "bbox": [
+        37.614222,
+        55.86137,
+        37.658678,
+        55.885722
+      ],
       "category": "district",
+      "center": [
+        37.638753,
+        55.873484
+      ],
+      "geometryFile": "data/geo/rel_446087.geojson",
+      "geometrySource": "snapshot(osm-dump)",
+      "hasPolygon": true,
       "id": "rel_446087",
       "name": "Южное Медведково",
       "nameRaw": "район Южное Медведково",
       "okrug": "Северо-Восточный",
       "osmId": 446087,
       "osmType": "relation",
+      "pointsCount": 234,
+      "propsFile": "data/props/rel_446087.json",
+      "propsHash": "sha1:08836cd30b0dd2682bfaf49cc6b40eb443454e47",
+      "simplified": true,
       "slug": "yuzhnoe-medvedkovo",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending",
-      "statusReason": "геометрия ещё не скачана (запустите 02)"
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-16T17:50:51Z"
     },
     {
+      "areaKm2": 7.01,
+      "bbox": [
+        37.437955,
+        55.709959,
+        37.498568,
+        55.743053
+      ],
       "category": "district",
+      "center": [
+        37.472416,
+        55.725175
+      ],
+      "geometryFile": "data/geo/rel_446111.geojson",
+      "geometrySource": "snapshot(osm-dump)",
+      "hasPolygon": true,
       "id": "rel_446111",
       "name": "Фили-Давыдково",
       "nameRaw": "район Фили-Давыдково",
       "okrug": "Западный",
       "osmId": 446111,
       "osmType": "relation",
+      "pointsCount": 246,
+      "propsFile": "data/props/rel_446111.json",
+      "propsHash": "sha1:9b36efd5c74db89e4e5d89edf98bb04d63b30d82",
+      "simplified": true,
       "slug": "fili-davydkovo",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending",
-      "statusReason": "геометрия ещё не скачана (запустите 02)"
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-16T17:50:51Z"
     },
     {
+      "areaKm2": 9.591,
+      "bbox": [
+        37.426586,
+        55.733015,
+        37.522422,
+        55.768194
+      ],
       "category": "district",
+      "center": [
+        37.497656,
+        55.750671
+      ],
+      "geometryFile": "data/geo/rel_446112.geojson",
+      "geometrySource": "snapshot(osm-dump)",
+      "hasPolygon": true,
       "id": "rel_446112",
       "name": "Филёвский Парк",
       "nameRaw": "район Филёвский Парк",
       "okrug": "Западный",
       "osmId": 446112,
       "osmType": "relation",
+      "pointsCount": 131,
+      "propsFile": "data/props/rel_446112.json",
+      "propsHash": "sha1:b25409db2e793c58e21e131e01cbc931c7253966",
+      "simplified": false,
       "slug": "filevskiy-park",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending",
-      "statusReason": "геометрия ещё не скачана (запустите 02)"
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-16T17:50:51Z"
     },
     {
+      "areaKm2": 7.771,
+      "bbox": [
+        37.489294,
+        55.722854,
+        37.574492,
+        55.753597
+      ],
       "category": "district",
+      "center": [
+        37.538195,
+        55.738282
+      ],
+      "geometryFile": "data/geo/rel_446114.geojson",
+      "geometrySource": "snapshot(osm-dump)",
+      "hasPolygon": true,
       "id": "rel_446114",
       "name": "Дорогомилово",
       "nameRaw": "район Дорогомилово",
       "okrug": "Западный",
       "osmId": 446114,
       "osmType": "relation",
+      "pointsCount": 98,
+      "propsFile": "data/props/rel_446114.json",
+      "propsHash": "sha1:5efcdf6a16cc5db6a717edb9c4506069335e8d3d",
+      "simplified": false,
       "slug": "dorogomilovo",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending",
-      "statusReason": "геометрия ещё не скачана (запустите 02)"
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-16T17:50:51Z"
     },
     {
+      "areaKm2": 18.762,
+      "bbox": [
+        37.466318,
+        55.678843,
+        37.559232,
+        55.736211
+      ],
       "category": "district",
+      "center": [
+        37.522029,
+        55.707568
+      ],
+      "geometryFile": "data/geo/rel_446115.geojson",
+      "geometrySource": "snapshot(osm-dump)",
+      "hasPolygon": true,
       "id": "rel_446115",
       "name": "Раменки",
       "nameRaw": "район Раменки",
       "okrug": "Западный",
       "osmId": 446115,
       "osmType": "relation",
+      "pointsCount": 174,
+      "propsFile": "data/props/rel_446115.json",
+      "propsHash": "sha1:1529b37c9dfd05fb3563df60822e7476969b3ec8",
+      "simplified": true,
       "slug": "ramenki",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending",
-      "statusReason": "геометрия ещё не скачана (запустите 02)"
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-16T17:50:51Z"
     },
     {
+      "areaKm2": 18.569,
+      "bbox": [
+        37.367854,
+        55.62618,
+        37.456848,
+        55.680776
+      ],
       "category": "district",
+      "center": [
+        37.404229,
+        55.654552
+      ],
+      "geometryFile": "data/geo/rel_446116.geojson",
+      "geometrySource": "snapshot(osm-dump)",
+      "hasPolygon": true,
       "id": "rel_446116",
       "name": "Солнцево",
       "nameRaw": "район Солнцево",
       "okrug": "Западный",
       "osmId": 446116,
       "osmType": "relation",
+      "pointsCount": 230,
+      "propsFile": "data/props/rel_446116.json",
+      "propsHash": "sha1:1836ca08dc888f2c0bf8110b3eb892fd895b07fa",
+      "simplified": false,
       "slug": "solntsevo",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending",
-      "statusReason": "геометрия ещё не скачана (запустите 02)"
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-16T17:50:51Z"
     },
     {
+      "areaKm2": 11.722,
+      "bbox": [
+        37.329818,
+        55.614696,
+        37.418492,
+        55.669124
+      ],
       "category": "district",
+      "center": [
+        37.352941,
+        55.641889
+      ],
+      "geometryFile": "data/geo/rel_446117.geojson",
+      "geometrySource": "snapshot(osm-dump)",
+      "hasPolygon": true,
       "id": "rel_446117",
       "name": "Ново-Переделкино",
       "nameRaw": "Ново-Переделкино",
       "okrug": "Западный",
       "osmId": 446117,
       "osmType": "relation",
+      "pointsCount": 245,
+      "propsFile": "data/props/rel_446117.json",
+      "propsHash": "sha1:970f5e152b9cd5f73fe4ef5609c2c82cc3ae50d1",
+      "simplified": true,
       "slug": "novo-peredelkino",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending",
-      "statusReason": "геометрия ещё не скачана (запустите 02)"
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-16T17:50:51Z"
     },
     {
+      "areaKm2": 8.326,
+      "bbox": [
+        37.663447,
+        55.838336,
+        37.734784,
+        55.88591
+      ],
       "category": "district",
+      "center": [
+        37.695975,
+        55.862065
+      ],
+      "geometryFile": "data/geo/rel_446271.geojson",
+      "geometrySource": "snapshot(osm-dump)",
+      "hasPolygon": true,
       "id": "rel_446271",
       "name": "Ярославский",
       "nameRaw": "Ярославский район",
       "okrug": "Северо-Восточный",
       "osmId": 446271,
       "osmType": "relation",
+      "pointsCount": 200,
+      "propsFile": "data/props/rel_446271.json",
+      "propsHash": "sha1:1070baf3965848db653eaf50b1fc1fcaa91c82bd",
+      "simplified": false,
       "slug": "yaroslavskiy",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending",
-      "statusReason": "геометрия ещё не скачана (запустите 02)"
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-16T17:50:51Z"
     },
     {
+      "areaKm2": 3.5,
+      "bbox": [
+        37.632015,
+        55.824394,
+        37.671575,
+        55.845745
+      ],
       "category": "district",
+      "center": [
+        37.652476,
+        55.835012
+      ],
+      "geometryFile": "data/geo/rel_446272.geojson",
+      "geometrySource": "snapshot(osm-dump)",
+      "hasPolygon": true,
       "id": "rel_446272",
       "name": "Ростокино",
       "nameRaw": "район Ростокино",
       "okrug": "Северо-Восточный",
       "osmId": 446272,
       "osmType": "relation",
+      "pointsCount": 160,
+      "propsFile": "data/props/rel_446272.json",
+      "propsHash": "sha1:4a4ebf0247cb099933969076c5dc2fef99327c5c",
+      "simplified": false,
       "slug": "rostokino",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending",
-      "statusReason": "геометрия ещё не скачана (запустите 02)"
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-16T17:50:51Z"
     },
     {
+      "areaKm2": 4.807,
+      "bbox": [
+        37.717103,
+        55.688958,
+        37.756041,
+        55.725101
+      ],
       "category": "district",
+      "center": [
+        37.737795,
+        55.706825
+      ],
+      "geometryFile": "data/geo/rel_455184.geojson",
+      "geometrySource": "snapshot(osm-dump)",
+      "hasPolygon": true,
       "id": "rel_455184",
       "name": "Текстильщики",
       "nameRaw": "район Текстильщики",
       "okrug": "Юго-Восточный",
       "osmId": 455184,
       "osmType": "relation",
+      "pointsCount": 191,
+      "propsFile": "data/props/rel_455184.json",
+      "propsHash": "sha1:a168c67a2ce00b56557076a838d2f2008fff6335",
+      "simplified": false,
       "slug": "tekstilshchiki",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending",
-      "statusReason": "геометрия ещё не скачана (запустите 02)"
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-16T17:50:51Z"
     },
     {
+      "areaKm2": 17.809,
+      "bbox": [
+        37.713129,
+        55.656475,
+        37.841627,
+        55.691934
+      ],
       "category": "district",
+      "center": [
+        37.782002,
+        55.674076
+      ],
+      "geometryFile": "data/geo/rel_455203.geojson",
+      "geometrySource": "snapshot(osm-dump)",
+      "hasPolygon": true,
       "id": "rel_455203",
       "name": "Люблино",
       "nameRaw": "район Люблино",
       "okrug": "Юго-Восточный",
       "osmId": 455203,
       "osmType": "relation",
+      "pointsCount": 199,
+      "propsFile": "data/props/rel_455203.json",
+      "propsHash": "sha1:fe6124facd0bd069eeda9c082df98720ea7885f2",
+      "simplified": true,
       "slug": "lyublino",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending",
-      "statusReason": "геометрия ещё не скачана (запустите 02)"
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-16T17:50:51Z"
     },
     {
+      "areaKm2": 8.091,
+      "bbox": [
+        37.783447,
+        55.62296,
+        37.84139,
+        55.658498
+      ],
       "category": "district",
+      "center": [
+        37.803929,
+        55.640763
+      ],
+      "geometryFile": "data/geo/rel_455208.geojson",
+      "geometrySource": "snapshot(osm-dump)",
+      "hasPolygon": true,
       "id": "rel_455208",
       "name": "Капотня",
       "nameRaw": "район Капотня",
       "okrug": "Юго-Восточный",
       "osmId": 455208,
       "osmType": "relation",
+      "pointsCount": 131,
+      "propsFile": "data/props/rel_455208.json",
+      "propsHash": "sha1:fbbf6eeff1d6499544c9dd8d99b2c4ab453c3d1e",
+      "simplified": false,
       "slug": "kapotnya",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending",
-      "statusReason": "геометрия ещё не скачана (запустите 02)"
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-16T17:50:51Z"
     },
     {
+      "areaKm2": 11.738,
+      "bbox": [
+        37.692906,
+        55.639457,
+        37.787963,
+        55.668861
+      ],
       "category": "district",
+      "center": [
+        37.747213,
+        55.654828
+      ],
+      "geometryFile": "data/geo/rel_455222.geojson",
+      "geometrySource": "snapshot(osm-dump)",
+      "hasPolygon": true,
       "id": "rel_455222",
       "name": "Марьино",
       "nameRaw": "район Марьино",
       "okrug": "Юго-Восточный",
       "osmId": 455222,
       "osmType": "relation",
+      "pointsCount": 195,
+      "propsFile": "data/props/rel_455222.json",
+      "propsHash": "sha1:4aafacef9bab09be97259fd07903b3b76882465e",
+      "simplified": false,
       "slug": "marino",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending",
-      "statusReason": "геометрия ещё не скачана (запустите 02)"
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-16T17:50:51Z"
     },
     {
+      "areaKm2": 18.423,
+      "bbox": [
+        37.671522,
+        55.643829,
+        37.734906,
+        55.723536
+      ],
       "category": "district",
+      "center": [
+        37.722773,
+        55.684054
+      ],
+      "geometryFile": "data/geo/rel_455451.geojson",
+      "geometrySource": "snapshot(osm-dump)",
+      "hasPolygon": true,
       "id": "rel_455451",
       "name": "Печатники",
       "nameRaw": "район Печатники",
       "okrug": "Юго-Восточный",
       "osmId": 455451,
       "osmType": "relation",
+      "pointsCount": 203,
+      "propsFile": "data/props/rel_455451.json",
+      "propsHash": "sha1:c6fbcb5d79b9cb3fa5936e4142f1bebd1f275c04",
+      "simplified": false,
       "slug": "pechatniki",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending",
-      "statusReason": "геометрия ещё не скачана (запустите 02)"
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-16T17:50:51Z"
     },
     {
+      "areaKm2": 9.568,
+      "bbox": [
+        37.653488,
+        55.65017,
+        37.712379,
+        55.700741
+      ],
       "category": "district",
+      "center": [
+        37.681068,
+        55.675477
+      ],
+      "geometryFile": "data/geo/rel_455460.geojson",
+      "geometrySource": "snapshot(osm-dump)",
+      "hasPolygon": true,
       "id": "rel_455460",
       "name": "Нагатинский Затон",
       "nameRaw": "район Нагатинский Затон",
       "okrug": "Южный",
       "osmId": 455460,
       "osmType": "relation",
+      "pointsCount": 70,
+      "propsFile": "data/props/rel_455460.json",
+      "propsHash": "sha1:2990645e19ae29c30f039b4b63ee6988a16803af",
+      "simplified": false,
       "slug": "nagatinskiy-zaton",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending",
-      "statusReason": "геометрия ещё не скачана (запустите 02)"
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-16T17:50:51Z"
     },
     {
+      "areaKm2": 10.075,
+      "bbox": [
+        37.622141,
+        55.627904,
+        37.729574,
+        55.658392
+      ],
       "category": "district",
+      "center": [
+        37.66013,
+        55.642931
+      ],
+      "geometryFile": "data/geo/rel_455528.geojson",
+      "geometrySource": "snapshot(osm-dump)",
+      "hasPolygon": true,
       "id": "rel_455528",
       "name": "Москворечье-Сабурово",
       "nameRaw": "район Москворечье-Сабурово",
       "okrug": "Южный",
       "osmId": 455528,
       "osmType": "relation",
+      "pointsCount": 208,
+      "propsFile": "data/props/rel_455528.json",
+      "propsHash": "sha1:4ad710b58648dfa3dca4e27a93ffdb6d9eb26e8d",
+      "simplified": true,
       "slug": "moskvoreche-saburovo",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending",
-      "statusReason": "геометрия ещё не скачана (запустите 02)"
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-16T17:50:51Z"
     },
     {
+      "areaKm2": 7.41,
+      "bbox": [
+        37.671285,
+        55.605667,
+        37.73037,
+        55.636723
+      ],
       "category": "district",
+      "center": [
+        37.70382,
+        55.620942
+      ],
+      "geometryFile": "data/geo/rel_455539.geojson",
+      "geometrySource": "snapshot(osm-dump)",
+      "hasPolygon": true,
       "id": "rel_455539",
       "name": "Орехово-Борисово Северное",
       "nameRaw": "район Орехово-Борисово Северное",
       "okrug": "Южный",
       "osmId": 455539,
       "osmType": "relation",
+      "pointsCount": 233,
+      "propsFile": "data/props/rel_455539.json",
+      "propsHash": "sha1:d5b14f5e65050e3495eee27dcae76803296e6ba8",
+      "simplified": true,
       "slug": "orekhovo-borisovo-severnoe",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending",
-      "statusReason": "геометрия ещё не скачана (запустите 02)"
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-16T17:50:51Z"
     },
     {
+      "areaKm2": 7.161,
+      "bbox": [
+        37.691397,
+        55.588797,
+        37.785092,
+        55.619148
+      ],
       "category": "district",
+      "center": [
+        37.726934,
+        55.603957
+      ],
+      "geometryFile": "data/geo/rel_456807.geojson",
+      "geometrySource": "snapshot(osm-dump)",
+      "hasPolygon": true,
       "id": "rel_456807",
       "name": "Орехово-Борисово Южное",
       "nameRaw": "Орехово-Борисово Южное",
       "okrug": "Южный",
       "osmId": 456807,
       "osmType": "relation",
+      "pointsCount": 202,
+      "propsFile": "data/props/rel_456807.json",
+      "propsHash": "sha1:37af05eed515403c6c46e2773bb72b674b973c70",
+      "simplified": true,
       "slug": "orekhovo-borisovo-yuzhnoe",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending",
-      "statusReason": "геометрия ещё не скачана (запустите 02)"
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-16T17:50:51Z"
     },
     {
+      "areaKm2": 4.529,
+      "bbox": [
+        37.727347,
+        55.611063,
+        37.775105,
+        55.631431
+      ],
       "category": "district",
+      "center": [
+        37.746439,
+        55.621128
+      ],
+      "geometryFile": "data/geo/rel_531264.geojson",
+      "geometrySource": "snapshot(osm-dump)",
+      "hasPolygon": true,
       "id": "rel_531264",
       "name": "Зябликово",
       "nameRaw": "район Зябликово",
       "okrug": "Южный",
       "osmId": 531264,
       "osmType": "relation",
+      "pointsCount": 205,
+      "propsFile": "data/props/rel_531264.json",
+      "propsHash": "sha1:19c1731c9c3d23f96a4e14c4c5939a9523748cef",
+      "simplified": false,
       "slug": "zyablikovo",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending",
-      "statusReason": "геометрия ещё не скачана (запустите 02)"
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-16T17:50:51Z"
     },
     {
+      "areaKm2": 7.557,
+      "bbox": [
+        37.727121,
+        55.616655,
+        37.793561,
+        55.648739
+      ],
       "category": "district",
+      "center": [
+        37.757252,
+        55.632731
+      ],
+      "geometryFile": "data/geo/rel_531287.geojson",
+      "geometrySource": "snapshot(osm-dump)",
+      "hasPolygon": true,
       "id": "rel_531287",
       "name": "Братеево",
       "nameRaw": "район Братеево",
       "okrug": "Южный",
       "osmId": 531287,
       "osmType": "relation",
+      "pointsCount": 210,
+      "propsFile": "data/props/rel_531287.json",
+      "propsHash": "sha1:4f3743af4b42b178a9b343ab013dc60b3236cb83",
+      "simplified": false,
       "slug": "brateevo",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending",
-      "statusReason": "геометрия ещё не скачана (запустите 02)"
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-16T17:50:51Z"
     },
     {
+      "areaKm2": 7.737,
+      "bbox": [
+        37.62186,
+        55.650638,
+        37.665242,
+        55.691749
+      ],
       "category": "district",
+      "center": [
+        37.644623,
+        55.671858
+      ],
+      "geometryFile": "data/geo/rel_535655.geojson",
+      "geometrySource": "snapshot(osm-dump)",
+      "hasPolygon": true,
       "id": "rel_535655",
       "name": "Нагатино-Садовники",
       "nameRaw": "район Нагатино-Садовники",
       "okrug": "Южный",
       "osmId": 535655,
       "osmType": "relation",
+      "pointsCount": 111,
+      "propsFile": "data/props/rel_535655.json",
+      "propsHash": "sha1:16db6700c90059b89d06e1aa2c121e8cd8751dad",
+      "simplified": false,
       "slug": "nagatino-sadovniki",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending",
-      "statusReason": "геометрия ещё не скачана (запустите 02)"
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-16T17:50:51Z"
     },
     {
+      "areaKm2": 5.342,
+      "bbox": [
+        37.603513,
+        55.640544,
+        37.627157,
+        55.69073
+      ],
       "category": "district",
+      "center": [
+        37.617051,
+        55.665788
+      ],
+      "geometryFile": "data/geo/rel_535662.geojson",
+      "geometrySource": "snapshot(osm-dump)",
+      "hasPolygon": true,
       "id": "rel_535662",
       "name": "Нагорный",
       "nameRaw": "Нагорный район",
       "okrug": "Южный",
       "osmId": 535662,
       "osmType": "relation",
+      "pointsCount": 183,
+      "propsFile": "data/props/rel_535662.json",
+      "propsHash": "sha1:4c9df194e6780768c34f29be2fd15ac927519be3",
+      "simplified": false,
       "slug": "nagornyy",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending",
-      "statusReason": "геометрия ещё не скачана (запустите 02)"
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-16T17:50:51Z"
     },
     {
+      "areaKm2": 6.193,
+      "bbox": [
+        37.577266,
+        55.62067,
+        37.630868,
+        55.645326
+      ],
       "category": "district",
+      "center": [
+        37.602088,
+        55.632936
+      ],
+      "geometryFile": "data/geo/rel_535680.geojson",
+      "geometrySource": "snapshot(osm-dump)",
+      "hasPolygon": true,
       "id": "rel_535680",
       "name": "Чертаново Северное",
       "nameRaw": "район Чертаново Северное",
       "okrug": "Южный",
       "osmId": 535680,
       "osmType": "relation",
+      "pointsCount": 151,
+      "propsFile": "data/props/rel_535680.json",
+      "propsHash": "sha1:4a64d86b7d1599b873365e6aa61308cd551149e1",
+      "simplified": false,
       "slug": "chertanovo-severnoe",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending",
-      "statusReason": "геометрия ещё не скачана (запустите 02)"
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-16T17:50:51Z"
     },
     {
+      "areaKm2": 15.067,
+      "bbox": [
+        37.78719,
+        55.674558,
+        37.864792,
+        55.722106
+      ],
       "category": "district",
+      "center": [
+        37.824511,
+        55.698164
+      ],
+      "geometryFile": "data/geo/rel_548619.geojson",
+      "geometrySource": "snapshot(osm-dump)",
+      "hasPolygon": true,
       "id": "rel_548619",
       "name": "Выхино-Жулебино",
       "nameRaw": "район Выхино-Жулебино",
       "okrug": "Юго-Восточный",
       "osmId": 548619,
       "osmType": "relation",
+      "pointsCount": 175,
+      "propsFile": "data/props/rel_548619.json",
+      "propsHash": "sha1:db7dc50476a784632968be9d3a3380ba6e06f62b",
+      "simplified": true,
       "slug": "vykhino-zhulebino",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending",
-      "statusReason": "геометрия ещё не скачана (запустите 02)"
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-16T17:50:51Z"
     },
     {
+      "areaKm2": 10.5,
+      "bbox": [
+        37.767519,
+        55.709776,
+        37.842684,
+        55.749073
+      ],
       "category": "district",
+      "center": [
+        37.80909,
+        55.729256
+      ],
+      "geometryFile": "data/geo/rel_574667.geojson",
+      "geometrySource": "snapshot(osm-dump)",
+      "hasPolygon": true,
       "id": "rel_574667",
       "name": "Вешняки",
       "nameRaw": "район Вешняки",
       "okrug": "Восточный",
       "osmId": 574667,
       "osmType": "relation",
+      "pointsCount": 64,
+      "propsFile": "data/props/rel_574667.json",
+      "propsHash": "sha1:0d8089aa707ba545b4293690fe7469499fe58a1b",
+      "simplified": false,
       "slug": "veshnyaki",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending",
-      "statusReason": "геометрия ещё не скачана (запустите 02)"
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-16T17:50:51Z"
     },
     {
+      "areaKm2": 14.802,
+      "bbox": [
+        37.640721,
+        55.57163,
+        37.724504,
+        55.621989
+      ],
       "category": "district",
+      "center": [
+        37.682202,
+        55.596776
+      ],
+      "geometryFile": "data/geo/rel_950639.geojson",
+      "geometrySource": "snapshot(osm-dump)",
+      "hasPolygon": true,
       "id": "rel_950639",
       "name": "Бирюлёво Восточное",
       "nameRaw": "район Бирюлёво Восточное",
       "okrug": "Южный",
       "osmId": 950639,
       "osmType": "relation",
+      "pointsCount": 233,
+      "propsFile": "data/props/rel_950639.json",
+      "propsHash": "sha1:8be0b75d5308f476dfd06f8607e8a90bccc6c64f",
+      "simplified": true,
       "slug": "biryulevo-vostochnoe",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending",
-      "statusReason": "геометрия ещё не скачана (запустите 02)"
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-16T17:50:51Z"
     },
     {
+      "areaKm2": 8.316,
+      "bbox": [
+        37.625067,
+        55.610503,
+        37.686955,
+        55.640855
+      ],
       "category": "district",
+      "center": [
+        37.653824,
+        55.625826
+      ],
+      "geometryFile": "data/geo/rel_950641.geojson",
+      "geometrySource": "snapshot(osm-dump)",
+      "hasPolygon": true,
       "id": "rel_950641",
       "name": "Царицыно",
       "nameRaw": "район Царицыно",
       "okrug": "Южный",
       "osmId": 950641,
       "osmType": "relation",
+      "pointsCount": 209,
+      "propsFile": "data/props/rel_950641.json",
+      "propsHash": "sha1:ecbbd2f08a7ee2f65b3404b6419c0e3ee4e44437",
+      "simplified": false,
       "slug": "tsaritsyno",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending",
-      "statusReason": "геометрия ещё не скачана (запустите 02)"
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-16T17:50:51Z"
     },
     {
+      "areaKm2": 8.444,
+      "bbox": [
+        37.613125,
+        55.57163,
+        37.664279,
+        55.610503
+      ],
       "category": "district",
+      "center": [
+        37.635304,
+        55.590977
+      ],
+      "geometryFile": "data/geo/rel_950658.geojson",
+      "geometrySource": "snapshot(osm-dump)",
+      "hasPolygon": true,
       "id": "rel_950658",
       "name": "Бирюлёво Западное",
       "nameRaw": "район Бирюлёво Западное",
       "okrug": "Южный",
       "osmId": 950658,
       "osmType": "relation",
+      "pointsCount": 114,
+      "propsFile": "data/props/rel_950658.json",
+      "propsHash": "sha1:57a538da8cfd40ba4755abf34ee8e50e51e9944e",
+      "simplified": false,
       "slug": "biryulevo-zapadnoe",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending",
-      "statusReason": "геометрия ещё не скачана (запустите 02)"
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-16T17:50:51Z"
     },
     {
+      "areaKm2": 9.113,
+      "bbox": [
+        37.57294,
+        55.566373,
+        37.633218,
+        55.610073
+      ],
       "category": "district",
+      "center": [
+        37.595991,
+        55.58838
+      ],
+      "geometryFile": "data/geo/rel_950664.geojson",
+      "geometrySource": "snapshot(osm-dump)",
+      "hasPolygon": true,
       "id": "rel_950664",
       "name": "Чертаново Южное",
       "nameRaw": "район Чертаново Южное",
       "okrug": "Южный",
       "osmId": 950664,
       "osmType": "relation",
+      "pointsCount": 191,
+      "propsFile": "data/props/rel_950664.json",
+      "propsHash": "sha1:4fc3979b84b00230acae062bec2ddde6b45b4a4b",
+      "simplified": false,
       "slug": "chertanovo-yuzhnoe",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending",
-      "statusReason": "геометрия ещё не скачана (запустите 02)"
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-16T17:50:51Z"
     },
     {
+      "areaKm2": 6.864,
+      "bbox": [
+        37.569798,
+        55.60333,
+        37.640721,
+        55.625402
+      ],
       "category": "district",
+      "center": [
+        37.606495,
+        55.614427
+      ],
+      "geometryFile": "data/geo/rel_951305.geojson",
+      "geometrySource": "snapshot(osm-dump)",
+      "hasPolygon": true,
       "id": "rel_951305",
       "name": "Чертаново Центральное",
       "nameRaw": "район Чертаново Центральное",
       "okrug": "Южный",
       "osmId": 951305,
       "osmType": "relation",
+      "pointsCount": 209,
+      "propsFile": "data/props/rel_951305.json",
+      "propsHash": "sha1:3d746abc9e50c3e104787ff2010ebd33b77b4aef",
+      "simplified": false,
       "slug": "chertanovo-tsentralnoe",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending",
-      "statusReason": "геометрия ещё не скачана (запустите 02)"
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-16T17:50:51Z"
     },
     {
+      "areaKm2": 24.771,
+      "bbox": [
+        37.488333,
+        55.581807,
+        37.585875,
+        55.649463
+      ],
       "category": "district",
+      "center": [
+        37.538424,
+        55.615911
+      ],
+      "geometryFile": "data/geo/rel_951334.geojson",
+      "geometrySource": "snapshot(osm-dump)",
+      "hasPolygon": true,
       "id": "rel_951334",
       "name": "Ясенево",
       "nameRaw": "район Ясенево",
       "okrug": "Юго-Западный",
       "osmId": 951334,
       "osmType": "relation",
+      "pointsCount": 230,
+      "propsFile": "data/props/rel_951334.json",
+      "propsHash": "sha1:57e56eea9615bfdff68f618611928d8bcfbd8d98",
+      "simplified": true,
       "slug": "yasenevo",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending",
-      "statusReason": "геометрия ещё не скачана (запустите 02)"
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-16T17:50:51Z"
     },
     {
+      "areaKm2": 8.377,
+      "bbox": [
+        37.455719,
+        55.608273,
+        37.52049,
+        55.649461
+      ],
       "category": "district",
+      "center": [
+        37.493292,
+        55.629126
+      ],
+      "geometryFile": "data/geo/rel_951336.geojson",
+      "geometrySource": "snapshot(osm-dump)",
+      "hasPolygon": true,
       "id": "rel_951336",
       "name": "Тёплый Стан",
       "nameRaw": "район Тёплый Стан",
       "okrug": "Юго-Западный",
       "osmId": 951336,
       "osmType": "relation",
+      "pointsCount": 215,
+      "propsFile": "data/props/rel_951336.json",
+      "propsHash": "sha1:aabd008ce2e83e1136b24ece350d6182184ad860",
+      "simplified": false,
       "slug": "teplyy-stan",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending",
-      "statusReason": "геометрия ещё не скачана (запустите 02)"
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-16T17:50:51Z"
     },
     {
+      "areaKm2": 7.795,
+      "bbox": [
+        37.498513,
+        55.623632,
+        37.563998,
+        55.657309
+      ],
       "category": "district",
+      "center": [
+        37.525623,
+        55.64066
+      ],
+      "geometryFile": "data/geo/rel_952191.geojson",
+      "geometrySource": "snapshot(osm-dump)",
+      "hasPolygon": true,
       "id": "rel_952191",
       "name": "Коньково",
       "nameRaw": "район Коньково",
       "okrug": "Юго-Западный",
       "osmId": 952191,
       "osmType": "relation",
+      "pointsCount": 134,
+      "propsFile": "data/props/rel_952191.json",
+      "propsHash": "sha1:eadf6cb81733baf25fa59829bc1a347b5c9fe11a",
+      "simplified": true,
       "slug": "konkovo",
       "source": "data/raw/moscow_admin.csv",
-      "status": "pending",
-      "statusReason": "геометрия ещё не скачана (запустите 02)"
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-16T17:50:51Z"
     }
   ],
   "version": 1
