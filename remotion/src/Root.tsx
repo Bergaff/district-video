@@ -44,9 +44,12 @@ const FALLBACK_PROPS: DistrictProps = {
  * 2) defaultProps ниже — чтобы Studio открывалась без props;
  * 3) --props=./public/props.json — если нужно передать файл в public/.
  */
+const DistrictMap: React.FC<DistrictProps> = props => <DistrictAd {...props} mapOnly />;
+
 export const Root: React.FC = () => {
   return (
     <>
+      <Composition id="DistrictMap" component={DistrictMap} durationInFrames={240} fps={30} width={1080} height={1920} defaultProps={FALLBACK_PROPS} />
       {/* Вертикальный формат: 1080×1920, 8 секунд — как раньше */}
       <Composition
         id="DistrictAd"

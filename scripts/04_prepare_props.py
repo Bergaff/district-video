@@ -68,10 +68,11 @@ def build_props(item: dict, stub: dict) -> dict:
 
     feature_props = geo_data["features"][0]["properties"]
     has_polygon = bool(feature_props.get("hasPolygon"))
-    if not has_polygon:
+    is_point = item.get("category") == "point" and feature_props.get("center")
+    if not has_polygon and not is_point:
         raise ValueError(f"{item['id']}: точка без полигона — видео с контуром не построить")
 
-    polygon = polygon_from_geo(geo_data)
+    polygon = [] if is_point else polygon_from_geo(geo_data)
     if len(polygon) > config.MAX_POINTS_HARD_LIMIT + 1:
         raise ValueError(
             f"{item['id']}: {len(polygon)} точек — сначала запустите 03_validate_geometry.py (лимит {config.MAX_POINTS_HARD_LIMIT})"
@@ -90,6 +91,8 @@ def build_props(item: dict, stub: dict) -> dict:
         "pointsCount": feature_props.get("pointsCount"),
     }
 
+    if is_point:
+        return {"district": district, "categories": [], "review": "", "aiHook": ""}
     return {
         "district": district,
         "categories": stub.get("categories", []),
@@ -113,7 +116,7 @@ def prepare_one(item: dict, stub: dict, reg: dict, force: bool = False, quiet: b
     # Готовность «по данным»: если есть хоть один формат с этим hash — не
     # трогаем файл, но и не блокируем рендер другого формата.
     rendered = any(
-        registry.is_rendered(reg, item["id"], new_hash, fmt) for fmt in ("vertical", "phone")
+        registry.is_rendered(reg, item["id"], new_hash, fmt) for fmt in propslib.FORMATS
     )
 
     if rendered and not force:

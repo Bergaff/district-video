@@ -1,32 +1,70 @@
 {
   "count": 26,
-  "generatedAt": "2026-12-11T07:37:54Z",
+  "generatedAt": "2026-12-16T17:57:18Z",
   "items": [
     {
+      "areaKm2": 0.0,
+      "bbox": [
+        37.568924,
+        55.73191,
+        37.568924,
+        55.73191
+      ],
       "category": "point",
+      "center": [
+        37.568924,
+        55.73191
+      ],
+      "geometryFile": "data/geo/node_4254266964.geojson",
+      "geometrySource": "overpass",
+      "hasPolygon": false,
       "id": "node_4254266964",
       "name": "квартал 538",
       "nameRaw": "квартал 538",
       "okrug": null,
       "osmId": 4254266964,
       "osmType": "node",
+      "pointsCount": 1,
+      "propsFile": "data/props/node_4254266964.json",
+      "propsHash": "sha1:3b69b8f850703af6019cf79b982bd6b4a0a15b29",
+      "simplified": true,
       "slug": "kvartal-538",
       "source": "data/raw/moscow_micros.csv",
-      "status": "pending",
-      "statusReason": null
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-16T17:56:20Z"
     },
     {
+      "areaKm2": 0.0,
+      "bbox": [
+        37.561311,
+        55.720617,
+        37.561311,
+        55.720617
+      ],
       "category": "point",
+      "center": [
+        37.561311,
+        55.720617
+      ],
+      "geometryFile": "data/geo/node_4379061181.geojson",
+      "geometrySource": "overpass",
+      "hasPolygon": false,
       "id": "node_4379061181",
       "name": "Лужники",
       "nameRaw": "Лужники",
       "okrug": null,
       "osmId": 4379061181,
       "osmType": "node",
+      "pointsCount": 1,
+      "propsFile": "data/props/node_4379061181.json",
+      "propsHash": "sha1:35ab7eb98378988e95a19d6ebebb227fc64afa33",
+      "simplified": true,
       "slug": "luzhniki",
       "source": "data/raw/moscow_micros.csv",
-      "status": "pending",
-      "statusReason": null
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-16T17:56:20Z"
     },
     {
       "category": "excluded",
@@ -42,17 +80,36 @@
       "statusReason": "excluded by rules (СНТ/ТСЖ/КП)"
     },
     {
+      "areaKm2": 0.032,
+      "bbox": [
+        37.548423,
+        55.788873,
+        37.553748,
+        55.790957
+      ],
       "category": "micro",
+      "center": [
+        37.551154,
+        55.789929
+      ],
+      "geometryFile": "data/geo/rel_11898852.geojson",
+      "geometrySource": "overpass",
+      "hasPolygon": true,
       "id": "rel_11898852",
       "name": "Квартал Искра-Парк",
       "nameRaw": "Квартал «Искра-Парк»",
       "okrug": null,
       "osmId": 11898852,
       "osmType": "relation",
+      "pointsCount": 46,
+      "propsFile": "data/props/rel_11898852.json",
+      "propsHash": "sha1:92420b70de23db7da4a4795a5c6d7bbd0e5674ab",
+      "simplified": false,
       "slug": "kvartal-iskra-park",
       "source": "data/raw/moscow_micros.csv",
-      "status": "pending",
-      "statusReason": null
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-16T17:56:20Z"
     },
     {
       "category": "excluded",
@@ -68,17 +125,36 @@
       "statusReason": "excluded by rules (СНТ/ТСЖ/КП)"
     },
     {
+      "areaKm2": 0.207,
+      "bbox": [
+        37.538813,
+        55.927051,
+        37.546182,
+        55.933176
+      ],
       "category": "micro",
+      "center": [
+        37.54258,
+        55.930024
+      ],
+      "geometryFile": "data/geo/rel_12728771.geojson",
+      "geometrySource": "overpass",
+      "hasPolygon": true,
       "id": "rel_12728771",
       "name": "7В Северного",
       "nameRaw": "Микрорайон 7В Северного",
       "okrug": null,
       "osmId": 12728771,
       "osmType": "relation",
+      "pointsCount": 67,
+      "propsFile": "data/props/rel_12728771.json",
+      "propsHash": "sha1:2867f40a1d5fdcdd611e487b35a657a3db2be8f9",
+      "simplified": false,
       "slug": "7v-severnogo",
       "source": "data/raw/moscow_micros.csv",
-      "status": "pending",
-      "statusReason": null
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-16T17:56:20Z"
     },
     {
       "areaKm2": 0.658,
@@ -103,6 +179,8 @@
       "osmId": 12769223,
       "osmType": "relation",
       "pointsCount": 97,
+      "propsFile": "data/props/rel_12769223.json",
+      "propsHash": "sha1:1b686d13e9c5c4a7ea0d6f00a9ceafe4d42f350d",
       "simplified": false,
       "slug": "zilart",
       "source": "data/raw/moscow_micros.csv",
@@ -111,56 +189,129 @@
       "updatedAt": "2026-12-11T07:37:54Z"
     },
     {
+      "areaKm2": 2.636,
+      "bbox": [
+        37.877228,
+        55.707278,
+        37.914284,
+        55.725759
+      ],
       "category": "micro",
+      "center": [
+        37.895899,
+        55.716408
+      ],
+      "geometryFile": "data/geo/rel_13725622.geojson",
+      "geometrySource": "overpass",
+      "hasPolygon": true,
       "id": "rel_13725622",
       "name": "Кожухово",
       "nameRaw": "Кожухово",
       "okrug": null,
       "osmId": 13725622,
       "osmType": "relation",
+      "pointsCount": 250,
+      "propsFile": "data/props/rel_13725622.json",
+      "propsHash": "sha1:942020b95e2889d023e8d124e966831feffe750f",
+      "simplified": true,
       "slug": "kozhukhovo",
       "source": "data/raw/moscow_micros.csv",
-      "status": "pending",
-      "statusReason": null
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-16T17:56:20Z"
     },
     {
+      "areaKm2": 0.36,
+      "bbox": [
+        37.264368,
+        55.8332,
+        37.291244,
+        55.838757
+      ],
       "category": "residential_complex",
+      "center": [
+        37.280101,
+        55.835982
+      ],
+      "geometryFile": "data/geo/rel_13986398.geojson",
+      "geometrySource": "overpass",
+      "hasPolygon": true,
       "id": "rel_13986398",
       "name": "Изумрудные холмы",
       "nameRaw": "Жилой комплекс «Изумрудные холмы»",
       "okrug": null,
       "osmId": 13986398,
       "osmType": "relation",
+      "pointsCount": 167,
+      "simplified": false,
       "slug": "izumrudnye-kholmy",
       "source": "data/raw/moscow_micros.csv",
-      "status": "pending",
-      "statusReason": null
+      "status": "skipped",
+      "statusReason": "центр вне границ Москвы (Подмосковье?)"
     },
     {
+      "areaKm2": 0.182,
+      "bbox": [
+        37.546346,
+        55.919963,
+        37.55758,
+        55.926544
+      ],
       "category": "micro",
+      "center": [
+        37.549501,
+        55.923445
+      ],
+      "geometryFile": "data/geo/rel_14034809.geojson",
+      "geometrySource": "overpass",
+      "hasPolygon": true,
       "id": "rel_14034809",
       "name": "2-й микрорайон Северного",
       "nameRaw": "2-й микрорайон Северного",
       "okrug": null,
       "osmId": 14034809,
       "osmType": "relation",
+      "pointsCount": 43,
+      "propsFile": "data/props/rel_14034809.json",
+      "propsHash": "sha1:0049e730b7d389aeed999b8a25436105d21c443a",
+      "simplified": false,
       "slug": "2-y-mikrorayon-severnogo",
       "source": "data/raw/moscow_micros.csv",
-      "status": "pending",
-      "statusReason": null
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-16T17:56:20Z"
     },
     {
+      "areaKm2": 0.035,
+      "bbox": [
+        37.508362,
+        55.74179,
+        37.511811,
+        55.744896
+      ],
       "category": "residential_complex",
+      "center": [
+        37.510227,
+        55.743498
+      ],
+      "geometryFile": "data/geo/rel_14182071.geojson",
+      "geometrySource": "overpass",
+      "hasPolygon": true,
       "id": "rel_14182071",
       "name": "Фили Сити",
       "nameRaw": "Жилой квартал «Фили Сити»",
       "okrug": null,
       "osmId": 14182071,
       "osmType": "relation",
+      "pointsCount": 22,
+      "propsFile": "data/props/rel_14182071.json",
+      "propsHash": "sha1:e31121bb9e628cc388b971afb2729929b6c048cd",
+      "simplified": false,
       "slug": "fili-siti",
       "source": "data/raw/moscow_micros.csv",
-      "status": "pending",
-      "statusReason": null
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-16T17:56:20Z"
     },
     {
       "areaKm2": 0.517,
@@ -192,82 +343,196 @@
       "statusReason": "центр вне границ Москвы (Подмосковье?)"
     },
     {
+      "areaKm2": 0.116,
+      "bbox": [
+        37.468077,
+        55.768833,
+        37.476019,
+        55.77546
+      ],
       "category": "residential_complex",
+      "center": [
+        37.474172,
+        55.772176
+      ],
+      "geometryFile": "data/geo/rel_14466395.geojson",
+      "geometrySource": "overpass",
+      "hasPolygon": true,
       "id": "rel_14466395",
       "name": "Wellton Park",
       "nameRaw": "Жилой комплекс «Wellton Park»",
       "okrug": null,
       "osmId": 14466395,
       "osmType": "relation",
+      "pointsCount": 98,
+      "propsFile": "data/props/rel_14466395.json",
+      "propsHash": "sha1:cd1c4fc7ef36c23c211af960184fade25aea36f8",
+      "simplified": false,
       "slug": "wellton-park",
       "source": "data/raw/moscow_micros.csv",
-      "status": "pending",
-      "statusReason": null
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-16T17:56:20Z"
     },
     {
+      "areaKm2": 0.053,
+      "bbox": [
+        37.685696,
+        55.747408,
+        37.694115,
+        55.748886
+      ],
       "category": "micro",
+      "center": [
+        37.689903,
+        55.748154
+      ],
+      "geometryFile": "data/geo/rel_14530497.geojson",
+      "geometrySource": "overpass",
+      "hasPolygon": true,
       "id": "rel_14530497",
       "name": "Квартал Достоинство",
       "nameRaw": "Квартал Достоинство",
       "okrug": null,
       "osmId": 14530497,
       "osmType": "relation",
+      "pointsCount": 27,
+      "propsFile": "data/props/rel_14530497.json",
+      "propsHash": "sha1:c7b38b0282d91db14af7966e320fbc6994297f12",
+      "simplified": false,
       "slug": "kvartal-dostoinstvo",
       "source": "data/raw/moscow_micros.csv",
-      "status": "pending",
-      "statusReason": null
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-16T17:56:20Z"
     },
     {
+      "areaKm2": 0.276,
+      "bbox": [
+        37.640479,
+        55.698432,
+        37.652703,
+        55.703462
+      ],
       "category": "residential_complex",
+      "center": [
+        37.646139,
+        55.700614
+      ],
+      "geometryFile": "data/geo/rel_14615493.geojson",
+      "geometrySource": "overpass",
+      "hasPolygon": true,
       "id": "rel_14615493",
       "name": "Парк Легенд",
       "nameRaw": "Жилой квартал «Парк Легенд»",
       "okrug": null,
       "osmId": 14615493,
       "osmType": "relation",
+      "pointsCount": 60,
+      "propsFile": "data/props/rel_14615493.json",
+      "propsHash": "sha1:61a0889b59562553e6b6726cb541bf7237cb9adc",
+      "simplified": false,
       "slug": "park-legend",
       "source": "data/raw/moscow_micros.csv",
-      "status": "pending",
-      "statusReason": null
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-16T17:56:20Z"
     },
     {
+      "areaKm2": 0.168,
+      "bbox": [
+        37.410124,
+        55.629623,
+        37.420468,
+        55.632825
+      ],
       "category": "residential_complex",
+      "center": [
+        37.415689,
+        55.631459
+      ],
+      "geometryFile": "data/geo/rel_15686450.geojson",
+      "geometrySource": "overpass",
+      "hasPolygon": true,
       "id": "rel_15686450",
       "name": "Румянцево-Парк",
       "nameRaw": "Жилой комплекс «Румянцево-Парк»",
       "okrug": null,
       "osmId": 15686450,
       "osmType": "relation",
+      "pointsCount": 46,
+      "propsFile": "data/props/rel_15686450.json",
+      "propsHash": "sha1:14b8b89f9b3ccf9ab20066b9c9e67aefa216e4be",
+      "simplified": false,
       "slug": "rumyantsevo-park",
       "source": "data/raw/moscow_micros.csv",
-      "status": "pending",
-      "statusReason": null
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-16T17:56:20Z"
     },
     {
+      "areaKm2": 1.746,
+      "bbox": [
+        37.577266,
+        55.63141,
+        37.60567,
+        55.645326
+      ],
       "category": "micro",
+      "center": [
+        37.593699,
+        55.638206
+      ],
+      "geometryFile": "data/geo/rel_3105246.geojson",
+      "geometrySource": "overpass",
+      "hasPolygon": true,
       "id": "rel_3105246",
       "name": "Северное Чертаново",
       "nameRaw": "микрорайон Северное Чертаново",
       "okrug": null,
       "osmId": 3105246,
       "osmType": "relation",
+      "pointsCount": 68,
+      "propsFile": "data/props/rel_3105246.json",
+      "propsHash": "sha1:2c3914fc61876c7295f2b01df198ea99325f3bff",
+      "simplified": false,
       "slug": "severnoe-chertanovo",
       "source": "data/raw/moscow_micros.csv",
-      "status": "pending",
-      "statusReason": null
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-16T17:56:20Z"
     },
     {
+      "areaKm2": 0.193,
+      "bbox": [
+        37.574068,
+        55.687131,
+        37.583065,
+        55.693843
+      ],
       "category": "micro",
+      "center": [
+        37.578031,
+        55.690743
+      ],
+      "geometryFile": "data/geo/rel_4203267.geojson",
+      "geometrySource": "overpass",
+      "hasPolygon": true,
       "id": "rel_4203267",
       "name": "9-й квартал Новых Черёмушек",
       "nameRaw": "9-й квартал Новых Черёмушек",
       "okrug": null,
       "osmId": 4203267,
       "osmType": "relation",
+      "pointsCount": 65,
+      "propsFile": "data/props/rel_4203267.json",
+      "propsHash": "sha1:1f7504f7b5ec2a0a3d60734a063bc0cda733b6c3",
+      "simplified": false,
       "slug": "9-y-kvartal-novykh-cheremushek",
       "source": "data/raw/moscow_micros.csv",
-      "status": "pending",
-      "statusReason": null
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-16T17:56:20Z"
     },
     {
       "category": "excluded",
@@ -283,30 +548,68 @@
       "statusReason": "excluded by rules (СНТ/ТСЖ/КП)"
     },
     {
+      "areaKm2": 0.015,
+      "bbox": [
+        37.547922,
+        55.750811,
+        37.55036,
+        55.752372
+      ],
       "category": "residential_complex",
+      "center": [
+        37.549106,
+        55.751521
+      ],
+      "geometryFile": "data/geo/rel_7090386.geojson",
+      "geometrySource": "overpass",
+      "hasPolygon": true,
       "id": "rel_7090386",
       "name": "Capital Towers",
       "nameRaw": "Жилой комплекс «Capital Towers»",
       "okrug": null,
       "osmId": 7090386,
       "osmType": "relation",
+      "pointsCount": 20,
+      "propsFile": "data/props/rel_7090386.json",
+      "propsHash": "sha1:2c9b5a99a46d7b4dd1e86a82f8a4818270116ded",
+      "simplified": false,
       "slug": "capital-towers",
       "source": "data/raw/moscow_micros.csv",
-      "status": "pending",
-      "statusReason": null
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-16T17:56:20Z"
     },
     {
+      "areaKm2": 0.087,
+      "bbox": [
+        37.44751,
+        55.80561,
+        37.451781,
+        55.809481
+      ],
       "category": "residential_complex",
+      "center": [
+        37.44955,
+        55.807437
+      ],
+      "geometryFile": "data/geo/rel_7186935.geojson",
+      "geometrySource": "overpass",
+      "hasPolygon": true,
       "id": "rel_7186935",
       "name": "Алые Паруса",
       "nameRaw": "Жилой комплекс «Алые Паруса»",
       "okrug": null,
       "osmId": 7186935,
       "osmType": "relation",
+      "pointsCount": 80,
+      "propsFile": "data/props/rel_7186935.json",
+      "propsHash": "sha1:5e88369c66d95eda85af8a2825ec175aaaa0c9cc",
+      "simplified": false,
       "slug": "alye-parusa",
       "source": "data/raw/moscow_micros.csv",
-      "status": "pending",
-      "statusReason": null
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-16T17:56:20Z"
     },
     {
       "category": "excluded",
@@ -322,17 +625,36 @@
       "statusReason": "excluded by rules (СНТ/ТСЖ/КП)"
     },
     {
+      "areaKm2": 0.129,
+      "bbox": [
+        37.539957,
+        55.924147,
+        37.545864,
+        55.929047
+      ],
       "category": "micro",
+      "center": [
+        37.542729,
+        55.926568
+      ],
+      "geometryFile": "data/geo/way_120412368.geojson",
+      "geometrySource": "overpass",
+      "hasPolygon": true,
       "id": "way_120412368",
       "name": "9-й микрорайон Северного",
       "nameRaw": "9-й микрорайон Северного",
       "okrug": null,
       "osmId": 120412368,
       "osmType": "way",
+      "pointsCount": 33,
+      "propsFile": "data/props/way_120412368.json",
+      "propsHash": "sha1:d3841d868a4ef1c68e59d03569f764dbd48e45c4",
+      "simplified": false,
       "slug": "9-y-mikrorayon-severnogo",
       "source": "data/raw/moscow_micros.csv",
-      "status": "pending",
-      "statusReason": null
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-16T17:56:20Z"
     },
     {
       "category": "excluded",
@@ -348,30 +670,68 @@
       "statusReason": "excluded by rules (СНТ/ТСЖ/КП)"
     },
     {
+      "areaKm2": 0.216,
+      "bbox": [
+        37.520663,
+        55.937884,
+        37.531121,
+        55.943017
+      ],
       "category": "micro",
+      "center": [
+        37.527533,
+        55.940489
+      ],
+      "geometryFile": "data/geo/way_625737374.geojson",
+      "geometrySource": "overpass",
+      "hasPolygon": true,
       "id": "way_625737374",
       "name": "7А Северного",
       "nameRaw": "Микрорайон 7А Северного",
       "okrug": null,
       "osmId": 625737374,
       "osmType": "way",
+      "pointsCount": 48,
+      "propsFile": "data/props/way_625737374.json",
+      "propsHash": "sha1:7a81e6d7b9cbe8647fe246c8ee50f66e6974f2b2",
+      "simplified": false,
       "slug": "7a-severnogo",
       "source": "data/raw/moscow_micros.csv",
-      "status": "pending",
-      "statusReason": null
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-16T17:56:20Z"
     },
     {
+      "areaKm2": 0.188,
+      "bbox": [
+        37.528409,
+        55.932796,
+        37.536155,
+        55.937404
+      ],
       "category": "micro",
+      "center": [
+        37.532252,
+        55.935111
+      ],
+      "geometryFile": "data/geo/way_944218568.geojson",
+      "geometrySource": "overpass",
+      "hasPolygon": true,
       "id": "way_944218568",
       "name": "7Б Северного",
       "nameRaw": "Микрорайон 7Б Северного",
       "okrug": null,
       "osmId": 944218568,
       "osmType": "way",
+      "pointsCount": 5,
+      "propsFile": "data/props/way_944218568.json",
+      "propsHash": "sha1:61600c327fd5d0e999ca635223890e6b4a972fc1",
+      "simplified": false,
       "slug": "7b-severnogo",
       "source": "data/raw/moscow_micros.csv",
-      "status": "pending",
-      "statusReason": null
+      "status": "geometry_ok",
+      "statusReason": null,
+      "updatedAt": "2026-12-16T17:56:20Z"
     }
   ],
   "version": 1

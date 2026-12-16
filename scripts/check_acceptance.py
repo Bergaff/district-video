@@ -156,7 +156,7 @@ def main() -> int:
         computed = propslib.compute_hash(props)
         # Достаточно любого формата: оба собираются из одного props-файла.
         rendered = any(
-            registry.is_rendered(reg, item["id"], computed, fmt) for fmt in ("vertical", "phone")
+            registry.is_rendered(reg, item["id"], computed, fmt) for fmt in propslib.FORMATS
         )
         check(
             f"{name}: props актуальны и есть рендер с этим hash",

@@ -48,11 +48,21 @@ def done_items(reg: dict, fmt: str = "vertical") -> set[str]:
     Проверяем именно формат: район с вертикалью, но без горизонтали,
     должен попасть в очередь для `--format phone`.
     """
+    from importlib import import_module
+
+    prepare = import_module("04_prepare_props")
+    stub = prepare.load_stub()
     done: set[str] = set()
-    for item_id, record in reg.items():
-        has_format = any(r.get("format", "vertical") == fmt for r in record.get("renders", []))
-        if has_format and propslib.path(item_id).exists():
-            done.add(item_id)
+    for item in load_items()[0]:
+        key = item["id"]
+        if key not in reg or not propslib.path(key).exists():
+            continue
+        try:
+            digest = propslib.compute_hash(prepare.build_props(item, stub))
+        except (FileNotFoundError, ValueError):
+            continue
+        if registry.is_rendered(reg, key, digest, fmt):
+            done.add(key)
     return done
 
 
@@ -79,6 +89,7 @@ def fmt_duration(seconds: float) -> str:
 
 FMT_LABELS = {
     "vertical": "вертикальный 1080×1920",
+    "map": "карта 1080×1920",
     "phone": "горизонтальный 1920×1080",
     "both": "оба формата",
 }
@@ -165,8 +176,8 @@ def main() -> int:
         "--format",
         dest="fmt",
         default="vertical",
-        choices=["vertical", "phone", "both"],
-        help="какой формат рендерить: vertical, phone (горизонтальный) или both",
+        choices=[*propslib.FORMATS, "both"],
+        help="какой формат рендерить: vertical, map, phone (горизонтальный) или both",
     )
     args = parser.parse_args()
 
@@ -177,6 +188,8 @@ def main() -> int:
     items, _ = load_items()
     reg = registry.load()
     done = done_items(reg, args.fmt if args.fmt != "both" else "vertical")
+    if args.fmt == "both":
+        done &= done_items(reg, "phone")
     queue = select(items, args, done)
     if args.limit:
         queue = queue[: args.limit]

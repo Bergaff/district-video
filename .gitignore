@@ -31,3 +31,7 @@ logs/
 .cache/
 Chromium/
 camoufox/
+
+.publish/
+.env
+.env.*

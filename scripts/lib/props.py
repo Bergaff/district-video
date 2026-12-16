@@ -70,6 +70,7 @@ def path(item_id: str) -> Path:
 FORMATS = {
     "vertical": {"composition": "DistrictAd", "suffix": "", "label": "вертикальный 1080×1920"},
     "phone": {"composition": "DistrictPhone", "suffix": "_phone", "label": "горизонтальный 1920×1080"},
+    "map": {"composition": "DistrictMap", "suffix": "_map", "label": "карта 1080×1920"},
 }
 
 

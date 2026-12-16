@@ -98,7 +98,7 @@ export const Header: React.FC<{district: DistrictProps['district']}> = ({distric
       <div
         style={{
           fontFamily: 'Unbounded, system-ui, sans-serif',
-          fontSize: district.name.length > 14 ? 92 : 112,
+          fontSize: Math.min(112, 1150 / district.name.length),
           lineHeight: 1.02,
           fontWeight: 700,
           color: palette.ink,

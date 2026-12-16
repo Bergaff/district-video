@@ -11,6 +11,11 @@ on:
         description: "ID, slug или имя района (например rel_1257786 или Тверской)"
         required: true
         default: "rel_1257786"
+      format:
+        description: "Шаблон видео"
+        type: choice
+        options: [vertical, map, phone]
+        default: vertical
       force:
         description: "Рендерить даже при совпадении dataHash"
         type: boolean
@@ -26,7 +31,11 @@ permissions:
 jobs:
   render:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 30
+    concurrency: render-${{ github.ref }}
+    env:
+      DISTRICT: ${{ inputs.district }}
+      VIDEO_FORMAT: ${{ inputs.format }}
     steps:
       - uses: actions/checkout@v4
 
@@ -51,28 +60,34 @@ jobs:
       - name: Каталог и геометрия (если в репозитории нет geo-файла)
         run: |
           python scripts/01_build_catalog.py
-          python scripts/02_fetch_geometry.py --only "${{ inputs.district }}"
-          python scripts/03_validate_geometry.py --only "${{ inputs.district }}"
+          python scripts/02_fetch_geometry.py --only "$DISTRICT"
+          python scripts/03_validate_geometry.py --only "$DISTRICT"
 
       - name: Рендер (04 → remotion → 05)
         id: render
         run: |
           set -o pipefail
-          python scripts/render_one.py --id "${{ inputs.district }}" ${{ inputs.force && '--force' || '' }} | tee render.log
-          echo "output=$(ls -t output/*.mp4 | head -1)" >> "$GITHUB_OUTPUT"
+          python scripts/render_one.py --id "$DISTRICT" --format "$VIDEO_FORMAT" ${{ inputs.force && '--force' || '' }} | tee render.log
+          if compgen -G 'output/*.mp4' > /dev/null; then
+            echo "created=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Уже есть в реестре. Для восстановления MP4 включите force." >> "$GITHUB_STEP_SUMMARY"
+          fi
 
       - name: Загрузить mp4 (artifact)
+        if: steps.render.outputs.created == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: video-${{ github.run_id }}
           path: output/*.mp4
-          if-no-files-found: warn
+          retention-days: 3
+          if-no-files-found: error
 
       - name: Закоммитить реестр (registry + каталог, без видео)
-        if: ${{ inputs.commit_registry }}
+        if: inputs.commit_registry && steps.render.outputs.created == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/registry.json data/catalog data/props/*.json
-          git diff --cached --quiet || git commit -m "render: ${{ inputs.district }} (${{ github.run_id }})"
-          git push origin "HEAD:${{ github.ref_name }}"
+          git add data/registry.json data/catalog data/geo data/props/*.json
+          git diff --cached --quiet || git commit -m "render: $DISTRICT (${{ github.run_id }})"
+          git push origin "HEAD:$GITHUB_REF"

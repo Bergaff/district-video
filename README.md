@@ -7,7 +7,7 @@
 ```
 data/raw/*.csv ──▶ 01 каталог ──▶ data/catalog/*.json
                                    │
-                    02 геометрия ◀─┘  (Overpass → Nominatim → снимки OSM)
+                    02 геометрия ◀─┘  (Overpass или локальные снимки OSM)
                                    │
                     03 валидация ◀─┘  (замкнутость, внутри Москвы, ≤250 точек)
                                    │
@@ -53,7 +53,7 @@ cd .. && python scripts/05_register_render.py --id rel_1257786 --file output/tve
 | Путь | Назначение |
 | --- | --- |
 | `scripts/01_build_catalog.py` | CSV → `data/catalog/districts.json` и `micros.json`: нормализация имён, классификация, дедупликация |
-| `scripts/02_fetch_geometry.py` | Overpass пачками по 10–15 ID, кэш по файлу; Nominatim и снимки OSM как резерв |
+| `scripts/02_fetch_geometry.py` | Overpass пачками по 10–15 ID, кэш по файлу; снимки OSM по флагу --snapshots |
 | `scripts/03_validate_geometry.py` | замкнутость контуров, мультиполигоны, центр внутри Москвы, Дуглас-Пекер до 120–250 точек, bbox/центр |
 | `scripts/04_prepare_props.py` | props для Remotion + `dataHash` (sha1) и сверка с реестром |
 | `scripts/05_register_render.py` | запись в `data/registry.json`, версии, опциональный git-коммит |
@@ -68,7 +68,7 @@ cd .. && python scripts/05_register_render.py --id rel_1257786 --file output/tve
 
 * **Каталог районов — 132 записи** (12 округов, реформа ТиНАО 2024 года), ноль дублей имени, у каждой записи `osmType`/`osmId`.
 * **Микрорайоны (26)** классифицируются по правилам ТЗ: СНТ/ДНТ/ЖСК/ТСЖ/КП → `excluded` (5), ЖК/апарт → `residential_complex` (8), `node` → `point` (2), остальное → `micro` (11). Подмосковье отсекается не ручной пометкой, а проверкой «центр внутри границы Москвы».
-* **Сырые CSV**: если появится `data/raw/moscow_admin.csv` / `moscow_micros.csv`, скрипт 01 прочитает их вместо сида. Подробности — [docs/DATA.md](docs/DATA.md).
+* **Сырые CSV**: скрипт 01 читает оба файла из `data/raw/`. Они содержат импортированные данные OSM, происхождение указано в колонке source. Подробности — [docs/DATA.md](docs/DATA.md).
 
 ## Рендер
 
@@ -83,7 +83,7 @@ cd .. && python scripts/05_register_render.py --id rel_1257786 --file output/tve
 
 Каждый скрипт пишет и в консоль, и в `logs/<имя>_<дата>.log` (`scripts/lib/runlog.py`).
 `render_one.py` дублирует туда весь вывод Remotion, но прогресс-бар прореживается —
-файл остаётся читаемым. Windows-батники заканчиваются `pause`, поэтому окно
+файл остаётся читаемым. Интерактивные батники заканчиваются `pause`, поэтому окно
 не закрывается до нажатия клавиши.
 
 ## Дедупликация
@@ -111,12 +111,15 @@ Ctrl+C безопасен: при следующем запуске продол
 
 Оценка: ~70 с на район → 132 района ≈ 2.5 часа на 4-ядерном ПК.
 
-## Лимиты 5 $/сутки: что где запускать
+## Windows 10 и бюджет
 
-| Задача | Лимит | Решение |
-| --- | --- | --- |
-| Каталог, геометрия, валидация, props, реестр | не упираются | Python локально, Colab, GitHub Actions |
-| Chromium + Remotion (браузерные часы) | упирается | Windows-батник или публичный GitHub Actions (`npm ci` + `npx remotion render`, бесплатно) |
+Для работы с лимитом $5 проект не запускает Cloudflare Browser Run, Containers или другие службы Cloudflare. Он не меняет тариф и не ограничивает расходы других проектов. Расписания нет. GitHub Actions для рендера запускается вручную, артефакт хранится три дня.
+
+1. Установите Git, Python 3.11, Node.js 20 и FFmpeg с ffprobe в PATH. В папке проекта запустите `windows\setup.bat`.
+2. Выполните `windows\publish.bat --id rel_1257786`. Получите MP4 и подпись TXT в output. Без флага `--send` отправки нет.
+3. Проверьте ролик и подключите выбранную площадку по [инструкции](docs/PUBLISH.md).
+
+У всех 132 районов есть кэш геометрии и props. Для 123 добавленных районов использованы локальные снимки OSM. Для обновления одного контура через Overpass запустите `python scripts/02_fetch_geometry.py --only rel_1257786 --force`, затем повторите шаги 03 и 04. Для микрорайонов есть отдельный `windows\micros.bat`.
 
 Инструкция: [windows/README.md](windows/README.md). Ручной workflow: `.github/workflows/render.yml` (`workflow_dispatch` → ID района → mp4 в artifacts).
 

@@ -1,11 +1,7 @@
 #!/usr/bin/env python3
 """Задача 2 — загрузка геометрии объектов из OSM.
 
-Приоритет источников (все — OSM):
-1. Overpass API, батчами по 10–15 ID, с паузами (основной путь по ТЗ);
-2. Nominatim /details (актуальный снимок OSM, 1 запрос/сек) — если Overpass
-   недоступен из окружения (частая история в CI/Colab);
-3. data/sources/ — оффлайн-снимки OSM, лежащие в репозитории (Last resort).
+Сеть: только Overpass API. Локальные снимки OSM включаются через --snapshots.
 
 Кэш: если data/geo/<id>.geojson уже существует — объект не скачивается повторно.
 Для node сохраняется только центр (Point) и hasPolygon: false.
@@ -28,7 +24,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from shapely.geometry import MultiPolygon, Point, Polygon, shape
 
-from lib import catalog, config, geo, nominatim, overpass, sources
+from lib import catalog, config, geo, overpass, sources
 from lib.catalog import now_iso
 from lib.jsonio import write_json_compact
 
@@ -37,7 +33,7 @@ def item_status_target(item: dict) -> bool:
     """Нужно ли качать геометрию для записи."""
     if item.get("category") == "excluded":
         return False
-    if item.get("status") == "skipped":
+    if item.get("status") == "skipped" and not item.get("geometryNote"):
         return False
     return True
 
@@ -110,29 +106,34 @@ def save_feature(item: dict, feature: dict) -> Path:
     item["simplified"] = props["simplified"]
     item["geometrySource"] = props["source"]
     item.pop("geometryNote", None)
+    item.update(status="pending", statusReason=None)
     return path
 
 
-def mark_missing(item: dict, note: str = "не нашли геометрию в OSM (Nominatim/Overpass)") -> None:
+def mark_missing(item: dict, note: str = "не нашли геометрию в OSM (Overpass)") -> None:
     """Геометрии нет — запоминаем причину для 03_validate_geometry."""
     item["geometryNote"] = note
 
 
-def fetch_batch(items: list[dict], use_overpass: bool, use_nominatim: bool, use_snapshots: bool) -> dict[str, dict]:
+def fetch_batch(items: list[dict], use_overpass: bool, use_snapshots: bool) -> dict[str, dict]:
     """Возвращает карту item_id → feature. Пустые — не удалось."""
     results: dict[str, dict] = {}
     nodes = [i for i in items if i["osmType"] == "node"]
-    with_geometry = [i for i in items if i["osmType"] != "node"]
+
 
     # 1) Overpass
-    if use_overpass and with_geometry:
+    if use_overpass and items:
         try:
             elements = overpass.fetch_elements(
-                [{"osmType": i["osmType"], "osmId": i["osmId"]} for i in with_geometry]
+                [{"osmType": i["osmType"], "osmId": i["osmId"]} for i in items]
             )
-            for item in with_geometry:
+            for item in items:
                 element = elements.get((item["osmType"], int(item["osmId"])))
                 if not element:
+                    continue
+                if item["osmType"] == "node":
+                    point = {"type": "Point", "coordinates": [element["lon"], element["lat"]]}
+                    results[item["id"]] = make_feature(item, point, source="overpass")
                     continue
                 element_geometry = geo.overpass_to_geometry(element)
                 if element_geometry is None:
@@ -140,33 +141,8 @@ def fetch_batch(items: list[dict], use_overpass: bool, use_nominatim: bool, use_
                 geometry = geo.geom_to_geojson_geometry(element_geometry)
                 results[item["id"]] = make_feature(item, geometry, source="overpass")
         except Exception as exc:  # noqa: BLE001
-            print(f"  ! Overpass недоступен ({exc.__class__.__name__}): переключаюсь на Nominatim/снимки")
+            print(f"  ! Overpass недоступен ({exc.__class__.__name__})")
 
-    # 2) Nominatim для оставшихся
-    if use_nominatim:
-        for item in items:
-            if item["id"] in results:
-                continue
-            try:
-                data = nominatim.details(item["osmType"], item["osmId"])
-            except Exception as exc:  # noqa: BLE001
-                print(f"  ! Nominatim: {item['id']} — {exc}")
-                continue
-            if not data:
-                continue
-            if item["osmType"] == "node":
-                centroid = data.get("centroid") or {}
-                coords = centroid.get("coordinates")
-                if coords:
-                    results[item["id"]] = make_feature(
-                        item, {"type": "Point", "coordinates": coords}, source="nominatim"
-                    )
-                continue
-            geometry = data.get("geometry")
-            if geometry and geometry.get("type") in ("Polygon", "MultiPolygon"):
-                results[item["id"]] = make_feature(item, geometry, source="nominatim")
-
-    # 3) Оффлайн-снимки
     if use_snapshots:
         for item in items:
             if item["id"] in results:
@@ -179,7 +155,6 @@ def fetch_batch(items: list[dict], use_overpass: bool, use_nominatim: bool, use_
                     item, snapshot, source="snapshot(osm-dump)", extra={"snapshotNote": "оффлайн-снимок OSM, может отставать от live"}
                 )
 
-    # Одиночные ноды без Nominatim: точка из поиска не нужна — пропускаем
     for item in nodes:
         if item["id"] not in results:
             item.setdefault("statusReason", "node: нет координат")
@@ -196,7 +171,7 @@ def update_boundary(refresh: bool) -> int:
     try:
         element = overpass.fetch_boundary()
     except Exception as exc:  # noqa: BLE001
-        print(f"  ! Overpass: {exc}. Пробую Nominatim…")
+        print(f"  ! Overpass: {exc}.")
     if element is not None:
         geometry = geo.overpass_to_geometry(element)
         if geometry is not None:
@@ -213,29 +188,6 @@ def update_boundary(refresh: bool) -> int:
             write_json_compact(path, feature)
             print(f"  сохранено: {path}")
             return 0
-    try:
-        data = nominatim.details("relation", config.MOSCOW_RELATION_ID)
-        if data and data.get("geometry"):
-            feature = {
-                "type": "FeatureCollection",
-                "features": [
-                    {
-                        "type": "Feature",
-                        "properties": {
-                            "id": "RU-MOW",
-                            "name": "Москва",
-                            "source": "nominatim",
-                            "fetchedAt": now_iso(),
-                        },
-                        "geometry": data["geometry"],
-                    }
-                ],
-            }
-            write_json_compact(path, feature)
-            print(f"  сохранено: {path}")
-            return 0
-    except Exception as exc:  # noqa: BLE001
-        print(f"  ! Nominatim: {exc}")
     print("  Граница не обновлена: используем файл из репозитория.")
     return 1
 
@@ -249,7 +201,8 @@ def main() -> int:
     parser.add_argument("--force", action="store_true", help="качать заново, игнорируя кэш файлов")
     parser.add_argument("--boundary", action="store_true", help="обновить границу Москвы")
     parser.add_argument("--no-overpass", action="store_true", help="не использовать Overpass")
-    parser.add_argument("--no-nominatim", action="store_true", help="не использовать Nominatim")
+    parser.add_argument("--snapshots", action="store_true", help="разрешить локальные снимки OSM")
+    parser.add_argument("--no-nominatim", action="store_true", help=argparse.SUPPRESS)
     parser.add_argument("--no-snapshots", action="store_true", help="не использовать оффлайн-снимки")
     args = parser.parse_args()
 
@@ -309,8 +262,7 @@ def main() -> int:
             results = fetch_batch(
                 batch,
                 use_overpass=not args.no_overpass,
-                use_nominatim=not args.no_nominatim,
-                use_snapshots=not args.no_snapshots,
+                use_snapshots=(args.snapshots or args.no_overpass) and not args.no_snapshots,
             )
             for item in batch:
                 feature = results.get(item["id"])
@@ -318,7 +270,8 @@ def main() -> int:
                     save_feature(item, feature)
                     total_ok += 1
                 else:
-                    mark_missing(item)
+                    if not catalog.geo_path(item["id"]).exists():
+                        mark_missing(item)
                     total_empty += 1
             if start + batch_size < len(pending):
                 time.sleep(config.OVERPASS_PAUSE_SECONDS)
@@ -326,7 +279,7 @@ def main() -> int:
         catalog.write_catalog(path, items, extra={k: v for k, v in data.items() if k not in ("items", "count", "generatedAt")})
 
     print(f"Готово: скачано {total_ok}, из кэша {total_cached}, без геометрии {total_empty}")
-    return 0 if total_empty == 0 else 0
+    return 0 if total_empty == 0 else 1
 
 
 if __name__ == "__main__":

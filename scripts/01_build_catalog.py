@@ -256,6 +256,7 @@ def merge_existing(new_items: list[dict], path: Path) -> list[dict]:
                 "propsFile",
                 "propsHash",
                 "lastRender",
+                "rendersByFormat",
                 "geometrySource",
             ):
                 if field in prev:

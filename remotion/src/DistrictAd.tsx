@@ -24,7 +24,7 @@ import type {DistrictProps} from './lib/types';
  *
  * Все тайминги — через useCurrentFrame(); никакого setTimeout.
  */
-export const DistrictAd: React.FC<DistrictProps> = (props) => {
+export const DistrictAd: React.FC<DistrictProps & {mapOnly?: boolean}> = (props) => {
   const frame = useCurrentFrame();
   const {district, categories, review, reviewAuthor, aiHook, cta} = props;
 
@@ -39,6 +39,23 @@ export const DistrictAd: React.FC<DistrictProps> = (props) => {
       })
       .catch((error) => cancelRender(error));
   }, [handle]);
+
+  if (district?.kind === 'point') {
+    const opacity = interpolate(frame, [0, 20, 220, 239], [0, 1, 1, 0], {
+      extrapolateLeft: 'clamp', extrapolateRight: 'clamp',
+    });
+    return (
+      <AbsoluteFill style={{backgroundColor: palette.night}}>
+        <Background />
+        <AbsoluteFill style={{justifyContent: 'center', textAlign: 'center', opacity,
+          color: palette.ink, fontFamily: 'Manrope', padding: 72, fontWeight: 800}}>
+          <div style={{fontSize: 44, color: palette.lime}}>МОСКВА</div>
+          <div style={{fontSize: 96, marginTop: 32}}>{district.name}</div>
+          <div style={{fontSize: 32, marginTop: 48}}>© OpenStreetMap contributors</div>
+        </AbsoluteFill>
+      </AbsoluteFill>
+    );
+  }
 
   if (!district || !Array.isArray(district.polygon) || district.polygon.length < 4) {
     return (
@@ -64,11 +81,18 @@ export const DistrictAd: React.FC<DistrictProps> = (props) => {
     <AbsoluteFill style={{backgroundColor: palette.night}}>
       <Background />
       <Header district={district} />
-      <MapPanel polygon={district.polygon} categories={categories} center={district.center} />
+      <MapPanel polygon={district.polygon} categories={props.mapOnly ? [] : categories} center={district.center} />
+      {props.mapOnly ? (
+        <div style={{position: "absolute", top: 1390, left: 72, right: 72, fontFamily: "Manrope", color: palette.ink, fontWeight: 800, fontSize: 64, lineHeight: 1.15, opacity: interpolate(frame, [90, 112], [0, 1], {extrapolateLeft: "clamp", extrapolateRight: "clamp"})}}>
+          Какое место здесь<br/>вы бы <span style={{color: palette.lime}}>посоветовали?</span>
+          <div style={{marginTop: 55, fontSize: 28, color: palette.inkMuted}}>© OpenStreetMap contributors · openstreetmap.org/copyright</div>
+        </div>
+      ) : <>
       <AiHookLine text={aiHook} />
       <ReviewBubble review={review} author={reviewAuthor} />
       <CategoryCards categories={categories} start={timeline.cards} step={timeline.cardsStep} />
       <Cta cta={cta} />
+      </>}
 
       <AbsoluteFill style={{backgroundColor: '#000', opacity: fadeOut * 0.7, pointerEvents: 'none'}} />
     </AbsoluteFill>

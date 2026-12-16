@@ -84,7 +84,7 @@ def main() -> int:
         "--format",
         dest="fmt",
         default=None,
-        choices=["vertical", "phone"],
+        choices=["vertical", "map", "phone"],
         help="формат видео (по умолчанию — вертикальный)",
     )
     parser.add_argument("--commit", action="store_true", help="git-коммит registry и каталога (без видео)")
@@ -126,7 +126,7 @@ def main() -> int:
     data_hash = propslib.compute_hash(props)
 
     # Формат: из флага, иначе угадываем по имени файла (_phone)
-    fmt = args.fmt or ("phone" if "_phone" in file_path.stem else "vertical")
+    fmt = args.fmt or ("phone" if "_phone" in file_path.stem else "map" if "_map_v" in file_path.stem else "vertical")
 
     version = args.version
     if version is None:

@@ -205,14 +205,17 @@ def main() -> int:
         data = catalog.read_catalog(path)
         items = data["items"]
 
+        for entry in items:
+            if entry["category"] == "excluded":
+                entry.update(status="skipped", statusReason="excluded by rules (СНТ/ТСЖ/КП)")
         if args.only:
             selected = [catalog.find_item(items, i) for i in args.only]
-            selected = [s for s in selected if s]
+            selected = [s for s in selected if s and s["category"] != "excluded"]
         else:
             # «skipped» из-за отсутствия файла — это не терминальный статус:
             # такой район просто ещё не скачан, возвращаем его в работу.
             for i in items:
-                if i.get("status") == "skipped" and not catalog.geo_path(i["id"]).exists() and not i.get("geometryNote"):
+                if i.get("category") != "excluded" and i.get("status") == "skipped" and not catalog.geo_path(i["id"]).exists() and not i.get("geometryNote"):
                     i["status"] = "pending"
                     i["statusReason"] = None
 

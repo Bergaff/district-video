@@ -86,8 +86,8 @@ def main() -> int:
         "--format",
         dest="fmt",
         default="vertical",
-        choices=["vertical", "phone", "both"],
-        help="vertical (1080×1920), phone (1920×1080) или both",
+        choices=["vertical", "map", "phone", "both"],
+        help="vertical или map (1080×1920), phone (1920×1080) или both",
     )
     args = parser.parse_args()
 
@@ -119,13 +119,18 @@ def _main(args: argparse.Namespace) -> int:
     runlog.echo(f"Лог: {log}")
     runlog.echo(f"Объект: {item_id} — {item['name']} ({item.get('okrug') or item.get('category')})")
 
+    if item["category"] == "excluded":
+        raise SystemExit("Объект исключён правилами каталога")
+    if item["category"] == "point" and args.fmt in ("both", "phone"):
+        raise SystemExit("Для точек доступна только вертикальная подпись")
+    category = "district" if item["category"] == "district" else "micros"
     geo_file = catalog.geo_path(item_id)
 
     if not geo_file.exists() and not args.skip_fetch:
         runlog.rule("Шаг 1: геометрия из OSM")
-        run([PY, str(SCRIPTS / "02_fetch_geometry.py"), "--only", item_id], cwd=config.REPO_ROOT, check=False)
+        run([PY, str(SCRIPTS / "02_fetch_geometry.py"), "--category", category, "--only", item_id], cwd=config.REPO_ROOT)
     runlog.rule("Шаг 2: валидация")
-    run([PY, str(SCRIPTS / "03_validate_geometry.py"), "--only", item_id], cwd=config.REPO_ROOT, check=False)
+    run([PY, str(SCRIPTS / "03_validate_geometry.py"), "--category", category, "--only", item_id], cwd=config.REPO_ROOT)
 
     item = resolve_item(item_id)
     if item.get("status") not in ("geometry_ok", "rendered"):
