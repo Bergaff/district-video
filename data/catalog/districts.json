@@ -1,6 +1,6 @@
 {
   "count": 132,
-  "generatedAt": "2026-12-16T17:50:53Z",
+  "generatedAt": "2026-12-16T17:58:43Z",
   "items": [
     {
       "areaKm2": 5.173,
@@ -738,11 +738,11 @@
       "osmType": "relation",
       "pointsCount": 128,
       "propsFile": "data/props/rel_1257484.json",
-      "propsHash": "sha1:83c3fd41fa33087b8ede90441d1035b8fc3c17ad",
+      "propsHash": "sha1:58c1b96ec705e8ae6ea945017a851153c86ad034",
       "simplified": false,
       "slug": "arbat",
       "source": "data/raw/moscow_admin.csv",
-      "status": "rendered",
+      "status": "geometry_ok",
       "statusReason": null,
       "updatedAt": "2026-12-11T07:21:50Z"
     },
@@ -776,7 +776,7 @@
       "osmType": "relation",
       "pointsCount": 215,
       "propsFile": "data/props/rel_1257786.json",
-      "propsHash": "sha1:3f528c0bb1c0fce3f8fac028a857dc4e0b5bcea6",
+      "propsHash": "sha1:563487f463e6c83272dbd0c27195a96ae2ae6395",
       "rendersByFormat": {
         "phone": {
           "dataHash": "sha1:3f528c0bb1c0fce3f8fac028a857dc4e0b5bcea6",
@@ -787,7 +787,7 @@
       "simplified": false,
       "slug": "tverskoy",
       "source": "data/raw/moscow_admin.csv",
-      "status": "rendered",
+      "status": "geometry_ok",
       "statusReason": null,
       "updatedAt": "2026-12-11T07:21:50Z"
     },

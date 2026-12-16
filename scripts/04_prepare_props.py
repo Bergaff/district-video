@@ -124,7 +124,7 @@ def prepare_one(item: dict, stub: dict, reg: dict, force: bool = False, quiet: b
         # файл props в соответствии с текущими данными.
         if existing_hash != new_hash:
             propslib.save_props(item["id"], new_props)
-            _mark_catalog_props(item["id"], propslib.path(item["id"]))
+            _mark_catalog_props(item["id"], rendered)
         if not quiet:
             print(f"skip: no changes — {item['id']} ({new_hash}) уже отрендерен")
         return "skip"
@@ -140,11 +140,11 @@ def prepare_one(item: dict, stub: dict, reg: dict, force: bool = False, quiet: b
     if not quiet:
         rel = propslib.rel(path) if hasattr(propslib, "rel") else path
         print(f"props: {rel} — hash {new_hash}")
-    _mark_catalog_props(item["id"], path)
+    _mark_catalog_props(item["id"], rendered)
     return status
 
 
-def _mark_catalog_props(item_id: str, path: Path) -> None:
+def _mark_catalog_props(item_id: str, rendered: bool) -> None:
     for catalog_path in (config.DISTRICTS_CATALOG, config.MICROS_CATALOG):
         if not catalog_path.exists():
             continue
@@ -152,6 +152,7 @@ def _mark_catalog_props(item_id: str, path: Path) -> None:
         changed = False
         for item in data["items"]:
             if item["id"] == item_id:
+                item["status"] = "rendered" if rendered else "geometry_ok"
                 item["propsFile"] = propslib.props_relative(item_id)
                 item["propsHash"] = propslib.props_hash_from_file(item_id)
                 changed = True

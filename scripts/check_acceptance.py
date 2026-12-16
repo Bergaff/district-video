@@ -22,6 +22,7 @@ import json
 import struct
 import subprocess
 import sys
+from importlib import import_module
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -154,30 +155,31 @@ def main() -> int:
             continue
         props = propslib.load_props(item["id"])
         computed = propslib.compute_hash(props)
-        # Достаточно любого формата: оба собираются из одного props-файла.
-        rendered = any(
-            registry.is_rendered(reg, item["id"], computed, fmt) for fmt in propslib.FORMATS
-        )
-        check(
-            f"{name}: props актуальны и есть рендер с этим hash",
-            rendered,
-            f"{computed[:14]}…",
-        )
-        check(
-            f"{name}: повторный запуск не рендерит (skip)",
-            rendered,
-            "registry.is_rendered == True",
-        )
+        prepare = import_module("04_prepare_props")
+        expected = propslib.compute_hash(prepare.build_props(item, prepare.load_stub()))
+        check(f"{name}: props соответствуют исходным данным",
+              computed == expected == props.get("meta", {}).get("dataHash"), computed[:14])
+        rendered = registry.is_rendered(reg, item["id"], computed, "vertical")
+        if "--data-only" in sys.argv and not rendered:
+            version = registry.next_version(reg, item["id"], "vertical")
+            print(f"[WARN] {name}: ожидает рендера v{version}")
+            check(f"{name}: новая версия не перезапишет историю",
+                  item["status"] == "geometry_ok" and all(
+                      r.get("version", 0) < version for r in registry.renders(reg, item["id"])
+                      if r.get("format", "vertical") == "vertical"))
+        else:
+            check(f"{name}: текущая вертикальная версия есть в реестре", rendered,
+                  "skip: no changes" if rendered else "нужен рендер на ПК")
 
     # --- 5. Версии файлов ---------------------------------------------------
     versions_ok = True
     detail = []
     for item_id, record in reg.items():
         files = [r["file"] for r in record.get("renders", [])]
-        versions = sorted({r["version"] for r in record.get("renders", [])})
+        versions = sorted((r.get("format", "vertical"), r["version"]) for r in record.get("renders", []))
         if len(versions) != len(set(versions)):
             versions_ok = False
-        detail.append(f"{record.get('name')}: v{','.join(map(str, versions))}")
+        detail.append(f"{record.get('name')}: v{','.join((str(v) for _, v in versions))}")
         if len(versions) > 1:
             # при изменении данных версии должны оставаться в реестре;
             # сами mp4 в git не лежат, поэтому отсутствие файла — только WARN

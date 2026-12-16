@@ -27,8 +27,8 @@ jobs:
         run: python -m unittest discover -s scripts/tests -v
       - name: Каталоги валидны (132 района, без дублей)
         run: python scripts/01_build_catalog.py --check
-      - name: Приёмка MVP (ТЗ §8)
-        run: python scripts/check_acceptance.py
+      - name: Проверка данных и очереди рендера
+        run: python scripts/check_acceptance.py --data-only
 
       - name: Проверка реестра и props Тверского
         run: |

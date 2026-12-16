@@ -36,7 +36,7 @@ def select(items, tags, platform, requested=None):
 
 def render(key):
     subprocess.run([sys.executable, "scripts/render_one.py", "--id", key,
-                    "--format", "map", "--skip-fetch"], cwd=ROOT, check=True)
+                    "--format", "map", "--skip-fetch", "--restore-missing"], cwd=ROOT, check=True)
     data = props.load_props(key)
     district = data["district"]
     digest = props.compute_hash(data)

@@ -30,10 +30,7 @@ python scripts/03_validate_geometry.py --only rel_1257786
 python scripts/04_prepare_props.py --id rel_1257786
 
 # 3) отрендерить один район (Remotion 4, Node 20)
-cd remotion && npm install
-npx remotion render src/index.ts DistrictAd ../output/tverskoy_v1.mp4 \
-  --props=../data/props/rel_1257786.json
-cd .. && python scripts/05_register_render.py --id rel_1257786 --file output/tverskoy_v1.mp4
+python scripts/render_one.py --id rel_1257786 --commit
 ```
 
 Одной командой всё вместе: `python scripts/render_one.py --id Тверской` (или `windows\render_one.bat Тверской`).
@@ -45,7 +42,7 @@ cd .. && python scripts/05_register_render.py --id rel_1257786 --file output/tve
 ставит пакеты в `remotion/node_modules` и Chromium в `remotion/node_modules/.remotion`.
 Кэши — в `.npm-cache/` и `.cache/pip/`, логи — в `logs/`.
 
-Проверка всех критериев приёмки из §8 ТЗ: `python scripts/check_acceptance.py` → 19 проверок
+После установки выполните **`windows\finish_mvp.bat`**. Он рендерит недостающие версии трёх контрольных районов и запускает строгую проверку `python scripts/check_acceptance.py`. Для проверки данных до рендера служит `python scripts/check_acceptance.py --data-only`
 (каталог 132, ноль дублей, контрольные районы, дедуп, версии, 1080×1920/8 c, mp4 не в git).
 
 ## Что внутри
@@ -90,7 +87,7 @@ cd .. && python scripts/05_register_render.py --id rel_1257786 --file output/tve
 
 * `dataHash = sha1(нормализованный props без meta)` записан в props и в реестр.
 * Если такой хеш уже рендерился — `04_prepare_props.py` печатает `skip: no changes`, `render_one.py` не запускает Remotion.
-* Изменили счётчик категории в `data/stub/content.json` → новый хеш → `tverskoy_v2.mp4`, `v1` остаётся.
+* Изменили счётчик категории в `data/stub/content.json` → новый хеш → следующая версия, предыдущие файлы сохраняются.
 
 ## Массовый прогон на своём ПК
 

@@ -80,6 +80,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Подготовить и отрендерить один район")
     parser.add_argument("--id", required=True, help="ID, slug или имя района")
     parser.add_argument("--force", action="store_true", help="рендерить даже при совпадении hash")
+    parser.add_argument("--restore-missing", action="store_true", help="восстановить MP4 из реестра, если его нет на диске")
     parser.add_argument("--commit", action="store_true", help="git-коммит registry и каталога")
     parser.add_argument("--skip-fetch", action="store_true", help="не ходить в OSM, если геометрия уже есть")
     parser.add_argument(
@@ -185,7 +186,7 @@ def render_format(item: dict, data_hash: str, fmt: str, args: argparse.Namespace
     output_file = propslib.output_path(item["slug"], version, fmt)
     runlog.echo(f"{spec['label']}: v{version} ({action}) → {propslib.rel(output_file)}")
 
-    if same_hash and not args.force:
+    if same_hash and not args.force and not (args.restore_missing and not output_file.exists()):
         runlog.echo(f"skip: no changes — {item_id} ({fmt}) уже отрендерен с hash {data_hash} (v{version})")
         runlog.echo("Нужен принудительный рендер (например, поправили шаблон): --force")
         return True
