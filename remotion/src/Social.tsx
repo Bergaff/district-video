@@ -7,7 +7,9 @@ import {palette, fontStack} from './lib/theme';
 import type {DistrictProps} from './lib/types';
 
 type Props = {
-  district: DistrictProps['district'] & {city?: string; rings?: DistrictProps['district']['polygon'][]};
+  district: DistrictProps['district'] & {city?: string; parentName?: string; level?: string; rings?: DistrictProps['district']['polygon'][]};
+  profileName?: string;
+  index?: number;
   cards?: [string, number][];
   transport?: string;
   load?: string;
@@ -17,7 +19,7 @@ type Props = {
   reviewCount?: number;
 };
 
-export const Social: React.FC<Props> = ({district: d, cards=[], transport, load, rating, ratingCount, summary, reviewCount}) => {
+export const Social: React.FC<Props> = ({district: d, profileName, index, cards=[], transport, load, rating, ratingCount, summary, reviewCount}) => {
   const f = useCurrentFrame();
   const [handle] = useState(() => delayRender('Fonts'));
   useEffect(() => {waitForFonts().then(() => continueRender(handle));}, [handle]);
@@ -34,10 +36,14 @@ export const Social: React.FC<Props> = ({district: d, cards=[], transport, load,
   return <AbsoluteFill style={{background:palette.night,fontFamily:fontStack.text,color:palette.ink,fontWeight:800}}>
     <Background/>
     <div style={{position:'absolute',top:172,left:78,width:860,opacity:1-end}}>
-      <div style={{...small,letterSpacing:5,textTransform:'uppercase',color:lime}}>{d.city || 'Москва'}　/　{d.areaKm2 ? d.areaKm2.toFixed(1).replace('.',',')+' км²' : 'На карте'}</div>
+      <div style={{...small,letterSpacing:2,textTransform:'uppercase',color:lime}}>{d.city || 'Москва'} · {d.level || 'Район'} · {d.areaKm2 ? d.areaKm2.toFixed(1).replace('.',',')+' км²' : 'На карте'}</div>
       <div style={{fontFamily:fontStack.display,fontSize:Math.min(86,1000/d.name.length),lineHeight:1.15,marginTop:20}}>{d.name}</div>
-      <div style={{height:520,marginTop:24,background:'radial-gradient(#ffffff25 1px, transparent 2px) 0 0/32px 32px',transform:'scale('+(0.82+0.18*appear(0,32))+')'}}>
-        <svg width={860} height={520}>
+      <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',height:78,opacity:appear(5)}}>
+        <span style={{...small,color:palette.sky,fontSize:34}}>{profileName}</span>
+        {typeof index === 'number' && <span style={{...small}}>Инфраструктура　<b style={{fontSize:43,color:lime}}>{index}</b> / 100</span>}
+      </div>
+      <div style={{height:450,marginTop:12,background:'radial-gradient(#ffffff25 1px, transparent 2px) 0 0/32px 32px',transform:'scale('+(0.82+0.18*appear(0,32))+')'}}>
+        <svg width={860} height={450} viewBox="0 0 860 520">
           {path ? <path d={path} pathLength={1} stroke={lime} strokeWidth={6} strokeLinejoin="round" fillRule="evenodd"
             strokeDasharray="1" strokeDashoffset={1-appear(2,75)} fill={lime} fillOpacity={0.19*appear(58,20)}/> :
             <circle cx="430" cy="260" r={25+5*Math.sin(f/8)} fill={lime}/>}
@@ -45,7 +51,7 @@ export const Social: React.FC<Props> = ({district: d, cards=[], transport, load,
       </div>
       <div style={{display:'grid',gridTemplateColumns:'repeat(2,1fr)',gap:14,marginTop:16}}>
         {cards.map(([label,value],i)=><div key={label} style={{...card,display:'flex',justifyContent:'space-between',alignItems:'center',opacity:appear(52+i*5),transform:'translateY('+20*(1-appear(52+i*5))+'px)'}}>
-          <span style={small}>{label}</span><span style={{fontSize:46,color:lime}}>{value}</span>
+          <span style={{...small,fontSize:label.length > 13 ? 27 : 32}}>{label}</span><span style={{fontSize:46,color:lime}}>{value}</span>
         </div>)}
       </div>
       {(transport || load) && <div style={{...card,marginTop:16,opacity:appear(85),fontSize:34,color:palette.sky}}>

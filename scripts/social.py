@@ -8,7 +8,7 @@ import re
 import subprocess
 import sys
 
-from lib import overpass, registry
+from lib import overpass, registry, portrait
 from render_one import npm_bin, remotion_browser_args
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -54,8 +54,19 @@ def places():
             d = read(ROOT / f"data/props/{key}.json", {}).get("district", {})
             result[key] = dict(d, id=key, name=i["name"], city="Москва", country="Россия",
                                category=i["category"], slug=i["slug"], polygon=d.get("polygon", []),
-                               profile="central" if i.get("okrug") == "Центральный" else "residential")
+                               profile="mixed")
     result.update(read(EUROPE, {}))
+    result.update(read(ROOT / "data/berlin.json", {}))
+    stats = read(ROOT / "data/portraits.json", {})
+    for key, item in result.items():
+        report = stats.get(key, {})
+        tags = report.get("tags", [])
+        item.update(profile=tags[0][0] if tags else "mixed", tags=tags, scores=report.get("scores", {}),
+                    snapshot=report.get("date"), total=report.get("total"))
+        item["level"] = ("Район" if item.get("parent") else "Округ") if item["city"]=="Берлин" else (
+            {"district":"Район","micro":"Микрорайон","residential_complex":"ЖК","point":"Точка"}.get(item["category"],"Район"))
+        if item.get("parent"):
+            item["parentName"] = result[item["parent"]]["name"]
     return result
 
 
@@ -94,13 +105,24 @@ def counts(key):
 
 
 def details(key):
-    cached = read(ROOT / "data/poi" / (key+".json"), {})
-    return read(LOCAL / (key+".json"), {"counts": {k:v for k,v in cached.items() if v > 0}})
+    cached = read(ROOT / "data/portraits.json", {}).get(key, {}).get("counts")
+    if cached is None:
+        cached = read(ROOT / "data/poi" / (key+".json"), {})
+    local = read(LOCAL / (key+".json"), {})
+    if local.get("schema") != 2:
+        # Old versions persisted their guessed profile even if the user never chose one.
+        local["profile"] = "auto"
+        local["counts"] = {**{k:v for k,v in cached.items() if v}, **local.get("counts", {})}
+    return local
 
 
 def make_props(item, data):
-    profile = data.get("profile") or item["profile"]
-    labels = CENTRAL if profile == "central" else RESIDENTIAL
+    profile = data.get("profile", "auto")
+    if profile == "auto":
+        profile = item["profile"]
+    title, labels = portrait.PROFILES[profile]
+    if not item.get("tags") and data.get("profile", "auto") == "auto":
+        title = ""
     review = summarize(data.get("reviews", ""))
     if data.get("summary"):
         review["summary"] = data["summary"]
@@ -108,9 +130,10 @@ def make_props(item, data):
         raise ValueError("Введите сводку вручную — темы не распознаны")
     values = data.get("counts", {})
     return dict(district=item, profile=profile, **review,
-                cards=[[k, values[k]] for k in labels if k in values],
+                profileName=title, index=item.get("scores",{}).get("Индекс"),
+                cards=[[k, values[k]] for k in labels if k in values][:4],
                 transport="  ·  ".join(f"{k} {values[k]}" for k in TRANSIT if k in values),
-                load=data.get("load", ""), templateVersion=1)
+                load=data.get("load", ""), templateVersion=2)
 
 
 def produce(key):
@@ -147,10 +170,13 @@ def produce(key):
         registry.register_render(reg, key, item["name"], "output/"+out.name, digest,
                                  datetime.now(timezone.utc).isoformat(), version, fmt="social")
         registry.save(reg)
-    caption = (f'{item["name"]} · {item["city"]}\n\nКакой район показать следующим? '
+    location = " · ".join(x for x in [item["name"], item.get("parentName"),item["city"]] if x)
+    caption = (f'{location}\n\nКакой район показать следующим? '
                'Пиши в комментариях!\n© OpenStreetMap contributors https://www.openstreetmap.org/copyright')
     if data.get("counts"):
         caption += "\nИнфраструктура по меткам карты. Остановки посчитаны по платформам."
+    if props["index"] is not None:
+        caption += f'\nИндекс инфраструктуры {props["index"]}/100 · данные на {item["snapshot"]}.'
     if data.get("source"):
         caption += "\nИсточник: " + data["source"]
     out.with_suffix(".txt").write_text(caption, encoding="utf8")

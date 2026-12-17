@@ -12,7 +12,7 @@ class SocialTests(unittest.TestCase):
     def test_regions(self):
         items = list(social.places().values())
         for city, count in (("Вена", 23), ("Берлин", 12)):
-            group = [i for i in items if i["city"] == city]
+            group = [i for i in items if i["city"] == city and not i.get("parent")]
             self.assertEqual(len(group), count)
             for item in group:
                 self.assertEqual(item["polygon"][0], item["polygon"][-1])
@@ -60,3 +60,33 @@ class SocialTests(unittest.TestCase):
                 self.assertNotEqual(first,social.produce(key))
                 self.assertTrue(first.exists())
                 self.assertIn("OpenStreetMap",first.with_suffix(".txt").read_text(encoding="utf8"))
+
+class PortraitTests(unittest.TestCase):
+    def test_hierarchy(self):
+        items = social.places()
+        children = [i for i in items.values() if i.get('parent')]
+        self.assertEqual(len(children), 97)
+        self.assertEqual(len(set(i['code'] for i in children)), 97)
+        self.assertEqual(len(set(i['parent'] for i in children)), 12)
+        for child in children:
+            self.assertEqual(items[child['parent']]['level'], 'Округ')
+            self.assertEqual(child['polygon'][0], child['polygon'][-1])
+            self.assertIn('Индекс', child['scores'])
+            self.assertIn(child['profile'], social.portrait.PROFILES)
+
+    def test_automatic_and_manual(self):
+        items = social.places()
+        for name, expected in [('Siemensstadt','industrial'),('Grunewald','green'),('Kreuzberg','central')]:
+            obj=next(i for i in items.values() if i['name']==name)
+            self.assertEqual(obj['profile'], expected)
+            auto=social.make_props(obj,dict(profile='auto'))
+            manual=social.make_props(obj,dict(profile='tourist'))
+            self.assertEqual(auto['index'],manual['index'])
+            self.assertEqual(manual['profileName'],'Туристический')
+
+    def test_score_snapshot(self):
+        data = social.read(social.ROOT/'data/portraits.json')
+        for i in data.values():
+            self.assertEqual(i['scores'],social.portrait.scores(i['categories'],i['total'],i['bounds']))
+        self.assertEqual(data['rel_1990592']['scores']['Индекс'],60)
+        self.assertEqual(social.portrait.scores({},0,[0,0,1,1]),{})

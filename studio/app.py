@@ -55,15 +55,16 @@ def validated(data):
         fields[key] = value.strip() if key == "reviews" else " ".join(value.split())
     if fields["load"] and not fields["source"]:
         raise ValueError("Укажите источник загруженности")
-    if data["profile"] not in ("central", "residential"):
+    fields["schema"] = 2
+    if data["profile"] != "auto" and data["profile"] not in social.portrait.PROFILES:
         raise ValueError
     fields["profile"] = data["profile"]
     fields["auto"] = data.get("auto") is True
     fields["counts"] = {}
     for name, value in data["counts"].items():
-        if name not in social.CENTRAL | social.RESIDENTIAL | social.TRANSIT:
+        if name not in social.portrait.LABELS:
             raise ValueError
-        if type(value) != int or not 0 <= value <= 99999:
+        if type(value) != int or not 0 <= value <= (100 if name.endswith("%") else 99999):
             raise ValueError
         fields["counts"][name] = value
     return fields
@@ -136,6 +137,8 @@ class Handler(BaseHTTPRequestHandler):
             return self.reply(page.replace("__TOKEN__", TOKEN).encode(), "text/html; charset=utf-8")
         if self.headers.get("X-Studio") != TOKEN:
             return self.send_error(403)
+        if self.path == "/profiles":
+            return self.reply(dict(labels=social.portrait.LABELS, profiles=social.portrait.PROFILES))
         if self.path == "/catalog":
             return self.reply(list(self.server.items.values()))
         if self.path == "/history":

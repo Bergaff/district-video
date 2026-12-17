@@ -11,12 +11,24 @@ textarea{width:100%;margin:6px 0 14px;padding:12px;border:1px solid #d8dfe8;bord
 #note{display:block;margin:10px 0;color:#285534}
 #form{min-width:0}.poster{max-height:500px;position:sticky;top:20px}
 @media(max-width:740px){.poster{position:static}}
+#report{background:#f3f6fe;padding:14px;border-radius:12px;margin:0 0 16px}
+#report h2{font-size:16px}#grade{color:#243bff;font-weight:700;font-size:21px}
+#tags{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+#tags span{background:#fff;border:1px solid #cdd8f9;color:#203680;border-radius:14px;padding:4px 9px;font-size:13px}
+#tags span:first-child{background:#253dba;color:white}
+#parts{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin:12px 0;font-size:13px}
+#parts meter{display:block;width:100%;accent-color:#243bff}
+#reasons{padding-left:20px;font-size:13px;color:#435574}
+#report summary{font-size:14px;margin-top:8px}
 </style>
 <header><strong><i>▶</i> District Video</strong><small>Локальная студия　 /　 Reels + Shorts</small></header>
 <main><h1>Создать видео</h1>
 <div class="filters">
 <label>Страна<select id="country"></select></label>
 <label>Город<select id="city"></select></label>
+<label>Уровень<select id="level"></select></label>
+<label id="parentBox" hidden>Внутри округа<select id="parentId"></select></label>
+<label>Тип по данным<select id="kind"></select></label>
 <label>История<select id="scope"><option value="all">Все районы</option><option value="new">Ещё не делали</option><option value="done">Уже создавали</option><option value="shown">Отмечены или загружены</option></select></label>
 </div>
 <section class="grid">
@@ -25,14 +37,20 @@ textarea{width:100%;margin:6px 0 14px;padding:12px;border:1px solid #d8dfe8;bord
 <input id="query" type="search" placeholder="Например, Арбат" autocomplete="off">
 <label for="district" id="count">Район или квартал</label>
 <select id="district"></select>
+<div id="report" hidden>
+<div class="row"><h2>Индекс инфраструктуры</h2><span id="grade"></span></div>
+<div id="tags"></div><small id="reason"></small>
+<details id="analysis"><summary>Почему такая оценка и тип?</summary>
+<div id="parts"></div><ul id="reasons"></ul><small id="basis"></small>
+</details></div>
 <label for="format">Шаблон</label>
 <div id="seen"></div>
 <select id="format"><option value="social">Reels / Shorts · 9:16</option><option value="map">Карта · 9:16</option><option value="vertical">Реклама · 9:16</option><option value="phone">Телефон · 16:9</option></select>
 <small id="hint"></small>
 <label id="automatic"><input id="auto" style="width:auto" type="checkbox" checked> Загрузить числа с карты, если поля пусты</label>
 <details id="edit"><summary>Инфографика, транспорт и отзывы</summary>
-<label>Тип района<select id="profile"><option value="central">Центральный</option><option value="residential">Жилой</option></select></label>
-<button id="fetch" type="button">Загрузить статистику карты</button>
+<label>Тип для ролика<select id="profile"></select></label>
+<button id="fetch" type="button">Обновить базовые счётчики</button>
 <p><small>Числа отражают объекты, отмеченные на карте. Нулевые результаты поиска скрываются. Остановки считаются по платформам. Пустые поля не попадут в ролик.</small></p>
 <div id="numbers"></div>
 <label>Загруженность транспорта и период<input id="load" maxlength="39" placeholder="Только подтверждённые данные"></label>
@@ -57,12 +75,47 @@ textarea{width:100%;margin:6px 0 14px;padding:12px;border:1px solid #d8dfe8;bord
 const $=s=>document.querySelector(s), district=$('#district'), format=$('#format'), go=$('#go')
 let items=[],busy=false,lastFiles='',records={},loaded='',fetching=false,dirty=false
 const country=$('#country'), city=$('#city'), scope=$('#scope')
-const labels=['Бары','Кафе','Рестораны','Бутики','Парки','Аптеки','Продукты','Остановки','Станции']
+let labels=[],profiles={}
+const level=$('#level'),parentId=$('#parentId'),kind=$('#kind')
+function localItems(){return items.filter(i=>i.city===city.value&&i.country===country.value)}
+function levels(){
+ const group=localItems()
+ options(level,[...new Set(group.map(x=>x.level))].sort())
+ level.value=group.some(i=>i.level==='Район')?'Район':group[0].level
+ const parents=group.filter(x=>x.level==='Округ')
+ parentId.replaceChildren(new Option('Все округа',''),...parents.map(x=>new Option(x.name,x.id)))
+ kind.value=''
+ resetChoice()
+}
+function resetChoice(){
+ $('#parentBox').hidden=!(city.value==='Берлин'&&level.value==='Район')
+ $('#query').value='';district.selectedIndex=-1;filter()
+}
+function report(x){
+ $('#report').hidden=!x
+ if(!x)return
+ const score=x.scores['Индекс']
+ $('#grade').textContent=score==null?'—':score+' / 100'
+ $('#tags').replaceChildren()
+ $('#parts').replaceChildren()
+ $('#reasons').replaceChildren()
+ for(const [id,why] of x.tags){
+  const tag=document.createElement('span');tag.textContent=profiles[id][0];tag.title=why;$('#tags').append(tag)
+  const li=document.createElement('li');li.textContent=profiles[id][0]+' · '+why;$('#reasons').append(li)
+ }
+ $('#reason').textContent=[x.parentName?'Округ '+x.parentName:'',x.tags[0]?.[1]||'Недостаточно данных для автоматической оценки'].filter(Boolean).join(' · ')
+ for(const [k,n] of Object.entries(x.scores)){
+  if(k==='Индекс')continue
+  const cell=document.createElement('div');cell.textContent=k+' · '+n
+  const bar=document.createElement('meter');bar.max=100;bar.value=n;cell.append(bar);$('#parts').append(cell)
+ }
+ $('#basis').textContent=x.snapshot?'Снимок '+x.snapshot+' · объектов '+x.total+'. Формула Portrait без бонуса за отзывы. Досуг выводится отдельно. Типы определяются по расстоянию, площади и плотности объектов.':'Тип можно выбрать вручную ниже.'
+}
 const fieldNames=['profile','reviews','summary','load','source']
 function options(el,arr){el.replaceChildren(...Array.from(new Set(arr)).map(a=>new Option(a,a)))}
 function cities(){
  options(city,items.filter(x=>x.country===country.value).map(x=>x.city))
- $('#query').value='';district.selectedIndex=-1;filter()
+ levels()
 }
 function badge(h){
  if(!h)return ''
@@ -72,7 +125,7 @@ function past(){
  const list=items.filter(x=>x.city===city.value&&x.country===country.value&&records[x.id])
  $('#past').replaceChildren()
  for(const x of list){
-  const row=document.createElement('div');row.className='file';row.textContent=x.name+' — '+badge(records[x.id]);$('#past').append(row)
+  const row=document.createElement('div');row.className='file';row.textContent=x.level+' '+x.name+' — '+badge(records[x.id]);$('#past').append(row)
  }
  if(!list.length)$('#past').textContent='Здесь пока нет записей'
 }
@@ -82,7 +135,11 @@ function fields(){
  return {id:district.value,counts,auto:$('#auto').checked,...Object.fromEntries(fieldNames.map(k=>[k,$('#'+k).value]))}
 }
 function toggle(){
- labels.forEach((_,i)=>$('#n'+i).parentElement.hidden=i<7 && (i<4)!==($('#profile').value==='central'))
+ const x=items.find(x=>x.id===district.value)
+ const profile=$('#profile').value==='auto'?x?.profile:$('#profile').value
+ const allowed=profiles[profile]?.[1]||[]
+ labels.forEach((name,i)=>$('#n'+i).parentElement.hidden=!allowed.includes(name)&&!['Станции','Остановки'].includes(name))
+ $('#profile').options[0].textContent='Автоматически · '+(x?.tags.length?profiles[x.profile][0]:'тип не определён')
 }
 async function loadDetails(x){
  const key=x.id
@@ -113,18 +170,21 @@ async function api(path,data){
 function error(e){$('#line').textContent=e.message;$('#line').className='bad'}
 function filter(){
  const q=$('#query').value.trim().toLowerCase().replaceAll('ё','е')
- const selected=district.value||({'Вена':'rel_1990592','Берлин':'rel_16347','Москва':'rel_1257786'}[city.value])
+ const selected=district.value||({'Вена':'rel_1990592','Берлин':(level.value==='Округ'?'rel_16347':'rel_16328'),'Москва':'rel_1257786'}[city.value])
  past()
- const found=items.filter(x=>x.country===country.value&&x.city===city.value&&
+ const found=localItems().filter(x=>x.level===level.value&&
+ ($('#parentBox').hidden||!parentId.value||x.parent===parentId.value)&&
+ (!kind.value||x.tags.some(t=>t[0]===kind.value))&&
  (scope.value==='all'||(scope.value==='new'&&!records[x.id])||(scope.value==='done'&&records[x.id]?.count)||(scope.value==='shown'&&(records[x.id]?.shown||records[x.id]?.uploaded)))&&x.name.toLowerCase().replaceAll('ё','е').includes(q))
  district.replaceChildren(...found.map(x=>new Option((records[x.id]?'✓ ':'')+x.name,x.id)))
  if(found.some(x=>x.id===selected))district.value=selected
- $('#count').textContent='Районы и кварталы · '+found.length
+ $('#count').textContent=level.value+' · '+found.length
  preview()
 }
 function preview(){
  const x=items.find(i=>i.id===district.value), point=x?.category==='point'
  go.disabled=busy||!x||loaded!==district.value
+ report(x)
  $('#seen').textContent=badge(records[district.value])
  $('#mark').textContent=records[district.value]?.shown?'Снять отметку «Показан»':'Отметить как показанный'
  $('#mark').disabled=!x||busy
@@ -159,7 +219,7 @@ async function status(){
  $('progress').hidden=!busy
  $('#line').textContent=s.message+(s.video?' · '+s.video:'')
  $('#line').className=s.error?'bad':''
- if(s.error)$('details').open=true
+ if(s.error)$('pre').parentElement.open=true
  $('pre').textContent=s.log.join('\n')||'Здесь появятся сообщения о ходе работы.'
  $('pre').scrollTop=$('pre').scrollHeight
  if(!busy && lastFiles!==JSON.stringify(s.files)){
@@ -175,12 +235,14 @@ async function status(){
  }
  if(busy)setTimeout(()=>status().catch(error),1100)
 }
+function buildFields(){
 labels.forEach((name,i)=>{
  const l=document.createElement('label');l.textContent=name
  const n=document.createElement('input');n.id='n'+i;n.type='number';n.min=0;n.max=99999;l.append(n);$('#numbers').append(l)
 })
+}
 $('#edit').oninput=()=>{dirty=true;$('#note').textContent='Есть несохранённые изменения'}
-for(const element of [country,city,district,scope,$('#query')]){
+for(const element of [country,city,district,scope,level,parentId,kind,$('#query')]){
  element.addEventListener('focus',()=>{element.dataset.before=element.value})
  element.addEventListener(element.id==='query'?'input':'change',e=>{
    if(dirty&&!confirm('Перейти без сохранения изменений?')){
@@ -202,11 +264,11 @@ $('#digest').onclick=async()=>{
 }
 $('#fetch').onclick=async()=>{
  const id=loaded
- if(Object.keys(fields().counts).length&&!confirm('Заменить числа данными карты?'))return
+ if(Object.keys(fields().counts).length&&!confirm('Обновить базовые счётчики? Индекс и тип останутся по снимку.'))return
  fetching=true;$('#fetch').disabled=true;$('#note').textContent='Запрашиваем статистику…'
  try{
  const c=await api('counts',{id})
- if(loaded===id){labels.forEach((k,i)=>$('#n'+i).value=c[k]??'');dirty=true;$('#note').textContent='Статистика загружена. Проверьте числа и сохраните.'}
+ if(loaded===id){labels.forEach((k,i)=>{if(k in c)$('#n'+i).value=c[k]});dirty=true;$('#note').textContent='Статистика загружена. Проверьте числа и сохраните.'}
  }catch(e){if(loaded===id)$('#note').textContent=e.message}
  finally{fetching=false;$('#fetch').disabled=!loaded.startsWith('rel_')}
 }
@@ -216,7 +278,8 @@ $('#mark').onclick=async()=>{
  records=await api('history');filter()
 }
 country.onchange=cities
-city.onchange=scope.onchange=()=>{$('#query').value='';district.selectedIndex=-1;filter()}
+city.onchange=levels
+level.onchange=scope.onchange=parentId.onchange=kind.onchange=resetChoice
 $('#query').oninput=filter
 window.onbeforeunload=e=>{if(dirty){e.preventDefault();e.returnValue=''}}
 district.onchange=format.onchange=preview
@@ -239,8 +302,14 @@ $('#form').onsubmit=async e=>{
  busy=true;await api('render',{id,format:format.value,repeat});await status()}
  catch(e){busy=false;preview();error(e);alert(e.message)}
 }
-Promise.all([api('catalog'),api('history')]).then(([data,h])=>{
+Promise.all([api('catalog'),api('history'),api('profiles')]).then(([data,h,config])=>{
+ labels=config.labels;profiles=config.profiles;buildFields()
+ kind.replaceChildren(new Option('Все типы',''))
+ $('#profile').replaceChildren(new Option('Автоматически','auto'))
+ for(const [id,[title]] of Object.entries(profiles)){
+  kind.add(new Option(title,id));$('#profile').add(new Option(title,id))
+ }
  records=h;items=data.sort((a,b)=>a.name.localeCompare(b.name,'ru'))
- options(country,items.map(x=>x.country).sort());country.value='Австрия';if(!country.value)country.selectedIndex=0
+ options(country,items.map(x=>x.country).sort());country.value='Германия';if(!country.value)country.selectedIndex=0
  cities();return status()}).catch(error)
 </script></html>
