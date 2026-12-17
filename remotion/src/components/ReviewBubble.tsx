@@ -103,7 +103,7 @@ export const AiHookLine: React.FC<{text: string; start?: number}> = ({text, star
           whiteSpace: 'nowrap',
         }}
       >
-        ИИ-АНАЛИЗ
+        AI INSIGHTS
       </div>
       <div style={{fontSize: 25, color: 'rgba(233,238,255,0.82)', fontWeight: 600, lineHeight: 1.3, maxWidth: 700}}>{text}</div>
     </div>

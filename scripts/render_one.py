@@ -174,7 +174,7 @@ def render_format(item: dict, data_hash: str, fmt: str, args: argparse.Namespace
     same_hash = [
         r
         for r in registry.renders(reg, item_id)
-        if r.get("dataHash") == data_hash and r.get("format", "vertical") == fmt
+        if registry.matches_video(r, data_hash, fmt)
     ]
     if same_hash:
         version = max(int(r.get("version") or 1) for r in same_hash)

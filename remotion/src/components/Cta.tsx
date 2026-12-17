@@ -12,9 +12,9 @@ export const Cta: React.FC<{cta: DistrictProps['cta']; start?: number}> = ({cta,
   const opacity = interpolate(progress, [0, 0.5], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
   const pulse = 1 + Math.sin((frame - start) / 7) * 0.012;
 
-  const title = cta?.title ?? 'Смотреть район на карте';
-  const subtitle = cta?.subtitle ?? 'Отзывы, инфраструктура и цены — в одном месте';
-  const button = cta?.button ?? 'Открыть карту';
+  const title = cta?.title ?? 'Explore the neighborhood';
+  const subtitle = cta?.subtitle ?? 'Reviews, amenities and prices in one place';
+  const button = cta?.button ?? 'Open map';
 
   return (
     <div

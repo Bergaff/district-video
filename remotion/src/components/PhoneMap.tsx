@@ -26,7 +26,7 @@ type PhoneMapProps = {
  * Карта внутри телефона.
  *
  * Два состояния камеры:
- *  city     — вся Москва в окне телефона (старт, «карта города»);
+ *  city     — вся Moscow в окне телефона (старт, «карта города»);
  *  district — район крупно, по центру.
  * Между ними плавный наезд; контур района обводится уже после начала зума,
  * когда район стал читаемым.
@@ -155,7 +155,7 @@ export const PhoneMap: React.FC<PhoneMapProps> = ({polygon}) => {
 
       {/* Верхняя «строка состояния» телефона */}
       <text x={18} y={26} fill="rgba(233,238,255,0.55)" fontSize={13} fontFamily="Manrope, sans-serif" fontWeight={700}>
-        МОСКВА
+        MOSCOW
       </text>
       {/* Нижняя подпись внутри карты */}
       <rect
@@ -176,7 +176,7 @@ export const PhoneMap: React.FC<PhoneMapProps> = ({polygon}) => {
         fontFamily="Manrope, sans-serif"
         fontWeight={700}
       >
-        ГРАНИЦЫ РАЙОНА
+        DISTRICT BOUNDARY
       </text>
     </svg>
   );

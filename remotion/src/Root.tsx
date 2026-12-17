@@ -33,9 +33,9 @@ const FALLBACK_PROPS: DistrictProps = {
   reviewAuthor: 'Гость',
   aiHook: 'ИИ-анализ: высокая плотность сервисов и зелёные дворы',
   cta: {
-    title: 'Смотреть район на карте',
-    subtitle: 'Отзывы, инфраструктура и цены — в одном месте',
-    button: 'Открыть карту',
+    title: 'Explore the neighborhood',
+    subtitle: 'Reviews, amenities and prices in one place',
+    button: 'Open map',
   },
 };
 

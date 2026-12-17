@@ -1,3 +1,4 @@
+import {englishAd} from './lib/english';
 import React, {useEffect, useState} from 'react';
 import {AbsoluteFill, cancelRender, continueRender, delayRender, interpolate, useCurrentFrame} from 'remotion';
 import {AiHookLine, ReviewBubble} from './components/ReviewBubble';
@@ -26,7 +27,7 @@ import type {DistrictProps} from './lib/types';
  */
 export const DistrictAd: React.FC<DistrictProps & {mapOnly?: boolean}> = (props) => {
   const frame = useCurrentFrame();
-  const {district, categories, review, reviewAuthor, aiHook, cta} = props;
+  const {district, categories, review, reviewAuthor, aiHook, cta} = englishAd(props);
 
   // Ждём шрифты, чтобы не рендерить первые кадры с system-ui.
   const [handle] = useState(() => delayRender('Загрузка шрифтов DistrictAd'));
@@ -49,7 +50,7 @@ export const DistrictAd: React.FC<DistrictProps & {mapOnly?: boolean}> = (props)
         <Background />
         <AbsoluteFill style={{justifyContent: 'center', textAlign: 'center', opacity,
           color: palette.ink, fontFamily: 'Manrope', padding: 72, fontWeight: 800}}>
-          <div style={{fontSize: 44, color: palette.lime}}>МОСКВА</div>
+          <div style={{fontSize: 44, color: palette.lime}}>MOSCOW</div>
           <div style={{fontSize: 96, marginTop: 32}}>{district.name}</div>
         </AbsoluteFill>
       </AbsoluteFill>
@@ -59,9 +60,9 @@ export const DistrictAd: React.FC<DistrictProps & {mapOnly?: boolean}> = (props)
   if (!district || !Array.isArray(district.polygon) || district.polygon.length < 4) {
     return (
       <AbsoluteFill style={{backgroundColor: palette.night, color: palette.ink, fontFamily: 'Manrope, sans-serif', padding: 80}}>
-        <h1 style={{fontSize: 64}}>Нет полигона района</h1>
+        <h1 style={{fontSize: 64}}>District boundary unavailable</h1>
         <p style={{fontSize: 36, opacity: 0.7}}>
-          Объект {district?.id ?? 'unknown'}: в props нет district.polygon. Проверьте 03_validate_geometry и 04_prepare_props.
+          Missing polygon for {district?.id ?? 'unknown'}. Check the geometry and input data.
         </p>
       </AbsoluteFill>
     );
@@ -83,7 +84,9 @@ export const DistrictAd: React.FC<DistrictProps & {mapOnly?: boolean}> = (props)
       <MapPanel polygon={district.polygon} categories={props.mapOnly ? [] : categories} center={district.center} />
       {props.mapOnly ? (
         <div style={{position: "absolute", top: 1390, left: 72, right: 72, fontFamily: "Manrope", color: palette.ink, fontWeight: 800, fontSize: 64, lineHeight: 1.15, opacity: interpolate(frame, [90, 112], [0, 1], {extrapolateLeft: "clamp", extrapolateRight: "clamp"})}}>
-          Какое место здесь<br/>вы бы <span style={{color: palette.lime}}>посоветовали?</span>
+          Which district should<br/>we explore next?
+          <div style={{fontSize:42, color:palette.lime, marginTop:20}}>Tell us in the comments!</div>
+          <div style={{fontSize:43, marginTop:16}}>cityportrait.app</div>
         </div>
       ) : <>
       <AiHookLine text={aiHook} />

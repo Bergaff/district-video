@@ -70,6 +70,21 @@ def places():
     return result
 
 
+EN_TOPICS = {
+    "транспорт":"public transport", "зелень":"green spaces", "шум":"noise",
+    "тишина":"peace and quiet", "магазины":"shops", "кафе и рестораны":"cafés and restaurants",
+    "пробки":"traffic", "парковка":"parking", "жильё":"housing", "безопасность":"safety",
+}
+EN_TRANSIT = {"Остановки":"Transit stops", "Станции":"Stations"}
+
+
+def english_summary(text):
+    # Upgrade summaries cached by the Russian studio without changing the raw reviews.
+    if text.startswith("Частые темы — "):
+        return "Common themes — " + ", ".join(EN_TOPICS.get(t,t) for t in text.split(" — ",1)[1].split(", "))
+    return text
+
+
 def summarize(raw):
     ratings, topics, lines = [], Counter(), []
     for line in raw.splitlines():
@@ -85,7 +100,7 @@ def summarize(raw):
                 topics[label] += 1
     summary = ""
     if topics:
-        summary = "Частые темы — " + ", ".join(k for k, _ in topics.most_common(3))
+        summary = "Common themes — " + ", ".join(EN_TOPICS[k] for k, _ in topics.most_common(3))
 
     return dict(reviewCount=len(lines), summary=summary, ratingCount=len(ratings),
                 rating=round(sum(ratings)/len(ratings), 1) if ratings else None)
@@ -113,6 +128,8 @@ def details(key):
         # Old versions persisted their guessed profile even if the user never chose one.
         local["profile"] = "auto"
         local["counts"] = {**{k:v for k,v in cached.items() if v}, **local.get("counts", {})}
+    if local.get("summary"):
+        local["summary"] = english_summary(local["summary"])
     return local
 
 
@@ -125,15 +142,17 @@ def make_props(item, data):
         title = ""
     review = summarize(data.get("reviews", ""))
     if data.get("summary"):
-        review["summary"] = data["summary"]
+        review["summary"] = english_summary(data["summary"])
+    if re.search("[А-Яа-яЁё]", review["summary"] + data.get("load","")):
+        raise ValueError("Введите сводку и загруженность на английском или пересоберите сводку.")
     if review["reviewCount"] and not review["summary"]:
         raise ValueError("Введите сводку вручную — темы не распознаны")
     values = data.get("counts", {})
     return dict(district=item, profile=profile, **review,
                 profileName=title, index=item.get("scores",{}).get("Индекс"),
                 cards=[[k, values[k]] for k in labels if k in values][:4],
-                transport="  ·  ".join(f"{k} {values[k]}" for k in TRANSIT if k in values),
-                load=data.get("load", ""), templateVersion=2)
+                transport="  ·  ".join(f"{EN_TRANSIT[k]} {values[k]}" for k in TRANSIT if k in values),
+                load=data.get("load", ""), templateVersion=3, language="en")
 
 
 def produce(key):

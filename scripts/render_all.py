@@ -61,7 +61,7 @@ def done_items(reg: dict, fmt: str = "vertical") -> set[str]:
             digest = propslib.compute_hash(prepare.build_props(item, stub))
         except (FileNotFoundError, ValueError):
             continue
-        if registry.is_rendered(reg, key, digest, fmt):
+        if any(registry.matches_video(r, digest, fmt) for r in registry.renders(reg, key)):
             done.add(key)
     return done
 

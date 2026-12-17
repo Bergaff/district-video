@@ -99,7 +99,7 @@ def render(key, fmt):
         else:
             digest = read(f"data/props/{key}.json")["meta"]["dataHash"]
             record = next(r for r in reversed(read("data/registry.json")[key]["renders"])
-                          if r.get("format", "vertical") == fmt and r["dataHash"] == digest)
+                          if social.registry.matches_video(r, digest, fmt))
             name = Path(record["file"]).name
         if name not in videos():
             raise RuntimeError("Видео отсутствует в output.")

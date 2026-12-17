@@ -1,3 +1,4 @@
+import {englishAd} from './lib/english';
 import React, {useEffect, useState} from 'react';
 import {AbsoluteFill, cancelRender, continueRender, delayRender, interpolate, useCurrentFrame} from 'remotion';
 import {Background} from './components/Background';
@@ -17,7 +18,7 @@ import type {DistrictProps} from './lib/types';
  */
 export const DistrictPhone: React.FC<DistrictProps> = (props) => {
   const frame = useCurrentFrame();
-  const {district, categories, review, reviewAuthor, aiHook, cta} = props;
+  const {district, categories, review, reviewAuthor, aiHook, cta} = englishAd(props);
 
   const [handle] = useState(() => delayRender('Загрузка шрифтов DistrictPhone'));
   const [fontsReady, setFontsReady] = useState(false);
@@ -33,8 +34,8 @@ export const DistrictPhone: React.FC<DistrictProps> = (props) => {
   if (!district || !Array.isArray(district.polygon) || district.polygon.length < 4) {
     return (
       <AbsoluteFill style={{backgroundColor: palette.night, color: palette.ink, fontFamily: 'Manrope, sans-serif', padding: 80}}>
-        <h1 style={{fontSize: 64}}>Нет полигона района</h1>
-        <p style={{fontSize: 32, opacity: 0.7}}>Объект {district?.id ?? 'unknown'}: в props нет district.polygon.</p>
+        <h1 style={{fontSize: 64}}>District boundary unavailable</h1>
+        <p style={{fontSize: 32, opacity: 0.7}}>Missing polygon for {district?.id ?? 'unknown'}.</p>
       </AbsoluteFill>
     );
   }
@@ -85,7 +86,7 @@ export const DistrictPhone: React.FC<DistrictProps> = (props) => {
           fontWeight: 800,
         }}
       >
-        Портрет района
+        City Portrait
       </div>
 
       <AbsoluteFill style={{backgroundColor: '#000', opacity: fadeOut * 0.75, pointerEvents: 'none'}} />

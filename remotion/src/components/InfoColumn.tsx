@@ -55,7 +55,7 @@ const Title: React.FC<{district: DistrictProps['district']}> = ({district}) => {
             <path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7Z" fill="#0B1222" />
           </svg>
         </span>
-        Портрет района
+        City Portrait
       </div>
 
       <div
@@ -84,11 +84,11 @@ const Title: React.FC<{district: DistrictProps['district']}> = ({district}) => {
           color: palette.inkMuted,
         }}
       >
-        {district.okrug ? <span>{district.okrug} АО</span> : null}
+        {district.okrug ? <span>{district.okrug} District</span> : null}
         {district.okrug && district.areaKm2 ? (
           <span style={{width: 5, height: 5, borderRadius: '50%', background: palette.lime, opacity: 0.8}} />
         ) : null}
-        {district.areaKm2 ? <span>{district.areaKm2.toFixed(1)} км²</span> : null}
+        {district.areaKm2 ? <span>{district.areaKm2.toFixed(1)} km²</span> : null}
       </div>
     </div>
   );
@@ -255,7 +255,7 @@ const Social: React.FC<{review: string; author?: string; aiHook: string}> = ({re
               marginTop: 1,
             }}
           >
-            ИИ
+            AI
           </span>
           {aiHook}
         </div>
@@ -289,10 +289,10 @@ const CtaBox: React.FC<{cta: DistrictProps['cta']}> = ({cta}) => {
     >
       <div>
         <div style={{fontSize: 20, fontWeight: 800, color: palette.ink, lineHeight: 1.2}}>
-          {cta?.title ?? 'Смотреть район на карте'}
+          {cta?.title ?? 'Explore the neighborhood'}
         </div>
         <div style={{fontSize: 15, color: palette.inkMuted, fontWeight: 600, marginTop: 4}}>
-          {cta?.subtitle ?? 'Отзывы, инфраструктура и цены — в одном месте'}
+          {cta?.subtitle ?? 'Reviews, amenities and prices in one place'}
         </div>
       </div>
       <div
@@ -308,7 +308,7 @@ const CtaBox: React.FC<{cta: DistrictProps['cta']}> = ({cta}) => {
           boxShadow: '0 12px 30px rgba(184,255,74,0.32)',
         }}
       >
-        {cta?.button ?? 'Открыть карту'}
+        {cta?.button ?? 'Open map'}
       </div>
     </div>
   );

@@ -53,12 +53,12 @@ textarea{width:100%;margin:6px 0 14px;padding:12px;border:1px solid #d8dfe8;bord
 <button id="fetch" type="button">Обновить базовые счётчики</button>
 <p><small>Числа отражают объекты, отмеченные на карте. Нулевые результаты поиска скрываются. Остановки считаются по платформам. Пустые поля не попадут в ролик.</small></p>
 <div id="numbers"></div>
-<label>Загруженность транспорта и период<input id="load" maxlength="39" placeholder="Только подтверждённые данные"></label>
+<label>Загруженность и период на английском<input id="load" maxlength="39" placeholder="Только подтверждённые данные"></label>
 <label>Источник данных для подписи<input id="source" maxlength="160"></label>
 <label>Отзывы по одному на строку. Оценка от 1 до 5 необязательна<textarea id="reviews" rows="5" maxlength="300000" placeholder="5 | Текст первого отзыва&#10;4 | Текст второго отзыва"></textarea></label>
 <button type="button" id="digest">Собрать сводку</button>
 <small id="score"></small>
-<label>Текст сводки<textarea id="summary" rows="3" maxlength="112" placeholder="Автоматически по частым темам или свой текст"></textarea></label>
+<label>Текст сводки на английском<textarea id="summary" rows="3" maxlength="112" placeholder="Автоматически по частым темам или свой текст"></textarea></label>
 <button type="button" id="save">Сохранить данные района</button>
 <small id="note"></small></details>
 <button id="go" disabled>Создать видео</button>
@@ -156,6 +156,7 @@ async function loadDetails(x){
 async function save(){
  if(loaded!==district.value)throw Error('Дождитесь загрузки данных')
  const d=fields()
+ if(/[А-Яа-яЁё]/.test(d.load+d.summary))throw Error('Введите загруженность и сводку на английском. Для отзывов можно нажать «Собрать сводку».')
  if(d.load.trim()&&!d.source.trim())throw Error('Укажите источник загруженности транспорта')
  await api('save',d);dirty=false;$('#note').textContent='Сохранено на этом компьютере'
 }
@@ -197,7 +198,7 @@ function preview(){
  $('#automatic').hidden=!x?.id.startsWith('rel_')||format.value!=='social'
  $('#edit').hidden=!x||loaded!==x.id||format.value!=='social'
  const phone=format.value==='phone'
- $('#hint').textContent=format.value==='social'?'1080 × 1920 · 10 с · 30 кадр/с · Финальные 2 с — вопрос зрителю':(phone?'1920 × 1080 · 10 с':'1080 × 1920 · 8 с')+' · '+(point?'Без контура':format.value==='map'?'Без тестовых отзывов и статистики':'Демонстрационные данные')
+ $('#hint').textContent=format.value==='social'?'1080 × 1920 · 10 с · 30 кадр/с · English · cityportrait.app':(phone?'1920 × 1080 · 10 с':'1080 × 1920 · 8 с')+' · '+(point?'Без контура':format.value==='map'?'Без тестовых отзывов и статистики':'Демонстрационные данные')
  if(!x?.polygon.length)return
  const p=x.polygon.map(([lon,lat])=>[lon*Math.cos(x.center[1]*Math.PI/180),-lat])
  const a=p.map(t=>t[0]),b=p.map(t=>t[1]),w=Math.max(...a)-Math.min(...a),h=Math.max(...b)-Math.min(...b)

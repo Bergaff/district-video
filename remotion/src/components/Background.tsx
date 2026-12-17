@@ -92,7 +92,7 @@ export const Header: React.FC<{district: DistrictProps['district']}> = ({distric
           </svg>
         </div>
         <div style={{fontSize: 30, letterSpacing: 6, textTransform: 'uppercase', color: palette.inkMuted, fontWeight: 700}}>
-          Портрет района
+          City Portrait
         </div>
       </div>
       <div
@@ -108,8 +108,8 @@ export const Header: React.FC<{district: DistrictProps['district']}> = ({distric
         {district.name}
       </div>
       <div style={{marginTop: 16, fontSize: 36, color: palette.inkMuted, fontWeight: 600, opacity: badgeOpacity}}>
-        {district.okrug ? `${district.okrug} АО` : 'Москва'}
-        {district.areaKm2 ? ` · ${district.areaKm2.toFixed(1)} км²` : ''}
+        {district.okrug ? `${district.okrug} District` : 'Moscow'}
+        {district.areaKm2 ? ` · ${district.areaKm2.toFixed(1)} km²` : ''}
       </div>
     </div>
   );

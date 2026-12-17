@@ -22,8 +22,8 @@ class SocialTests(unittest.TestCase):
         self.assertEqual(result["rating"], 4)
         self.assertEqual(result["reviewCount"], 4)
         self.assertEqual(result["ratingCount"], 3)
-        self.assertIn("транспорт", result["summary"])
-        self.assertNotIn("парковка", result["summary"])
+        self.assertIn("public transport", result["summary"])
+        self.assertNotIn("parking", result["summary"])
         self.assertIsNone(social.summarize("")["rating"])
 
     def test_profiles(self):
@@ -31,7 +31,7 @@ class SocialTests(unittest.TestCase):
         for profile, label in (("central","Кафе"), ("residential","Парки")):
             obj = social.make_props({"profile":profile},data)
             self.assertEqual(obj["cards"][0][0], label)
-            self.assertIn("Станции",obj["transport"])
+            self.assertIn("Stations",obj["transport"])
             self.assertFalse(obj["load"])
             self.assertFalse(obj["summary"])
 
@@ -90,3 +90,15 @@ class PortraitTests(unittest.TestCase):
             self.assertEqual(i['scores'],social.portrait.scores(i['categories'],i['total'],i['bounds']))
         self.assertEqual(data['rel_1990592']['scores']['Индекс'],60)
         self.assertEqual(social.portrait.scores({},0,[0,0,1,1]),{})
+
+class EnglishVideoTests(unittest.TestCase):
+    def test_old_summary(self):
+        self.assertEqual(social.english_summary("Частые темы — зелень, транспорт"),
+                         "Common themes — green spaces, public transport")
+        with self.assertRaisesRegex(ValueError, "английском"):
+            social.make_props({"profile":"green"}, {"summary":"Свой текст"})
+
+    def test_cache_language(self):
+        old = dict(format="map",dataHash="same")
+        self.assertFalse(social.registry.matches_video(old,"same","map"))
+        self.assertTrue(social.registry.matches_video(dict(old,language="en"),"same","map"))

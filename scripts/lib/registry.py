@@ -39,6 +39,11 @@ def renders(registry: dict, item_id: str) -> list[dict]:
     return list(data.get("renders", []))
 
 
+def matches_video(record, data_hash, fmt):
+    return (record.get("language") == "en" and record.get("dataHash") == data_hash
+            and record.get("format", "vertical") == fmt)
+
+
 def is_rendered(registry: dict, item_id: str, data_hash: str, fmt: str = "vertical") -> bool:
     """Есть ли рендер этого формата с тем же dataHash — значит, повторный не нужен."""
     return any(
@@ -88,6 +93,7 @@ def register_render(
             "dataHash": data_hash,
             "version": version,
             "format": fmt,
+            "language": "en",
         }
     )
     return record
