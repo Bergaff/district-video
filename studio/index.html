@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>District Video · Студия</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5f7;color:#182132;font:15px "Segoe UI",sans-serif}main,header{max-width:1080px;margin:auto;padding:0 24px}header,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}header{height:82px}strong{font-size:21px;letter-spacing:-.7px}strong i{background:#243bff;color:white;padding:5px 10px;border-radius:10px;font-style:normal;margin-right:8px}small,label{color:#576377;font-size:14px}h1{font-size:30px;letter-spacing:-1px;margin:18px 0 20px}h2{font-size:19px;margin:0}section{border:1px solid #dfe3ea;background:white;border-radius:20px;margin-bottom:18px;padding:24px}.grid{display:grid;grid-template-columns:1.1fr 1fr;gap:28px}input,select,button{font:inherit;border:1px solid #d8dfe8;background:white;border-radius:10px;padding:11px 14px;color:inherit}input,select{width:100%;margin:7px 0 14px}button{cursor:pointer;font-weight:600}button:hover{border-color:#243bff;color:#243bff}button:disabled{opacity:.5;cursor:wait}#go{background:#243bff;color:white;width:100%;border:0;padding:15px;margin-top:18px}#hint{min-height:40px;display:block}.poster{background:radial-gradient(#ffffff15 1px,transparent 1px) 0 0/19px 19px,#101c34;color:white;border-radius:15px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;min-width:0}.poster small{color:#bdcada}.poster h2{font-size:26px;overflow-wrap:anywhere;margin-top:6px}svg{width:100%;height:220px}#line{color:#243bff;font-weight:600;overflow-wrap:anywhere}#line.bad{color:#ae3023}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#101c34;color:#dce7ff;padding:16px;border-radius:10px;max-height:260px;overflow:auto}summary{cursor:pointer;color:#546077;margin-top:15px}.file{border-top:1px solid #eee;margin-top:13px;padding-top:13px;overflow-wrap:anywhere}.file button{font-size:13px}#files{max-height:350px;overflow:auto}progress{width:100%;margin-top:14px}footer{padding:0 0 24px;color:#626d80}@media(max-width:740px){.grid{grid-template-columns:1fr}section{padding:16px}header small{display:none}main{padding:0 12px}}
+</style>
+<header><strong><i>▶</i> District Video</strong><small>Москва　 /　 Локальная студия</small></header>
+<main><h1>Создать видео</h1>
+<section class="grid">
+<form id="form">
+<label for="query">Поиск по названию</label>
+<input id="query" type="search" placeholder="Например, Арбат" autocomplete="off">
+<label for="district" id="count">Район или квартал</label>
+<select id="district"></select>
+<label for="format">Шаблон</label>
+<select id="format"><option value="map">Карта · 9:16</option><option value="vertical">Реклама · 9:16</option><option value="phone">Телефон · 16:9</option></select>
+<small id="hint"></small>
+<button id="go" disabled>Создать видео</button>
+</form>
+<div class="poster"><div><small>ПРЕДПРОСМОТР ГРАНИЦ</small><h2 id="name"></h2></div>
+<svg viewBox="0 0 320 220"><path id="shape" stroke="#c1fa63" stroke-width="2.5" stroke-linejoin="round" fill="#befb6026"/></svg>
+<small id="info"></small><small>© OpenStreetMap contributors</small></div>
+</section>
+<section><div id="line" role="status">Загрузка…</div><progress hidden></progress><details><summary>Журнал рендера</summary><pre></pre></details></section>
+<section><div class="row"><h2>Готовые видео</h2><button id="folder">Открыть папку</button></div><div id="files"></div></section>
+<footer>Файлы сохраняются в output. Публикация в соцсети отключена.</footer></main>
+<script>
+const $=s=>document.querySelector(s), district=$('#district'), format=$('#format'), go=$('#go')
+let items=[],busy=false,lastFiles=''
+async function api(path,data){
+ const res=await fetch('/'+path,{method:data?'POST':'GET',headers:{'X-Studio':'__TOKEN__'},body:JSON.stringify(data)})
+ if(res.status===403) throw Error('Обновите страницу студии')
+ const result=await res.json()
+ if(!res.ok) throw Error(result)
+ return result
+}
+function error(e){$('#line').textContent=e.message;$('#line').className='bad'}
+function filter(){
+ const q=$('#query').value.trim().toLowerCase().replaceAll('ё','е')
+ const selected=district.value||'rel_1257786'
+ const found=items.filter(x=>x.name.toLowerCase().replaceAll('ё','е').includes(q))
+ district.replaceChildren(...found.map(x=>new Option(x.name,x.id)))
+ if(found.some(x=>x.id===selected))district.value=selected
+ $('#count').textContent='Районы и кварталы · '+found.length
+ preview()
+}
+function preview(){
+ const x=items.find(i=>i.id===district.value), point=x?.category==='point'
+ go.disabled=busy||!x
+ $('#name').textContent=x?.name||'Ничего не найдено'
+ $('#shape').setAttribute('d','')
+ $('#info').textContent=!x?'':point?'Точка · только подпись':(x.okrug?x.okrug+' АО · ':'')+Number(x.areaKm2).toLocaleString('ru',{maximumFractionDigits:2})+' км²'
+ format.options[2].disabled=!!point
+ if(point)format.value='map'
+ const phone=format.value==='phone'
+ $('#hint').textContent=(phone?'1920 × 1080 · 10 с':'1080 × 1920 · 8 с')+' · '+(point?'Без контура':format.value==='map'?'Без тестовых отзывов и статистики':'Демонстрационные данные')
+ if(!x?.polygon.length)return
+ const p=x.polygon.map(([lon,lat])=>[lon*Math.cos(x.center[1]*Math.PI/180),-lat])
+ const a=p.map(t=>t[0]),b=p.map(t=>t[1]),w=Math.max(...a)-Math.min(...a),h=Math.max(...b)-Math.min(...b)
+ const k=Math.min(290/w,194/h)
+ $('#shape').setAttribute('d','M'+p.map(([u,v])=>[160+(u-Math.min(...a)-w/2)*k,110+(v-Math.min(...b)-h/2)*k].join(',')).join('L')+'Z')
+}
+async function status(){
+ const s=await api('state')
+ busy=s.busy
+ go.disabled=busy||!district.value
+ go.textContent=busy?'Идёт рендер…':'Создать видео'
+ $('progress').hidden=!busy
+ $('#line').textContent=s.message+(s.video?' · '+s.video:'')
+ $('#line').className=s.error?'bad':''
+ if(s.error)$('details').open=true
+ $('pre').textContent=s.log.join('\n')||'Здесь появятся сообщения о ходе работы.'
+ $('pre').scrollTop=$('pre').scrollHeight
+ if(!busy && lastFiles!==JSON.stringify(s.files)){
+   lastFiles=JSON.stringify(s.files)
+   $('#files').replaceChildren()
+   for(const file of s.files){
+    const row=document.createElement('div'), btn=document.createElement('button')
+    row.className='row file';row.textContent=file;btn.textContent='Смотреть'
+    btn.onclick=()=>api('open',{file}).catch(e=>alert(e.message))
+    row.append(btn);$('#files').append(row)
+   }
+   if(!s.files.length)$('#files').textContent='Пока нет MP4'
+ }
+ if(busy)setTimeout(()=>status().catch(error),1100)
+}
+$('#query').oninput=filter
+district.onchange=format.onchange=preview
+$('#folder').onclick=()=>api('open',{}).catch(e=>alert(e.message))
+$('#form').onsubmit=async e=>{
+ e.preventDefault()
+ if(go.disabled)return
+ busy=true;go.disabled=true
+ try{await api('render',{id:district.value,format:format.value});await status()}
+ catch(e){busy=false;preview();error(e)}
+}
+api('catalog').then(data=>{items=data.sort((a,b)=>a.name.localeCompare(b.name,'ru'));filter();return status()}).catch(error)
+</script></html>
