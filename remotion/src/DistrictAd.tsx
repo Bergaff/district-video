@@ -51,7 +51,6 @@ export const DistrictAd: React.FC<DistrictProps & {mapOnly?: boolean}> = (props)
           color: palette.ink, fontFamily: 'Manrope', padding: 72, fontWeight: 800}}>
           <div style={{fontSize: 44, color: palette.lime}}>МОСКВА</div>
           <div style={{fontSize: 96, marginTop: 32}}>{district.name}</div>
-          <div style={{fontSize: 32, marginTop: 48}}>© OpenStreetMap contributors</div>
         </AbsoluteFill>
       </AbsoluteFill>
     );
@@ -85,7 +84,6 @@ export const DistrictAd: React.FC<DistrictProps & {mapOnly?: boolean}> = (props)
       {props.mapOnly ? (
         <div style={{position: "absolute", top: 1390, left: 72, right: 72, fontFamily: "Manrope", color: palette.ink, fontWeight: 800, fontSize: 64, lineHeight: 1.15, opacity: interpolate(frame, [90, 112], [0, 1], {extrapolateLeft: "clamp", extrapolateRight: "clamp"})}}>
           Какое место здесь<br/>вы бы <span style={{color: palette.lime}}>посоветовали?</span>
-          <div style={{marginTop: 55, fontSize: 28, color: palette.inkMuted}}>© OpenStreetMap contributors · openstreetmap.org/copyright</div>
         </div>
       ) : <>
       <AiHookLine text={aiHook} />

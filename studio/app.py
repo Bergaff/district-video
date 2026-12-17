@@ -17,7 +17,11 @@ TOKEN = secrets.token_urlsafe(24)
 LOCK = threading.Lock()
 LOG = deque(maxlen=80)
 STATE = dict(busy=False, message="Готов к работе", error=False, video=None)
-FORMATS = {"map", "phone", "vertical"}
+sys.path.insert(0, str(ROOT / "scripts"))
+import social
+
+FORMATS = {"social", "phone", "vertical", "map"}
+MARKS = social.LOCAL / "shown.json"
 
 
 def read(path):
@@ -25,21 +29,48 @@ def read(path):
 
 
 def catalog():
+    return social.places()
+
+
+def history():
+    reg = social.registry.load()
+    shown = social.read(MARKS, {})
     result = {}
-    for group in ("districts", "micros"):
-        for item in read(f"data/catalog/{group}.json")["items"]:
-            if item["status"] in ("geometry_ok", "rendered") and item["category"] != "excluded":
-                result[item["id"]] = {k: item.get(k) for k in
-                                      ("id", "name", "category", "okrug", "areaKm2", "center")}
-                path = ROOT / "data/props" / (item["id"] + ".json")
-                result[item["id"]]["polygon"] = (
-                    read(path)["district"]["polygon"] if path.exists() else []
-                )
+    for key in set(reg) | set(shown):
+        renders = social.registry.renders(reg, key)
+        result[key] = dict(shown=shown.get(key), count=len(renders),
+                           last=max((r.get("renderedAt", "") for r in renders), default=""))
+    for sent in (ROOT / ".publish/maps").glob("*/*/sent"):
+        result.setdefault(sent.parent.name, {})["uploaded"] = True
     return result
 
 
+def validated(data):
+    limits = {"reviews": 300000, "summary": 112, "load": 39, "source": 160}
+    fields = {}
+    for key, limit in limits.items():
+        value = data.get(key, "")
+        if not isinstance(value, str) or len(value) > limit:
+            raise ValueError
+        fields[key] = value.strip() if key == "reviews" else " ".join(value.split())
+    if fields["load"] and not fields["source"]:
+        raise ValueError("Укажите источник загруженности")
+    if data["profile"] not in ("central", "residential"):
+        raise ValueError
+    fields["profile"] = data["profile"]
+    fields["auto"] = data.get("auto") is True
+    fields["counts"] = {}
+    for name, value in data["counts"].items():
+        if name not in social.CENTRAL | social.RESIDENTIAL | social.TRANSIT:
+            raise ValueError
+        if type(value) != int or not 0 <= value <= 99999:
+            raise ValueError
+        fields["counts"][name] = value
+    return fields
+
+
 def videos():
-    return sorted((p.name for p in OUT.glob("*.mp4") if p.is_file() and not p.is_symlink()),
+    return sorted((p.name for p in OUT.glob("*.mp4") if p.is_file() and not p.is_symlink() and not p.name.endswith(".partial.mp4")),
                   key=lambda name: (OUT / name).stat().st_mtime, reverse=True)
 
 
@@ -52,6 +83,8 @@ def render(key, fmt):
             raise RuntimeError("Нет Remotion. Проверьте установку windows/setup.bat.")
         cmd = [sys.executable, "-u", "scripts/render_one.py", "--id", key,
                "--format", fmt, "--restore-missing", "--skip-fetch"]
+        if fmt == "social":
+            cmd = [sys.executable, "-u", "scripts/social.py", key]
         with subprocess.Popen(cmd, cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                               text=True, encoding="utf-8", errors="replace") as proc:
             for line in proc.stdout:
@@ -60,10 +93,13 @@ def render(key, fmt):
                         LOG.append(line.strip()[:500])
             if proc.wait():
                 raise RuntimeError("Не удалось создать видео. Откройте журнал ниже.")
-        digest = read(f"data/props/{key}.json")["meta"]["dataHash"]
-        record = next(r for r in reversed(read("data/registry.json")[key]["renders"])
-                      if r.get("format", "vertical") == fmt and r["dataHash"] == digest)
-        name = Path(record["file"]).name
+        if fmt == "social":
+            name = Path(LOG[-1]).name
+        else:
+            digest = read(f"data/props/{key}.json")["meta"]["dataHash"]
+            record = next(r for r in reversed(read("data/registry.json")[key]["renders"])
+                          if r.get("format", "vertical") == fmt and r["dataHash"] == digest)
+            name = Path(record["file"]).name
         if name not in videos():
             raise RuntimeError("Видео отсутствует в output.")
         with LOCK:
@@ -102,6 +138,8 @@ class Handler(BaseHTTPRequestHandler):
             return self.send_error(403)
         if self.path == "/catalog":
             return self.reply(list(self.server.items.values()))
+        if self.path == "/history":
+            return self.reply(history())
         if self.path == "/state":
             with LOCK:
                 return self.reply(dict(STATE, log=list(LOG), files=[] if STATE["busy"] else videos()))
@@ -112,7 +150,7 @@ class Handler(BaseHTTPRequestHandler):
             return self.send_error(403)
         try:
             n = int(self.headers.get("Content-Length", "0"))
-            if not 0 < n <= 2048:
+            if not 0 < n <= 2000000:
                 raise ValueError
             data = json.loads(self.rfile.read(n))
             if not isinstance(data, dict):
@@ -124,15 +162,44 @@ class Handler(BaseHTTPRequestHandler):
                 path = OUT / name if name else OUT
                 os.startfile(str(path))
                 return self.reply(True)
+            key = data["id"]
+            item = self.server.items[key]
+            if self.path == "/details":
+                return self.reply(social.details(key))
+            if self.path == "/counts":
+                try:
+                    return self.reply(social.counts(key))
+                except Exception:
+                    return self.reply("Данные временно недоступны. Можно заполнить числа вручную.", code=503)
+            if self.path == "/summary":
+                return self.reply(social.summarize(data["reviews"]))
+            if self.path == "/shown":
+                with LOCK:
+                    marks = social.read(MARKS, {})
+                    if data["shown"]:
+                        marks[key] = social.datetime.now(social.timezone.utc).isoformat()
+                    else:
+                        marks.pop(key, None)
+                    social.save(MARKS, marks)
+                return self.reply(True)
+            if self.path == "/save":
+                with LOCK:
+                    if STATE["busy"]:
+                        return self.reply("Дождитесь рендера", code=409)
+                    social.save(social.LOCAL / (key + ".json"), validated(data))
+                return self.reply(True)
             if self.path != "/render":
                 raise ValueError
-            key, fmt = data["id"], data["format"]
-            item = self.server.items[key]
+            fmt = data["format"]
+            if fmt != "social" and item["city"] != "Москва":
+                raise ValueError
             if fmt not in FORMATS or (item["category"] == "point" and fmt == "phone"):
                 raise ValueError
             with LOCK:
                 if STATE["busy"]:
                     return self.reply("Рендер уже запущен", code=409)
+                if key in history() and not data.get("repeat"):
+                    return self.reply("Район уже в истории. Подтвердите повтор.", code=409)
                 LOG.clear()
                 STATE.update(busy=True, video=None, error=False, message="Создаём видео · " + item["name"])
                 threading.Thread(target=render, args=(key, fmt)).start()

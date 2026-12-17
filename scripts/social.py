@@ -1,0 +1,161 @@
+"""Portable Reels/Shorts production. Raw reviews never enter the render props."""
+from collections import Counter
+from datetime import datetime, timezone
+from pathlib import Path
+import hashlib
+import json
+import re
+import subprocess
+import sys
+
+from lib import overpass, registry
+from render_one import npm_bin, remotion_browser_args
+
+ROOT = Path(__file__).resolve().parents[1]
+LOCAL = ROOT / ".studio"
+EUROPE = ROOT / "data/europe.json"
+CENTRAL = {"Бары": 'amenity=bar', "Кафе": 'amenity=cafe',
+           "Рестораны": 'amenity=restaurant', "Бутики": 'shop=boutique'}
+RESIDENTIAL = {"Парки": 'leisure=park', "Аптеки": 'amenity=pharmacy',
+               "Продукты": 'shop~"^(supermarket|convenience)$"'}
+TRANSIT = {"Остановки": 'public_transport=platform', "Станции": 'railway=station'}
+TOPICS = {
+    "транспорт": "метро|транспорт|автобус|трамва|останов|поезд|tram|bus|subway|metro|bahn",
+    "зелень": r"парк(?!овк)|сквер|деревь|зелен|зелён|\bparks?\b|green|grün",
+    "шум": "шум|громк|nois|laut|lärm",
+    "тишина": "тих|тишин|спокой|quiet|ruhig",
+    "магазины": "магазин|маркет|shop|einkauf",
+    "кафе и рестораны": "кафе|ресторан|кофе|café|cafe|restaurant",
+    "пробки": "пробк|затор|traffic|stau",
+    "парковка": "парковк|паркинг|parking|parkplatz",
+    "жильё": "аренд|квартир|жиль|rent|miete",
+    "безопасность": "безопас|опасн|safe|sicher",
+}
+
+
+def read(path, default=None):
+    return json.loads(path.read_text(encoding="utf8")) if path.exists() else default
+
+
+def save(path, data):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(".tmp")
+    tmp.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf8")
+    tmp.replace(path)
+
+
+def places():
+    result = {}
+    for group in ("districts", "micros"):
+        for i in read(ROOT / f"data/catalog/{group}.json")["items"]:
+            if i["status"] not in ("geometry_ok", "rendered") or i["category"] == "excluded":
+                continue
+            key = i["id"]
+            d = read(ROOT / f"data/props/{key}.json", {}).get("district", {})
+            result[key] = dict(d, id=key, name=i["name"], city="Москва", country="Россия",
+                               category=i["category"], slug=i["slug"], polygon=d.get("polygon", []),
+                               profile="central" if i.get("okrug") == "Центральный" else "residential")
+    result.update(read(EUROPE, {}))
+    return result
+
+
+def summarize(raw):
+    ratings, topics, lines = [], Counter(), []
+    for line in raw.splitlines():
+        if not line.strip():
+            continue
+        match = re.match(r'^([1-5])\s*\|\s*(.*)$', line.strip())
+        if match:
+            ratings.append(int(match[1]))
+        text = match[2] if match else line.strip()
+        lines.append(text)
+        for label, pattern in TOPICS.items():
+            if re.search(pattern, text.lower()):
+                topics[label] += 1
+    summary = ""
+    if topics:
+        summary = "Частые темы — " + ", ".join(k for k, _ in topics.most_common(3))
+
+    return dict(reviewCount=len(lines), summary=summary, ratingCount=len(ratings),
+                rating=round(sum(ratings)/len(ratings), 1) if ratings else None)
+
+
+def counts(key):
+    if not re.fullmatch(r"rel_\d+", key):
+        raise ValueError("Для автоматического подсчёта нужна граница района.")
+    filters = CENTRAL | RESIDENTIAL | TRANSIT
+    query = f'[out:json][timeout:22];rel({int(key[4:])});map_to_area->.a;.a out count;'
+    query += "".join(f'nwr(area.a)[{tag}];out count;' for tag in filters.values())
+    data = overpass.query_overpass(query, retries=1, timeout=25)
+    values = [int(e["tags"]["total"]) for e in data["elements"] if e["type"] == "count"]
+    if data.get("remark") or len(values) != len(filters)+1 or values[0] != 1:
+        raise ValueError("Нет полных данных по границе. Сохранены предыдущие значения.")
+    return {k:v for k,v in zip(filters, values[1:]) if v > 0}
+
+
+def details(key):
+    cached = read(ROOT / "data/poi" / (key+".json"), {})
+    return read(LOCAL / (key+".json"), {"counts": {k:v for k,v in cached.items() if v > 0}})
+
+
+def make_props(item, data):
+    profile = data.get("profile") or item["profile"]
+    labels = CENTRAL if profile == "central" else RESIDENTIAL
+    review = summarize(data.get("reviews", ""))
+    if data.get("summary"):
+        review["summary"] = data["summary"]
+    if review["reviewCount"] and not review["summary"]:
+        raise ValueError("Введите сводку вручную — темы не распознаны")
+    values = data.get("counts", {})
+    return dict(district=item, profile=profile, **review,
+                cards=[[k, values[k]] for k in labels if k in values],
+                transport="  ·  ".join(f"{k} {values[k]}" for k in TRANSIT if k in values),
+                load=data.get("load", ""), templateVersion=1)
+
+
+def produce(key):
+    item = places()[key]
+    data = details(key)
+    if data.get("auto", True) and not data.get("counts") and key.startswith("rel_"):
+        print("Запрос статистики района…", flush=True)
+        try:
+            values = counts(key)
+        except Exception as exc:
+            raise RuntimeError("Статистика недоступна. Введите числа или отключите автозагрузку в студии.") from exc
+        data["counts"] = values
+        save(LOCAL / (key+".json"), data)
+    props = make_props(item, data)
+    digest = "sha1:" + hashlib.sha1(json.dumps(props, sort_keys=True).encode()).hexdigest()
+    reg = registry.load()
+    same = next((r for r in registry.renders(reg, key) if r.get("format") == "social"
+                 and r["dataHash"] == digest), None)
+    version = same["version"] if same else registry.next_version(reg, key, "social")
+    out = ROOT / "output" / f'{item["slug"]}_social_v{version}.mp4'
+    out.parent.mkdir(exist_ok=True)
+    if not same and out.exists():
+        raise ValueError("Файл уже существует вне реестра. Проверьте output.")
+    if not out.exists() or not out.stat().st_size:
+        propfile = LOCAL / "renders" / f"{key}.json"
+        save(propfile, props)
+        tmp = out.with_suffix(".partial.mp4")
+        subprocess.run([npm_bin("npx"), "remotion", "render", "src/index.ts", "Social",
+                        str(tmp), f"--props={propfile}", "--codec=h264", *remotion_browser_args()],
+                       cwd=ROOT / "remotion", check=True)
+        if not tmp.stat().st_size:
+            raise ValueError("Пустой MP4")
+        tmp.replace(out)
+        registry.register_render(reg, key, item["name"], "output/"+out.name, digest,
+                                 datetime.now(timezone.utc).isoformat(), version, fmt="social")
+        registry.save(reg)
+    caption = (f'{item["name"]} · {item["city"]}\n\nКакой район показать следующим? '
+               'Пиши в комментариях!\n© OpenStreetMap contributors https://www.openstreetmap.org/copyright')
+    if data.get("counts"):
+        caption += "\nИнфраструктура по меткам карты. Остановки посчитаны по платформам."
+    if data.get("source"):
+        caption += "\nИсточник: " + data["source"]
+    out.with_suffix(".txt").write_text(caption, encoding="utf8")
+    return out
+
+
+if __name__ == "__main__":
+    print(produce(sys.argv[1]))

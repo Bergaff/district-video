@@ -41,6 +41,7 @@ def check(label: str, ok: bool, detail: str = "") -> bool:
 
 EXPECTED_MP4 = {
     "vertical": {"size": (1080.0, 1920.0), "seconds": 8.0},
+    "social": {"size": (1080.0, 1920.0), "seconds": 10.0},
     "phone": {"size": (1920.0, 1080.0), "seconds": 10.0},
 }
 

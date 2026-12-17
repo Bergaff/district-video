@@ -1,3 +1,4 @@
+import {Social} from './Social';
 import React from 'react';
 import {Composition} from 'remotion';
 import {DistrictAd} from './DistrictAd';
@@ -49,6 +50,7 @@ const DistrictMap: React.FC<DistrictProps> = props => <DistrictAd {...props} map
 export const Root: React.FC = () => {
   return (
     <>
+      <Composition id="Social" component={Social} durationInFrames={300} fps={30} width={1080} height={1920} defaultProps={{district:FALLBACK_PROPS.district}} />
       <Composition id="DistrictMap" component={DistrictMap} durationInFrames={240} fps={30} width={1080} height={1920} defaultProps={FALLBACK_PROPS} />
       {/* Вертикальный формат: 1080×1920, 8 секунд — как раньше */}
       <Composition

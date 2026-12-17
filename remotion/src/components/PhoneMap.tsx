@@ -157,10 +157,6 @@ export const PhoneMap: React.FC<PhoneMapProps> = ({polygon}) => {
       <text x={18} y={26} fill="rgba(233,238,255,0.55)" fontSize={13} fontFamily="Manrope, sans-serif" fontWeight={700}>
         МОСКВА
       </text>
-      <text x={innerWidth - 18} y={26} textAnchor="end" fill="rgba(233,238,255,0.45)" fontSize={13} fontFamily="Manrope, sans-serif">
-        OSM
-      </text>
-
       {/* Нижняя подпись внутри карты */}
       <rect
         x={16}
@@ -180,7 +176,7 @@ export const PhoneMap: React.FC<PhoneMapProps> = ({polygon}) => {
         fontFamily="Manrope, sans-serif"
         fontWeight={700}
       >
-        ГРАНИЦЫ РАЙОНА · OSM
+        ГРАНИЦЫ РАЙОНА
       </text>
     </svg>
   );

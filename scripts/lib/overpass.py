@@ -37,16 +37,16 @@ def build_query(objects: Iterable[dict], timeout: int = config.OVERPASS_TIMEOUT_
     return f"[out:json][timeout:{timeout}];({body});out geom;"
 
 
-def query_overpass(query: str, endpoints: list[str] | None = None) -> dict:
+def query_overpass(query: str, endpoints: list[str] | None = None, *, retries=config.OVERPASS_RETRIES, timeout=config.OVERPASS_TIMEOUT_SECONDS) -> dict:
     endpoints = endpoints or config.OVERPASS_ENDPOINTS
     last_error: Exception | None = None
-    for attempt in range(config.OVERPASS_RETRIES):
+    for attempt in range(retries):
         for endpoint in endpoints:
             try:
                 response = requests.post(
                     endpoint,
                     data={"data": query},
-                    timeout=config.OVERPASS_TIMEOUT_SECONDS,
+                    timeout=timeout,
                     headers={"User-Agent": "moscow-map-videos/1.0 (data pipeline)"},
                 )
                 if response.status_code in (429, 504):

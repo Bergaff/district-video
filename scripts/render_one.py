@@ -233,6 +233,10 @@ def render_format(item: dict, data_hash: str, fmt: str, args: argparse.Namespace
         + (["--commit"] if args.commit else []),
         cwd=config.REPO_ROOT,
     )
+    caption = output_file.with_suffix(".txt")
+    if not caption.exists():
+        caption.write_text(f"{item['name']} · Москва\n© OpenStreetMap contributors "
+                           "https://www.openstreetmap.org/copyright", encoding="utf-8")
     runlog.echo(f"Готово: {propslib.rel(output_file)}")
     return True
 

@@ -1,0 +1,68 @@
+import React, {useEffect, useState} from 'react';
+import {AbsoluteFill, continueRender, delayRender, interpolate, useCurrentFrame} from 'remotion';
+import {Background} from './components/Background';
+import {waitForFonts} from './lib/fonts';
+import {createProjector} from './lib/projection';
+import {palette, fontStack} from './lib/theme';
+import type {DistrictProps} from './lib/types';
+
+type Props = {
+  district: DistrictProps['district'] & {city?: string; rings?: DistrictProps['district']['polygon'][]};
+  cards?: [string, number][];
+  transport?: string;
+  load?: string;
+  rating?: number;
+  ratingCount?: number;
+  summary?: string;
+  reviewCount?: number;
+};
+
+export const Social: React.FC<Props> = ({district: d, cards=[], transport, load, rating, ratingCount, summary, reviewCount}) => {
+  const f = useCurrentFrame();
+  const [handle] = useState(() => delayRender('Fonts'));
+  useEffect(() => {waitForFonts().then(() => continueRender(handle));}, [handle]);
+  const appear = (start:number, length=12) => interpolate(f,[start,start+length],[0,1],{
+    extrapolateLeft:'clamp', extrapolateRight:'clamp',
+  });
+  const rings = d.rings || (d.polygon.length ? [d.polygon] : []);
+  const projector = rings.length ? createProjector(rings.flat(),{width:860,height:520,paddingX:36,paddingY:30}) : null;
+  const path = rings.map(r => 'M'+r.map(p=>projector!.project(p).join(',')).join('L')+'Z').join(' ');
+  const card = {background:'#141f35',border:'2px solid #293751',borderRadius:28,padding:'20px 24px'};
+  const small = {fontSize:32,color:'#bccae1',fontWeight:600};
+  const lime = palette.lime;
+  const end = appear(235,9);
+  return <AbsoluteFill style={{background:palette.night,fontFamily:fontStack.text,color:palette.ink,fontWeight:800}}>
+    <Background/>
+    <div style={{position:'absolute',top:172,left:78,width:860,opacity:1-end}}>
+      <div style={{...small,letterSpacing:5,textTransform:'uppercase',color:lime}}>{d.city || 'Москва'}　/　{d.areaKm2 ? d.areaKm2.toFixed(1).replace('.',',')+' км²' : 'На карте'}</div>
+      <div style={{fontFamily:fontStack.display,fontSize:Math.min(86,1000/d.name.length),lineHeight:1.15,marginTop:20}}>{d.name}</div>
+      <div style={{height:520,marginTop:24,background:'radial-gradient(#ffffff25 1px, transparent 2px) 0 0/32px 32px',transform:'scale('+(0.82+0.18*appear(0,32))+')'}}>
+        <svg width={860} height={520}>
+          {path ? <path d={path} pathLength={1} stroke={lime} strokeWidth={6} strokeLinejoin="round" fillRule="evenodd"
+            strokeDasharray="1" strokeDashoffset={1-appear(2,75)} fill={lime} fillOpacity={0.19*appear(58,20)}/> :
+            <circle cx="430" cy="260" r={25+5*Math.sin(f/8)} fill={lime}/>}
+        </svg>
+      </div>
+      <div style={{display:'grid',gridTemplateColumns:'repeat(2,1fr)',gap:14,marginTop:16}}>
+        {cards.map(([label,value],i)=><div key={label} style={{...card,display:'flex',justifyContent:'space-between',alignItems:'center',opacity:appear(52+i*5),transform:'translateY('+20*(1-appear(52+i*5))+'px)'}}>
+          <span style={small}>{label}</span><span style={{fontSize:46,color:lime}}>{value}</span>
+        </div>)}
+      </div>
+      {(transport || load) && <div style={{...card,marginTop:16,opacity:appear(85),fontSize:34,color:palette.sky}}>
+        {transport}{load && <div style={{fontSize:31,color:palette.ink}}>Загрузка · {load}</div>}
+      </div>}
+      {(summary || rating) && <div style={{marginTop:26,opacity:appear(105)}}>
+        <div style={{...small,display:'flex',alignItems:'center',gap:20}}>
+          {rating && <span style={{color:palette.gold,fontSize:40}}>★ {rating.toFixed(1).replace('.',',')} / 5</span>}
+          {rating ? 'Оценок: '+ratingCount : ''}　Отзывы: {reviewCount}
+        </div>
+        <div style={{fontSize:37,lineHeight:1.2,marginTop:10,overflowWrap:'anywhere'}}>{summary}</div>
+      </div>}
+    </div>
+    <div style={{position:'absolute',left:85,top:630,width:840,opacity:end,transform:'translateY('+30*(1-end)+'px)'}}>
+      <div style={{...small,color:lime,letterSpacing:4}}>{d.city?.toUpperCase()}</div>
+      <div style={{fontFamily:fontStack.display,fontSize:81,lineHeight:1.16,marginTop:35}}>Какой район<br/>показать<br/>следующим?</div>
+      <div style={{fontSize:54,color:lime,marginTop:45}}>Пиши в комментариях!</div>
+    </div>
+  </AbsoluteFill>;
+};

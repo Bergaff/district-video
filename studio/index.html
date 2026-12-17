@@ -3,9 +3,22 @@
 <title>District Video · Студия</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f4f5f7;color:#182132;font:15px "Segoe UI",sans-serif}main,header{max-width:1080px;margin:auto;padding:0 24px}header,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}header{height:82px}strong{font-size:21px;letter-spacing:-.7px}strong i{background:#243bff;color:white;padding:5px 10px;border-radius:10px;font-style:normal;margin-right:8px}small,label{color:#576377;font-size:14px}h1{font-size:30px;letter-spacing:-1px;margin:18px 0 20px}h2{font-size:19px;margin:0}section{border:1px solid #dfe3ea;background:white;border-radius:20px;margin-bottom:18px;padding:24px}.grid{display:grid;grid-template-columns:1.1fr 1fr;gap:28px}input,select,button{font:inherit;border:1px solid #d8dfe8;background:white;border-radius:10px;padding:11px 14px;color:inherit}input,select{width:100%;margin:7px 0 14px}button{cursor:pointer;font-weight:600}button:hover{border-color:#243bff;color:#243bff}button:disabled{opacity:.5;cursor:wait}#go{background:#243bff;color:white;width:100%;border:0;padding:15px;margin-top:18px}#hint{min-height:40px;display:block}.poster{background:radial-gradient(#ffffff15 1px,transparent 1px) 0 0/19px 19px,#101c34;color:white;border-radius:15px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;min-width:0}.poster small{color:#bdcada}.poster h2{font-size:26px;overflow-wrap:anywhere;margin-top:6px}svg{width:100%;height:220px}#line{color:#243bff;font-weight:600;overflow-wrap:anywhere}#line.bad{color:#ae3023}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#101c34;color:#dce7ff;padding:16px;border-radius:10px;max-height:260px;overflow:auto}summary{cursor:pointer;color:#546077;margin-top:15px}.file{border-top:1px solid #eee;margin-top:13px;padding-top:13px;overflow-wrap:anywhere}.file button{font-size:13px}#files{max-height:350px;overflow:auto}progress{width:100%;margin-top:14px}footer{padding:0 0 24px;color:#626d80}@media(max-width:740px){.grid{grid-template-columns:1fr}section{padding:16px}header small{display:none}main{padding:0 12px}}
+textarea{width:100%;margin:6px 0 14px;padding:12px;border:1px solid #d8dfe8;border-radius:10px;font:inherit;resize:vertical}
+.filters,#numbers{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+#past{max-height:270px;overflow:auto}#seen{color:#995015;margin:0 0 12px}
+#edit{border-top:1px solid #ddd;margin-top:12px;padding-bottom:8px}
+#edit summary{color:#243bff;font-weight:600;margin-bottom:12px}
+#note{display:block;margin:10px 0;color:#285534}
+#form{min-width:0}.poster{max-height:500px;position:sticky;top:20px}
+@media(max-width:740px){.poster{position:static}}
 </style>
-<header><strong><i>▶</i> District Video</strong><small>Москва　 /　 Локальная студия</small></header>
+<header><strong><i>▶</i> District Video</strong><small>Локальная студия　 /　 Reels + Shorts</small></header>
 <main><h1>Создать видео</h1>
+<div class="filters">
+<label>Страна<select id="country"></select></label>
+<label>Город<select id="city"></select></label>
+<label>История<select id="scope"><option value="all">Все районы</option><option value="new">Ещё не делали</option><option value="done">Уже создавали</option><option value="shown">Отмечены или загружены</option></select></label>
+</div>
 <section class="grid">
 <form id="form">
 <label for="query">Поиск по названию</label>
@@ -13,9 +26,25 @@
 <label for="district" id="count">Район или квартал</label>
 <select id="district"></select>
 <label for="format">Шаблон</label>
-<select id="format"><option value="map">Карта · 9:16</option><option value="vertical">Реклама · 9:16</option><option value="phone">Телефон · 16:9</option></select>
+<div id="seen"></div>
+<select id="format"><option value="social">Reels / Shorts · 9:16</option><option value="map">Карта · 9:16</option><option value="vertical">Реклама · 9:16</option><option value="phone">Телефон · 16:9</option></select>
 <small id="hint"></small>
+<label id="automatic"><input id="auto" style="width:auto" type="checkbox" checked> Загрузить числа с карты, если поля пусты</label>
+<details id="edit"><summary>Инфографика, транспорт и отзывы</summary>
+<label>Тип района<select id="profile"><option value="central">Центральный</option><option value="residential">Жилой</option></select></label>
+<button id="fetch" type="button">Загрузить статистику карты</button>
+<p><small>Числа отражают объекты, отмеченные на карте. Нулевые результаты поиска скрываются. Остановки считаются по платформам. Пустые поля не попадут в ролик.</small></p>
+<div id="numbers"></div>
+<label>Загруженность транспорта и период<input id="load" maxlength="39" placeholder="Только подтверждённые данные"></label>
+<label>Источник данных для подписи<input id="source" maxlength="160"></label>
+<label>Отзывы по одному на строку. Оценка от 1 до 5 необязательна<textarea id="reviews" rows="5" maxlength="300000" placeholder="5 | Текст первого отзыва&#10;4 | Текст второго отзыва"></textarea></label>
+<button type="button" id="digest">Собрать сводку</button>
+<small id="score"></small>
+<label>Текст сводки<textarea id="summary" rows="3" maxlength="112" placeholder="Автоматически по частым темам или свой текст"></textarea></label>
+<button type="button" id="save">Сохранить данные района</button>
+<small id="note"></small></details>
 <button id="go" disabled>Создать видео</button>
+<button type="button" id="mark" style="margin-top:12px">Уже показывал</button>
 </form>
 <div class="poster"><div><small>ПРЕДПРОСМОТР ГРАНИЦ</small><h2 id="name"></h2></div>
 <svg viewBox="0 0 320 220"><path id="shape" stroke="#c1fa63" stroke-width="2.5" stroke-linejoin="round" fill="#befb6026"/></svg>
@@ -23,10 +52,57 @@
 </section>
 <section><div id="line" role="status">Загрузка…</div><progress hidden></progress><details><summary>Журнал рендера</summary><pre></pre></details></section>
 <section><div class="row"><h2>Готовые видео</h2><button id="folder">Открыть папку</button></div><div id="files"></div></section>
-<footer>Файлы сохраняются в output. Публикация в соцсети отключена.</footer></main>
+<section><h2>История города</h2><p><small>Включает прежние рендеры из реестра, даже если MP4 удалён. Отметка «Показан» ставится вручную.</small></p><div id="past"></div></section><footer>Файлы сохраняются в output. Публикация в соцсети отключена.</footer></main>
 <script>
 const $=s=>document.querySelector(s), district=$('#district'), format=$('#format'), go=$('#go')
-let items=[],busy=false,lastFiles=''
+let items=[],busy=false,lastFiles='',records={},loaded='',fetching=false,dirty=false
+const country=$('#country'), city=$('#city'), scope=$('#scope')
+const labels=['Бары','Кафе','Рестораны','Бутики','Парки','Аптеки','Продукты','Остановки','Станции']
+const fieldNames=['profile','reviews','summary','load','source']
+function options(el,arr){el.replaceChildren(...Array.from(new Set(arr)).map(a=>new Option(a,a)))}
+function cities(){
+ options(city,items.filter(x=>x.country===country.value).map(x=>x.city))
+ $('#query').value='';district.selectedIndex=-1;filter()
+}
+function badge(h){
+ if(!h)return ''
+ return [h.shown?'Показан '+h.shown.slice(0,10):'',h.uploaded?'Загружен':'',h.count?'Рендеров: '+h.count+' · '+h.last.slice(0,10):''].filter(Boolean).join(' · ')
+}
+function past(){
+ const list=items.filter(x=>x.city===city.value&&x.country===country.value&&records[x.id])
+ $('#past').replaceChildren()
+ for(const x of list){
+  const row=document.createElement('div');row.className='file';row.textContent=x.name+' — '+badge(records[x.id]);$('#past').append(row)
+ }
+ if(!list.length)$('#past').textContent='Здесь пока нет записей'
+}
+function fields(){
+ const counts={}
+ labels.forEach((name,i)=>{const v=$('#n'+i).value;if(v!=='')counts[name]=Number(v)})
+ return {id:district.value,counts,auto:$('#auto').checked,...Object.fromEntries(fieldNames.map(k=>[k,$('#'+k).value]))}
+}
+function toggle(){
+ labels.forEach((_,i)=>$('#n'+i).parentElement.hidden=i<7 && (i<4)!==($('#profile').value==='central'))
+}
+async function loadDetails(x){
+ const key=x.id
+ loaded='';go.disabled=true;$('#edit').hidden=true
+ const d=await api('details',{id:key})
+ if(district.value!==key)return
+ fieldNames.forEach(k=>$('#'+k).value=d[k]||(k==='profile'?x.profile:''))
+ labels.forEach((k,i)=>$('#n'+i).value=d.counts?.[k]??'')
+ $('#auto').checked=d.auto??key.startsWith('rel_')
+ $('#score').textContent='';$('#note').textContent=''
+ $('#fetch').disabled=!key.startsWith('rel_')||fetching
+ loaded=key;dirty=false;toggle();preview()
+}
+async function save(){
+ if(loaded!==district.value)throw Error('Дождитесь загрузки данных')
+ const d=fields()
+ if(d.load.trim()&&!d.source.trim())throw Error('Укажите источник загруженности транспорта')
+ await api('save',d);dirty=false;$('#note').textContent='Сохранено на этом компьютере'
+}
+
 async function api(path,data){
  const res=await fetch('/'+path,{method:data?'POST':'GET',headers:{'X-Studio':'__TOKEN__'},body:JSON.stringify(data)})
  if(res.status===403) throw Error('Обновите страницу студии')
@@ -37,23 +113,31 @@ async function api(path,data){
 function error(e){$('#line').textContent=e.message;$('#line').className='bad'}
 function filter(){
  const q=$('#query').value.trim().toLowerCase().replaceAll('ё','е')
- const selected=district.value||'rel_1257786'
- const found=items.filter(x=>x.name.toLowerCase().replaceAll('ё','е').includes(q))
- district.replaceChildren(...found.map(x=>new Option(x.name,x.id)))
+ const selected=district.value||({'Вена':'rel_1990592','Берлин':'rel_16347','Москва':'rel_1257786'}[city.value])
+ past()
+ const found=items.filter(x=>x.country===country.value&&x.city===city.value&&
+ (scope.value==='all'||(scope.value==='new'&&!records[x.id])||(scope.value==='done'&&records[x.id]?.count)||(scope.value==='shown'&&(records[x.id]?.shown||records[x.id]?.uploaded)))&&x.name.toLowerCase().replaceAll('ё','е').includes(q))
+ district.replaceChildren(...found.map(x=>new Option((records[x.id]?'✓ ':'')+x.name,x.id)))
  if(found.some(x=>x.id===selected))district.value=selected
  $('#count').textContent='Районы и кварталы · '+found.length
  preview()
 }
 function preview(){
  const x=items.find(i=>i.id===district.value), point=x?.category==='point'
- go.disabled=busy||!x
+ go.disabled=busy||!x||loaded!==district.value
+ $('#seen').textContent=badge(records[district.value])
+ $('#mark').textContent=records[district.value]?.shown?'Снять отметку «Показан»':'Отметить как показанный'
+ $('#mark').disabled=!x||busy
+ if(x&&loaded!==x.id)loadDetails(x).catch(error)
  $('#name').textContent=x?.name||'Ничего не найдено'
  $('#shape').setAttribute('d','')
  $('#info').textContent=!x?'':point?'Точка · только подпись':(x.okrug?x.okrug+' АО · ':'')+Number(x.areaKm2).toLocaleString('ru',{maximumFractionDigits:2})+' км²'
- format.options[2].disabled=!!point
- if(point)format.value='map'
+ for(let i=1;i<4;i++)format.options[i].disabled=x?.city!=='Москва'||(i===3&&point)
+ if(format.selectedOptions[0].disabled)format.value='social'
+ $('#automatic').hidden=!x?.id.startsWith('rel_')||format.value!=='social'
+ $('#edit').hidden=!x||loaded!==x.id||format.value!=='social'
  const phone=format.value==='phone'
- $('#hint').textContent=(phone?'1920 × 1080 · 10 с':'1080 × 1920 · 8 с')+' · '+(point?'Без контура':format.value==='map'?'Без тестовых отзывов и статистики':'Демонстрационные данные')
+ $('#hint').textContent=format.value==='social'?'1080 × 1920 · 10 с · 30 кадр/с · Финальные 2 с — вопрос зрителю':(phone?'1920 × 1080 · 10 с':'1080 × 1920 · 8 с')+' · '+(point?'Без контура':format.value==='map'?'Без тестовых отзывов и статистики':'Демонстрационные данные')
  if(!x?.polygon.length)return
  const p=x.polygon.map(([lon,lat])=>[lon*Math.cos(x.center[1]*Math.PI/180),-lat])
  const a=p.map(t=>t[0]),b=p.map(t=>t[1]),w=Math.max(...a)-Math.min(...a),h=Math.max(...b)-Math.min(...b)
@@ -62,8 +146,15 @@ function preview(){
 }
 async function status(){
  const s=await api('state')
+ if(busy&&!s.busy){
+  records=await api('history')
+  if(!s.error){loaded='';filter()}else past()
+ }
  busy=s.busy
- go.disabled=busy||!district.value
+ for(const el of document.querySelectorAll('select,input,textarea,#edit button,#mark'))el.disabled=busy
+ $('#mark').disabled=busy||!district.value
+ $('#fetch').disabled=busy||fetching||!district.value.startsWith('rel_')
+ go.disabled=busy||!district.value||loaded!==district.value
  go.textContent=busy?'Идёт рендер…':'Создать видео'
  $('progress').hidden=!busy
  $('#line').textContent=s.message+(s.video?' · '+s.video:'')
@@ -84,15 +175,72 @@ async function status(){
  }
  if(busy)setTimeout(()=>status().catch(error),1100)
 }
+labels.forEach((name,i)=>{
+ const l=document.createElement('label');l.textContent=name
+ const n=document.createElement('input');n.id='n'+i;n.type='number';n.min=0;n.max=99999;l.append(n);$('#numbers').append(l)
+})
+$('#edit').oninput=()=>{dirty=true;$('#note').textContent='Есть несохранённые изменения'}
+for(const element of [country,city,district,scope,$('#query')]){
+ element.addEventListener('focus',()=>{element.dataset.before=element.value})
+ element.addEventListener(element.id==='query'?'input':'change',e=>{
+   if(dirty&&!confirm('Перейти без сохранения изменений?')){
+     element.value=element.dataset.before??''
+     e.stopImmediatePropagation()
+   }else{dirty=false;element.dataset.before=element.value}
+ },true)
+}
+$('#reviews').oninput=()=>{$('#summary').value='';$('#score').textContent=''}
+$('#profile').onchange=toggle
+$('#save').onclick=()=>save().catch(e=>alert(e.message))
+$('#digest').onclick=async()=>{
+ const id=loaded
+ const r=await api('summary',fields())
+ if(loaded!==id)return
+ $('#score').textContent=' Отзывов: '+r.reviewCount+(r.rating?' · ★ '+r.rating+' / 5':'')
+ $('#summary').value=r.summary;dirty=true
+ $('#note').textContent=r.summary?'Проверьте сводку перед сохранением':'Частые темы не распознаны. Введите сводку вручную.'
+}
+$('#fetch').onclick=async()=>{
+ const id=loaded
+ if(Object.keys(fields().counts).length&&!confirm('Заменить числа данными карты?'))return
+ fetching=true;$('#fetch').disabled=true;$('#note').textContent='Запрашиваем статистику…'
+ try{
+ const c=await api('counts',{id})
+ if(loaded===id){labels.forEach((k,i)=>$('#n'+i).value=c[k]??'');dirty=true;$('#note').textContent='Статистика загружена. Проверьте числа и сохраните.'}
+ }catch(e){if(loaded===id)$('#note').textContent=e.message}
+ finally{fetching=false;$('#fetch').disabled=!loaded.startsWith('rel_')}
+}
+$('#mark').onclick=async()=>{
+ if(dirty)await save()
+ await api('shown',{id:district.value,shown:!records[district.value]?.shown})
+ records=await api('history');filter()
+}
+country.onchange=cities
+city.onchange=scope.onchange=()=>{$('#query').value='';district.selectedIndex=-1;filter()}
 $('#query').oninput=filter
+window.onbeforeunload=e=>{if(dirty){e.preventDefault();e.returnValue=''}}
 district.onchange=format.onchange=preview
 $('#folder').onclick=()=>api('open',{}).catch(e=>alert(e.message))
 $('#form').onsubmit=async e=>{
  e.preventDefault()
  if(go.disabled)return
- busy=true;go.disabled=true
- try{await api('render',{id:district.value,format:format.value});await status()}
- catch(e){busy=false;preview();error(e)}
+ const id=district.value,repeat=!!records[id]
+ if(repeat&&!confirm('Этот район есть в истории. Повторить? При совпадении данных откроется готовая версия.'))return
+ go.disabled=true
+ try{
+ if(format.value==='social'){
+  if($('#reviews').value.trim()&&!$('#summary').value.trim()){
+   const r=await api('summary',fields())
+   if(!r.summary)throw Error('Темы не распознаны. Введите сводку вручную.')
+   $('#summary').value=r.summary
+  }
+  await save()
+ }
+ busy=true;await api('render',{id,format:format.value,repeat});await status()}
+ catch(e){busy=false;preview();error(e);alert(e.message)}
 }
-api('catalog').then(data=>{items=data.sort((a,b)=>a.name.localeCompare(b.name,'ru'));filter();return status()}).catch(error)
+Promise.all([api('catalog'),api('history')]).then(([data,h])=>{
+ records=h;items=data.sort((a,b)=>a.name.localeCompare(b.name,'ru'))
+ options(country,items.map(x=>x.country).sort());country.value='Австрия';if(!country.value)country.selectedIndex=0
+ cities();return status()}).catch(error)
 </script></html>

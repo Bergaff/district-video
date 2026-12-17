@@ -154,7 +154,7 @@ export const MapPanel: React.FC<MapPanelProps> = ({polygon, categories, center})
         }}
       >
         <span style={{width: 12, height: 12, borderRadius: 4, background: palette.lime, display: 'inline-block'}} />
-        OSM · ГРАНИЦЫ РАЙОНА
+        ГРАНИЦЫ РАЙОНА
       </div>
     </div>
   );

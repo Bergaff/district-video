@@ -85,7 +85,7 @@ export const DistrictPhone: React.FC<DistrictProps> = (props) => {
           fontWeight: 800,
         }}
       >
-        moscow-map-videos · данные OSM
+        Портрет района
       </div>
 
       <AbsoluteFill style={{backgroundColor: '#000', opacity: fadeOut * 0.75, pointerEvents: 'none'}} />

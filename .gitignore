@@ -35,3 +35,4 @@ camoufox/
 .publish/
 .env
 .env.*
+.studio/

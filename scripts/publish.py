@@ -9,7 +9,7 @@ import sys
 
 import requests
 
-from lib import props, registry
+import social
 
 ROOT = Path(__file__).resolve().parents[1]
 ENV = os.environ
@@ -35,29 +35,17 @@ def select(items, tags, platform, requested=None):
 
 
 def render(key):
-    subprocess.run([sys.executable, "scripts/render_one.py", "--id", key,
-                    "--format", "map", "--skip-fetch", "--restore-missing"], cwd=ROOT, check=True)
-    data = props.load_props(key)
-    district = data["district"]
-    digest = props.compute_hash(data)
-    record = next(r for r in reversed(registry.renders(registry.load(), key))
-                  if r.get("format") == "map" and r["dataHash"] == digest)
-    video = ROOT / record["file"]
-    if not video.is_file():
-        raise SystemExit(f"Нет MP4. Восстановите: python scripts/render_one.py --id {key} --format map --force")
+    video = social.produce(key)
     verify(video)
-    title = f'{district["name"]} на карте Москвы #Shorts'
-    caption = (f"{title}\n\nКакое место здесь вы бы посоветовали?\n"
-               "© OpenStreetMap contributors https://www.openstreetmap.org/copyright")
-    video.with_suffix(".txt").write_text(caption, encoding="utf8")
-    return video, title, caption
+    caption = video.with_suffix(".txt").read_text(encoding="utf8")
+    return video, caption.splitlines()[0][:90] + " #Shorts", caption
 
 
 def verify(video):
     stream = json.loads(run("ffprobe", "-v", "error", "-select_streams", "v:0",
                             "-show_streams", "-of", "json", str(video)))["streams"][0]
     if (stream["codec_name"], stream["width"], stream["height"], stream["nb_frames"],
-            stream["avg_frame_rate"]) != ("h264", 1080, 1920, "240", "30/1"):
+            stream["avg_frame_rate"]) != ("h264", 1080, 1920, "300", "30/1"):
         raise SystemExit("Неверный формат видео")
 
 
@@ -119,8 +107,12 @@ def main():
     parser.add_argument("--platform", choices=["telegram", "youtube"], default="telegram")
     parser.add_argument("--send", action="store_true")
     args = parser.parse_args()
-    items = json.loads((ROOT / "data/catalog/districts.json").read_text(encoding="utf8"))["items"]
+    items = [i for i in social.places().values() if i["category"] == "district"]
+    if not args.id:
+        items = [i for i in items if i["city"] == "Москва"]
     tags = {p.relative_to(STATE).as_posix() for p in STATE.glob("maps/*/*/*")}
+    for key in social.read(social.LOCAL / "shown.json", {}):
+        tags.add(f"maps/{args.platform}/{key}/sent")
     if args.id and not args.send:
         tags = set()
     key = select(items, tags, args.platform, args.id)
