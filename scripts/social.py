@@ -57,6 +57,7 @@ def places():
                                profile="mixed")
     result.update(read(EUROPE, {}))
     result.update(read(ROOT / "data/berlin.json", {}))
+    result.update(read(ROOT / "data/west.json", {}))
     stats = read(ROOT / "data/portraits.json", {})
     for key, item in result.items():
         report = stats.get(key, {})
@@ -65,6 +66,8 @@ def places():
                     snapshot=report.get("date"), total=report.get("total"))
         item["level"] = ("Район" if item.get("parent") else "Округ") if item["city"]=="Берлин" else (
             {"district":"Район","micro":"Микрорайон","residential_complex":"ЖК","point":"Точка"}.get(item["category"],"Район"))
+        if item["city"]=="Париж":
+            item["level"]="Округ"
         if item.get("parent"):
             item["parentName"] = result[item["parent"]]["name"]
     return result
@@ -133,6 +136,20 @@ def details(key):
     return local
 
 
+CITIES = {"Берлин":"Berlin","Вена":"Vienna","Москва":"Moscow","Париж":"Paris","Мадрид":"Madrid"}
+THEMES = ["navy","plum","forest","ember"]
+PATTERNS = ["dots","grid","diagonal","rings"]
+
+
+def layers(item):
+    rows = read(ROOT / "data/layers" / (item.get("id","")+".json"), [])
+    # Density index: 50 at the category benchmark. It is not a review rating.
+    for row, benchmark in zip(rows,[3,4,5,6,5]):
+        density = row["count"] / max(.1,item["areaKm2"])
+        row["score"] = round(100*density/(density+benchmark))
+    return rows
+
+
 def make_props(item, data):
     profile = data.get("profile", "auto")
     if profile == "auto":
@@ -148,11 +165,16 @@ def make_props(item, data):
     if review["reviewCount"] and not review["summary"]:
         raise ValueError("Введите сводку вручную — темы не распознаны")
     values = data.get("counts", {})
+    slides = layers(item)
+    seed = int(hashlib.sha256(item.get('id','').encode()).hexdigest()[:8],16)
     return dict(district=item, profile=profile, **review,
+                slides=slides, dotLimit=data.get('dotLimit',65), dotSize=data.get('dotSize',5),
+                theme=data.get('theme') or THEMES[seed%4], pattern=data.get('pattern') or PATTERNS[seed//4%4],
+                average=round(sum(x['score'] for x in slides)/len(slides)) if slides else None,
                 profileName=title, index=item.get("scores",{}).get("Индекс"),
                 cards=[[k, values[k]] for k in labels if k in values][:4],
                 transport="  ·  ".join(f"{EN_TRANSIT[k]} {values[k]}" for k in TRANSIT if k in values),
-                load=data.get("load", ""), templateVersion=3, language="en")
+                load=data.get("load", ""), templateVersion=4, language="en")
 
 
 def produce(key):
@@ -189,15 +211,20 @@ def produce(key):
         registry.register_render(reg, key, item["name"], "output/"+out.name, digest,
                                  datetime.now(timezone.utc).isoformat(), version, fmt="social")
         registry.save(reg)
-    location = " · ".join(x for x in [item["name"], item.get("parentName"),item["city"]] if x)
-    caption = (f'{location}\n\nКакой район показать следующим? '
-               'Пиши в комментариях!\n© OpenStreetMap contributors https://www.openstreetmap.org/copyright')
-    if data.get("counts"):
-        caption += "\nИнфраструктура по меткам карты. Остановки посчитаны по платформам."
+    city = CITIES.get(item["city"],item["city"])
+    name = item["name"] if city != "Moscow" else item["slug"].replace("-"," ").title()
+    location = " · ".join(dict.fromkeys(x for x in [name,item.get("parentName"),city] if x))
+    caption = location
+    if props["slides"]:
+        best = max(props["slides"],key=lambda x:x["score"])
+        caption += f'\n\n{best["title"]} leads here with {best["count"]} mapped places. Five-category average: {props["average"]}/100.'
+        caption += "\nScores reflect mapped places per km², not user ratings."
     if props["index"] is not None:
-        caption += f'\nИндекс инфраструктуры {props["index"]}/100 · данные на {item["snapshot"]}.'
+        caption += f'\nInfrastructure: {props["index"]}/100 · {item["snapshot"]}.'
     if data.get("source"):
-        caption += "\nИсточник: " + data["source"]
+        caption += "\nSource: " + data["source"]
+    caption += (f'\n\nWhich district should we explore next? Tell us in the comments!\ncityportrait.app'
+                f'\n#{city} #CityPortrait #Neighborhoods\n© OpenStreetMap contributors https://www.openstreetmap.org/copyright')
     out.with_suffix(".txt").write_text(caption, encoding="utf8")
     return out
 

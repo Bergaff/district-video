@@ -19,6 +19,8 @@ LOG = deque(maxlen=80)
 STATE = dict(busy=False, message="Готов к работе", error=False, video=None)
 sys.path.insert(0, str(ROOT / "scripts"))
 import social
+import channels
+CHANNEL_LOCK = threading.Lock()
 
 FORMATS = {"social", "phone", "vertical", "map"}
 MARKS = social.LOCAL / "shown.json"
@@ -42,12 +44,30 @@ def history():
                            last=max((r.get("renderedAt", "") for r in renders), default=""))
     for sent in (ROOT / ".publish/maps").glob("*/*/sent"):
         result.setdefault(sent.parent.name, {})["uploaded"] = True
+    for account in channels.ledger().values():
+        for key in account.get('posts',{}):
+            result.setdefault(key,{})["uploaded"] = True
+    return result
+
+
+def style(data):
+    result = {}
+    for key,limit in [('dotLimit',100),('dotSize',12)]:
+        value=data.get(key,65 if key=='dotLimit' else 5)
+        if type(value)!=int or not (0 if key=='dotLimit' else 1)<=value<=limit:
+            raise ValueError
+        result[key]=value
+    for key,options in [('theme',social.THEMES),('pattern',social.PATTERNS)]:
+        value=data.get(key,'')
+        if value and value not in options:
+            raise ValueError
+        result[key]=value
     return result
 
 
 def validated(data):
     limits = {"reviews": 300000, "summary": 112, "load": 39, "source": 160}
-    fields = {}
+    fields = style(data)
     for key, limit in limits.items():
         value = data.get(key, "")
         if not isinstance(value, str) or len(value) > limit:
@@ -76,38 +96,56 @@ def videos():
 
 
 def render(key, fmt):
-    try:
-        if not shutil.which("npx") or not shutil.which("node"):
-            raise RuntimeError("Не найден Node.js. Проверьте runtime/node и npm.")
-        if not (ROOT / "remotion/node_modules/.bin/remotion").exists() and not (
-                ROOT / "remotion/node_modules/.bin/remotion.cmd").exists():
-            raise RuntimeError("Нет Remotion. Проверьте установку windows/setup.bat.")
-        cmd = [sys.executable, "-u", "scripts/render_one.py", "--id", key,
-               "--format", fmt, "--restore-missing", "--skip-fetch"]
-        if fmt == "social":
-            cmd = [sys.executable, "-u", "scripts/social.py", key]
-        with subprocess.Popen(cmd, cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                              text=True, encoding="utf-8", errors="replace") as proc:
-            for line in proc.stdout:
-                if line.strip():
-                    with LOCK:
-                        LOG.append(line.strip()[:500])
-            if proc.wait():
-                raise RuntimeError("Не удалось создать видео. Откройте журнал ниже.")
-        if fmt == "social":
-            name = Path(LOG[-1]).name
-        else:
-            digest = read(f"data/props/{key}.json")["meta"]["dataHash"]
-            record = next(r for r in reversed(read("data/registry.json")[key]["renders"])
-                          if social.registry.matches_video(r, digest, fmt))
-            name = Path(record["file"]).name
-        if name not in videos():
-            raise RuntimeError("Видео отсутствует в output.")
+    if not shutil.which("npx") or not shutil.which("node"):
+        raise RuntimeError("Не найден Node.js. Проверьте runtime/node и npm.")
+    if not (ROOT / "remotion/node_modules/.bin/remotion").exists() and not (
+            ROOT / "remotion/node_modules/.bin/remotion.cmd").exists():
+        raise RuntimeError("Нет Remotion. Проверьте установку windows/setup.bat.")
+    cmd = [sys.executable, "-u", "scripts/render_one.py", "--id", key,
+           "--format", fmt, "--restore-missing", "--skip-fetch"]
+    if fmt == "social":
+        cmd = [sys.executable, "-u", "scripts/social.py", key]
+    with subprocess.Popen(cmd, cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                          text=True, encoding="utf-8", errors="replace") as proc:
+        for line in proc.stdout:
+            if line.strip():
+                with LOCK:
+                    LOG.append(line.strip()[:500])
+        if proc.wait():
+            raise RuntimeError("Не удалось создать видео. Откройте журнал ниже.")
+    if fmt == "social":
+        name = Path(LOG[-1]).name
+    else:
+        digest = read(f"data/props/{key}.json")["meta"]["dataHash"]
+        record = next(r for r in reversed(read("data/registry.json")[key]["renders"])
+                      if social.registry.matches_video(r, digest, fmt))
+        name = Path(record["file"]).name
+    if name not in videos():
+        raise RuntimeError("Видео отсутствует в output.")
+    return name
+
+
+def batch(keys, fmt, items, options):
+    failed=[]
+    name=None
+    for n,key in enumerate(keys,1):
         with LOCK:
-            STATE.update(video=name, message="Видео готово", busy=False)
-    except Exception as exc:
-        with LOCK:
-            STATE.update(error=True, busy=False, message=str(exc) or "Проверьте реестр и папку output.")
+            STATE.update(message=f'{n}/{len(keys)} · {items[key]["name"]}')
+        try:
+            if options is not None:
+                saved=social.details(key)
+                saved.update(options)
+                social.save(social.LOCAL/(key+'.json'),saved)
+            name=render(key,fmt)
+        except Exception as exc:
+            with LOCK:
+                failed.append(items[key]["name"])
+                LOG.append(str(exc))
+    with LOCK:
+        msg=f"Готово {len(keys)-len(failed)} из {len(keys)}"
+        if failed:
+            msg+=' · Ошибки: '+', '.join(failed)
+        STATE.update(video=name,message=msg,busy=False,error=bool(failed))
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -158,6 +196,18 @@ class Handler(BaseHTTPRequestHandler):
             data = json.loads(self.rfile.read(n))
             if not isinstance(data, dict):
                 raise ValueError
+            if self.path == "/channels":
+                try:
+                    with CHANNEL_LOCK:
+                        result=channels.action(data,self.server.items)
+                    return self.reply(result)
+                except Exception:
+                    return self.reply("Проверьте ссылку, дубли, настройки и доступ API. Данные не обновлены.",code=400)
+            if self.path == "/caption":
+                if data["file"] not in videos():
+                    raise ValueError
+                path=(OUT/data["file"]).with_suffix(".txt")
+                return self.reply(path.read_text(encoding="utf8") if path.exists() and not path.is_symlink() else "Нет описания")
             if self.path == "/open":
                 name = data.get("file")
                 if name is not None and name not in videos():
@@ -168,7 +218,8 @@ class Handler(BaseHTTPRequestHandler):
             key = data["id"]
             item = self.server.items[key]
             if self.path == "/details":
-                return self.reply(social.details(key))
+                p = social.make_props(item, {})
+                return self.reply(dict(social.details(key), slides=p["slides"], autoTheme=p["theme"], autoPattern=p["pattern"], average=p["average"]))
             if self.path == "/counts":
                 try:
                     return self.reply(social.counts(key))
@@ -201,11 +252,21 @@ class Handler(BaseHTTPRequestHandler):
             with LOCK:
                 if STATE["busy"]:
                     return self.reply("Рендер уже запущен", code=409)
-                if key in history() and not data.get("repeat"):
+                keys=[key]
+                options=None
+                if data.get("batch"):
+                    if fmt!="social" or not isinstance(data["batch"],list):
+                        raise ValueError
+                    used=history()
+                    keys=[k for k in dict.fromkeys(data["batch"]) if k not in used]
+                    if not keys or any(k not in self.server.items for k in keys):
+                        return self.reply("Нет новых районов для рендера",code=409)
+                    options=style(data)
+                elif key in history() and not data.get("repeat"):
                     return self.reply("Район уже в истории. Подтвердите повтор.", code=409)
                 LOG.clear()
                 STATE.update(busy=True, video=None, error=False, message="Создаём видео · " + item["name"])
-                threading.Thread(target=render, args=(key, fmt)).start()
+                threading.Thread(target=batch, args=(keys, fmt,self.server.items,options)).start()
             self.reply(True)
         except (ValueError, KeyError, TypeError):
             self.reply("Проверьте выбранный объект и формат", code=400)

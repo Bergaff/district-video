@@ -10,7 +10,7 @@ from lib.geo import geojson_area_km2
 from social import ROOT, places, read, save
 
 TYPES = read(ROOT/'data/portrait-types.json')
-CENTERS = {'Берлин':(13.40495,52.5200),'Вена':(16.3738,48.2082),'Москва':(37.6173,55.7558)}
+CENTERS = {'Париж':(2.3522,48.8566),'Мадрид':(-3.7038,40.4168),'Берлин':(13.40495,52.5200),'Вена':(16.3738,48.2082),'Москва':(37.6173,55.7558)}
 LABELS = {'cafe':'Кафе','restaurant':'Рестораны','bar':'Бары','boutique':'Бутики','park':'Парки',
     'pharmacy':'Аптеки','supermarket':'Продукты','convenience':'Продукты','school':'Школы',
     'kindergarten':'Детсады','university':'Вузы','library':'Библиотеки','playground':'Площадки',

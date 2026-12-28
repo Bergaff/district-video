@@ -45,7 +45,7 @@ def verify(video):
     stream = json.loads(run("ffprobe", "-v", "error", "-select_streams", "v:0",
                             "-show_streams", "-of", "json", str(video)))["streams"][0]
     if (stream["codec_name"], stream["width"], stream["height"], stream["nb_frames"],
-            stream["avg_frame_rate"]) != ("h264", 1080, 1920, "300", "30/1"):
+            stream["avg_frame_rate"]) != ("h264", 1080, 1920, "480", "30/1"):
         raise SystemExit("Неверный формат видео")
 
 

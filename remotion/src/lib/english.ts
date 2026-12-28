@@ -2,7 +2,7 @@ import type {DistrictProps} from './types';
 
 // Keep source data and the Russian studio intact. Only localize the video.
 const copy: Record<string,string> = {
-  Москва:'Moscow', Берлин:'Berlin', Вена:'Vienna', Округ:'Borough', Район:'District',
+  Париж:'Paris', Мадрид:'Madrid', Москва:'Moscow', Берлин:'Berlin', Вена:'Vienna', Округ:'Borough', Район:'District',
   Микрорайон:'Neighborhood', ЖК:'Residential complex', Точка:'Location',
   Центральный:'Central', Жилой:'Residential', Зелёный:'Green', Промышленный:'Industrial',
   Деловой:'Business', Исторический:'Historic', Туристический:'Tourist district',
