@@ -59,9 +59,9 @@ def style(data):
         if type(value)!=int or not (0 if key=='dotLimit' else 1)<=value<=limit:
             raise ValueError
         result[key]=value
-    for key,options in [('theme',social.THEMES),('pattern',social.PATTERNS)]:
+    for key,options in [('track',social.TRACKS),('theme',social.THEMES),('pattern',social.PATTERNS)]:
         value=data.get(key,'')
-        if value and value not in options:
+        if not isinstance(value,str) or (value and value not in options):
             raise ValueError
         result[key]=value
     return result
@@ -137,6 +137,8 @@ def batch(keys, fmt, items, options):
             if options is not None:
                 saved=social.details(key)
                 saved.update(options)
+                if options.get("music") and not options.get("track"):
+                    saved["track"]=social.auto_track(keys[0],n-1)
                 social.save(social.LOCAL/(key+'.json'),saved)
             name=render(key,fmt)
         except Exception as exc:
@@ -172,8 +174,8 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         if not self.valid():
             return self.send_error(403)
-        if self.path == "/city-pulse.mp3":
-            path = ROOT/"remotion/public/city-pulse.mp3"
+        if self.path in {f"/{key}.mp3" for key in social.TRACKS}:
+            path = ROOT/"remotion/public"/self.path[1:]
             if not path.exists():
                 return self.send_error(404)
             return self.reply(path.read_bytes(), "audio/mpeg")
@@ -183,7 +185,7 @@ class Handler(BaseHTTPRequestHandler):
         if self.headers.get("X-Studio") != TOKEN:
             return self.send_error(403)
         if self.path == "/profiles":
-            return self.reply(dict(labels=social.portrait.LABELS, profiles=social.portrait.PROFILES))
+            return self.reply(dict(tracks=social.TRACKS,labels=social.portrait.LABELS, profiles=social.portrait.PROFILES))
         if self.path == "/catalog":
             return self.reply(list(self.server.items.values()))
         if self.path == "/history":
@@ -249,7 +251,7 @@ class Handler(BaseHTTPRequestHandler):
             item = self.server.items[key]
             if self.path == "/details":
                 p = social.make_props(item, {})
-                return self.reply(dict(social.details(key), slides=p["slides"], autoTheme=p["theme"], autoPattern=p["pattern"], average=p["average"]))
+                return self.reply(dict(social.details(key), autoTrack=social.auto_track(key), slides=p["slides"], autoTheme=p["theme"], autoPattern=p["pattern"], average=p["average"]))
             if self.path == "/counts":
                 try:
                     return self.reply(social.counts(key))

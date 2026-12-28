@@ -10,6 +10,7 @@ import type {DistrictProps} from './lib/types';
 type Props = {
   district: DistrictProps['district'] & {city?: string; parentName?: string; level?: string; rings?: DistrictProps['district']['polygon'][]};
   music?: boolean;
+  track?: string;
   slides?: {title:string;count:number;score:number;points:[number,number][]}[];
   average?:number;
   dotLimit?:number;
@@ -27,7 +28,7 @@ type Props = {
   reviewCount?: number;
 };
 
-export const Social: React.FC<Props> = ({district: d,music=true,slides=[],average,dotLimit=65,dotSize=5,theme="navy",pattern="dots",profileName, index, cards=[], transport, load, rating, ratingCount, summary, reviewCount}) => {
+export const Social: React.FC<Props> = ({district: d,music=true,track="city-pulse",slides=[],average,dotLimit=65,dotSize=5,theme="navy",pattern="dots",profileName, index, cards=[], transport, load, rating, ratingCount, summary, reviewCount}) => {
   const f = useCurrentFrame();
   const [handle] = useState(() => delayRender('Fonts'));
   useEffect(() => {waitForFonts().then(() => continueRender(handle));}, [handle]);
@@ -50,7 +51,7 @@ export const Social: React.FC<Props> = ({district: d,music=true,slides=[],averag
 
   const end = appear(565,9);
   return <AbsoluteFill style={{background:base,fontFamily:fontStack.text,color:palette.ink,fontWeight:800}}>
-    {music && <Audio src={staticFile("city-pulse.mp3")} volume={0.82}/>}
+    {music && <Audio src={staticFile(track+".mp3")} volume={0.82}/>}
     <AbsoluteFill style={{backgroundImage:texture,backgroundSize:'48px 48px',backgroundPosition:(f*.05)+'px 0'}}/>
     <div style={{position:'absolute',top:172,left:78,width:860,opacity:1-end}}>
       <div style={{...small,letterSpacing:2,textTransform:'uppercase',color:lime}}>{english(d.city || 'Moscow')} · {d.city==='Париж' ? 'District' : english(d.level || 'District')} · {d.areaKm2 ? d.areaKm2.toFixed(1)+' km²' : 'On the map'}</div>

@@ -55,8 +55,10 @@ textarea{width:100%;margin:6px 0 14px;padding:12px;border:1px solid #d8dfe8;bord
 <select id="format"><option value="social">Reels / Shorts · 9:16</option><option value="map">Карта · 9:16</option><option value="vertical">Реклама · 9:16</option><option value="phone">Телефон · 16:9</option></select>
 <small id="hint"></small>
 <div id="posterControls">
-<label><input type="checkbox" id="music" checked style="width:auto"> Добавить City Pulse в видео</label>
-<audio controls preload="none" style="width:100%" src="/city-pulse.mp3"></audio>
+<label><input type="checkbox" id="music" checked style="width:auto"> Добавить музыку в видео</label>
+<label>Саундтрек<select id="track"></select></label>
+<audio id="player" controls preload="none" style="width:100%"></audio>
+<small>В режиме «Авто» у каждого района свой выбор. В серии треки идут по очереди. Если выбрать трек вручную, он прозвучит во всей серии.</small>
 <div class="filters"><label>Палитра<select id="theme"><option value="">Авто по району</option><option value="navy">Индиго</option><option value="plum">Слива</option><option value="forest">Хвоя</option><option value="ember">Гранат</option></select></label>
 <label>Узор<select id="pattern"><option value="">Авто по району</option><option value="dots">Точки</option><option value="grid">Сетка</option><option value="diagonal">Диагонали</option><option value="rings">Кольца</option></select></label></div>
 <label>Точек на категорию до <output id="quantity">65</output><input type="range" min="0" max="100" value="65" id="dotLimit"></label>
@@ -171,7 +173,16 @@ function report(x){
  $('#basis').textContent=x.snapshot?'Снимок '+x.snapshot+' · объектов '+x.total+'. Формула Portrait без бонуса за отзывы. Досуг выводится отдельно. Типы определяются по расстоянию, площади и плотности объектов.':'Тип можно выбрать вручную ниже.'
 }
 let slides=[],project=null
-function styleSettings(){return {music:$('#music').checked,theme:$('#theme').value,pattern:$('#pattern').value,dotLimit:+$('#dotLimit').value,dotSize:+$('#dotSize').value}}
+function previewTrack(){
+ const player=$('#player'),select=$('#track')
+ const src='/'+(select.value||select.dataset.auto||'city-pulse')+'.mp3'
+ player.pause()
+ if(player.getAttribute('src')!==src)player.setAttribute('src',src)
+ player.hidden=!$('#music').checked
+ select.parentElement.hidden=player.hidden
+}
+$('#track').onchange=$('#music').onchange=previewTrack
+function styleSettings(){return {track:$('#track').value,music:$('#music').checked,theme:$('#theme').value,pattern:$('#pattern').value,dotLimit:+$('#dotLimit').value,dotSize:+$('#dotSize').value}}
 function draw(){
  const v=styleSettings(),g=$('#dots'),slide=slides[$('#slide').selectedIndex]
  $('#quantity').value=v.dotLimit;$('#radius').value=v.dotSize
@@ -226,6 +237,10 @@ async function loadDetails(x){
  const d=await api('details',{id:key})
  if(district.value!==key)return
  $('#music').checked=d.music??true
+ $('#track').dataset.auto=d.autoTrack
+ $('#track').options[0].textContent='Авто · '+tracks[d.autoTrack]
+ $('#track').value=d.track||''
+ previewTrack()
  slides=d.slides
  for(const [id,value] of Object.entries({dotLimit:65,dotSize:5,theme:'',pattern:''}))$('#'+id).value=d[id]??value
  $('#theme').dataset.auto=d.autoTheme;$('#pattern').dataset.auto=d.autoPattern
@@ -278,6 +293,7 @@ function preview(){
  const x=items.find(i=>i.id===district.value), point=x?.category==='point'
  go.disabled=busy||!x||loaded!==district.value
  $('#region').textContent=x?[x.country,x.city,x.parentName,x.level].filter(Boolean).join(' / '):''
+ if(!x||format.value!=='social'||loaded!==x.id)$('#player').pause()
  $('#posterControls').hidden=!x||format.value!=='social'||loaded!==x.id
  $('#automatic').hidden=!x?.id.startsWith('rel_')||format.value!=='social'
  project=null;$('#dots').replaceChildren()
@@ -345,7 +361,7 @@ labels.forEach((name,i)=>{
  const n=document.createElement('input');n.id='n'+i;n.type='number';n.min=0;n.max=99999;l.append(n);$('#numbers').append(l)
 })
 }
-for(const id of ['music','theme','pattern','dotSize','dotLimit'])$('#'+id).addEventListener('input',()=>{dirty=true})
+for(const id of ['music','track','theme','pattern','dotSize','dotLimit'])$('#'+id).addEventListener('input',()=>{dirty=true})
 $('#edit').oninput=()=>{dirty=true;$('#note').textContent='Есть несохранённые изменения'}
 for(const element of [country,city,district,scope,level,parentId,kind,$('#query')]){
  element.addEventListener('focus',()=>{element.dataset.before=element.value})
@@ -570,7 +586,10 @@ $('#form').onsubmit=async e=>{
  busy=true;await api('render',{id,format:format.value,repeat});await status()}
  catch(e){busy=false;preview();error(e);alert(e.message)}
 }
+let tracks={};
 Promise.all([api('catalog'),api('history'),api('profiles')]).then(([data,h,config])=>{
+ tracks=config.tracks
+ $('#track').replaceChildren(new Option('Авто',''),...Object.entries(tracks).map(([id,label])=>new Option(label,id)))
  labels=config.labels;profiles=config.profiles;buildFields()
  kind.replaceChildren(new Option('Все типы',''))
  $('#profile').replaceChildren(new Option('Автоматически','auto'))

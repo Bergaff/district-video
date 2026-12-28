@@ -127,6 +127,8 @@ def details(key):
     if cached is None:
         cached = read(ROOT / "data/poi" / (key+".json"), {})
     local = read(LOCAL / (key+".json"), {})
+    if "music" in local and "track" not in local:
+        local["track"]="city-pulse"
     if local.get("schema") != 2:
         # Old versions persisted their guessed profile even if the user never chose one.
         local["profile"] = "auto"
@@ -137,6 +139,20 @@ def details(key):
 
 
 CITIES = {"Берлин":"Berlin","Вена":"Vienna","Москва":"Moscow","Париж":"Paris","Мадрид":"Madrid"}
+TRACKS = {
+    'city-pulse': 'City Pulse · лёгкий хаус',
+    'night-tram': 'Night Tram · электро-хаус',
+    'cafe-loop': 'Café Loop · джаз-хоп',
+    'sunny-plaza': 'Sunny Plaza · латинский фанк',
+    'river-lights': 'River Lights · UK garage',
+}
+
+
+def auto_track(key, offset=0):
+    seed = int(hashlib.sha256(key.encode()).hexdigest()[:8],16)
+    return list(TRACKS)[(seed+offset) % len(TRACKS)]
+
+
 THEMES = ["navy","plum","forest","ember"]
 PATTERNS = ["dots","grid","diagonal","rings"]
 
@@ -167,7 +183,12 @@ def make_props(item, data):
     values = data.get("counts", {})
     slides = layers(item)
     seed = int(hashlib.sha256(item.get('id','').encode()).hexdigest()[:8],16)
-    return dict(district=item, profile=profile, **review,
+    track = data.get("track") or auto_track(item.get("id",""))
+    if track not in TRACKS:
+        raise ValueError("Неизвестная дорожка")
+    # Keep existing silent and City Pulse render hashes compatible.
+    audio = {"track":track} if data.get("music",True) and track!="city-pulse" else {}
+    return dict(district=item, profile=profile, **review, **audio,
                 slides=slides, dotLimit=data.get('dotLimit',65), dotSize=data.get('dotSize',5),
                 theme=data.get('theme') or THEMES[seed%4], pattern=data.get('pattern') or PATTERNS[seed//4%4],
                 average=round(sum(x['score'] for x in slides)/len(slides)) if slides else None,
