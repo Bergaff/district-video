@@ -86,6 +86,7 @@ def publish(data, items):
         url = graph('GET',str(media['id']),token,fields='permalink')['permalink']
         if urlparse(url).hostname not in ('instagram.com','www.instagram.com') or not url.startswith('https://'):
             raise ValueError
+        account.get('queue',{}).pop(key,None)
         account['posts'][key]=dict(url=url,date=datetime.now(timezone.utc).isoformat())
         del account['pending'][key]
         social.save(channels.DB,db)

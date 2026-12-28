@@ -106,7 +106,13 @@ def action(data,items):
     if platform not in ('instagram','tiktok'):
         raise ValueError
     db=ledger()
-    account=db.setdefault(code+'-'+platform,{'posts':{}})
+    prefix=code+'-'+platform
+    selected=data.get('account') or prefix
+    if selected!=prefix and (not selected.startswith(prefix+'-') or selected not in db):
+        raise ValueError
+    account=db.setdefault(selected,{'posts':{}})
+    if selected!=prefix and data['op']=='sync':
+        raise ValueError
     op=data['op']
     if op=='save':
         for k in ('name','status','followers','views','commentCount','comments'):
@@ -126,7 +132,8 @@ def action(data,items):
         if items[key]['country']!=country or key in account['posts'] or any(p['url']==url for other in db.values() for p in other['posts'].values()):
             raise ValueError
         account.get('pending',{}).pop(key,None)
-        account['posts'][key]=dict(url=url,date=datetime.now(timezone.utc).isoformat())
+        file=account.get('queue',{}).pop(key,None)
+        account['posts'][key]=dict(url=url,date=datetime.now(timezone.utc).isoformat(),file=file)
     elif op=='sync':
         account.update(sync(platform,code))
     elif op=='telegram':

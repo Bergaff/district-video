@@ -20,6 +20,7 @@ STATE = dict(busy=False, message="Готов к работе", error=False, vide
 sys.path.insert(0, str(ROOT / "scripts"))
 import social
 import channels
+import accounts
 import reels
 CHANNEL_LOCK = threading.Lock()
 
@@ -202,6 +203,15 @@ class Handler(BaseHTTPRequestHandler):
             data = json.loads(self.rfile.read(n))
             if not isinstance(data, dict):
                 raise ValueError
+            if self.path == "/accounts":
+                try:
+                    with CHANNEL_LOCK:
+                        result = accounts.action(data,self.server.items)
+                    return self.reply(result)
+                except accounts.AccountError as exc:
+                    return self.reply(str(exc),code=400)
+                except (KeyError,ValueError,TypeError):
+                    return self.reply("Проверьте выбранное видео, профиль и ссылку на публикацию.",code=400)
             if self.path == "/reels":
                 try:
                     with CHANNEL_LOCK:
@@ -223,6 +233,11 @@ class Handler(BaseHTTPRequestHandler):
                     raise ValueError
                 path=(OUT/data["file"]).with_suffix(".txt")
                 return self.reply(path.read_text(encoding="utf8") if path.exists() and not path.is_symlink() else "Нет описания")
+            if self.path == "/locate":
+                if data["file"] not in videos() or os.name!="nt":
+                    raise ValueError
+                subprocess.Popen([str(Path(os.environ["SystemRoot"])/"explorer.exe"), "/select,", str(OUT/data["file"])])
+                return self.reply(True)
             if self.path == "/open":
                 name = data.get("file")
                 if name is not None and name not in videos():

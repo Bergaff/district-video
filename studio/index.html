@@ -24,6 +24,9 @@ textarea{width:100%;margin:6px 0 14px;padding:12px;border:1px solid #d8dfe8;bord
 #batchList input{width:auto;margin:9px}#batchList label{cursor:pointer}#zones{color:#3149aa;font-weight:600;margin-bottom:12px}
 #links{max-height:160px;overflow:auto}#channels button{margin:4px}#channels a{display:inline-block;margin:12px}
 #posterControls{margin-top:12px}#posterControls select{margin-bottom:6px}
+#board input[type=checkbox]{width:auto;margin:8px}#board label{cursor:pointer;overflow-wrap:anywhere}
+#board button{width:auto;margin:6px 0;padding:10px 14px}#queues .file{display:block;overflow-wrap:anywhere}
+#clips{max-height:230px;overflow:auto}#feedback{color:#2645ad}#targets .file{display:flex;flex-wrap:wrap}
 </style>
 <header><strong><i>▶</i> District Video</strong><small>Локальная студия　 /　 Reels + Shorts</small></header>
 <main><h1>Создать видео</h1><p id="zones"></p>
@@ -79,7 +82,7 @@ textarea{width:100%;margin:6px 0 14px;padding:12px;border:1px solid #d8dfe8;bord
 </form>
 <div class="poster"><div><small><span id="region"></span></small><h2 id="name"></h2></div>
 <svg viewBox="0 0 320 220"><path id="shape" stroke="#c1fa63" stroke-width="2.5" stroke-linejoin="round" fill="#befb6026"/><g id="dots"></g></svg>
-<small id="info"></small><small>© OpenStreetMap contributors</small></div>
+<small id="info"></small><small><a style="color:inherit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© Источник карты</a></small></div>
 </section>
 <section><details><summary>Создать серию Reels / Shorts</summary>
 <p>Выбор из текущего списка. Уже созданные и опубликованные исключены. Для всей серии используются текущие настройки точек и фона.</p>
@@ -87,11 +90,24 @@ textarea{width:100%;margin:6px 0 14px;padding:12px;border:1px solid #d8dfe8;bord
 <div id="batchList"></div><button id="batch">Создать выбранные</button></details></section>
 <section><div id="line" role="status">Загрузка…</div><progress hidden></progress><details><summary>Журнал рендера</summary><pre></pre></details></section>
 <section><div class="row"><h2>Готовые видео</h2><button id="folder">Открыть папку</button></div><div id="files"></div><textarea hidden readonly id="caption" rows="6"></textarea></section>
-<section><details id="channels"><summary>Каналы и публикации · Instagram / TikTok</summary>
+<section id="board">
+<h2 id="boardTitle">Аккаунты и очередь</h2>
+<p>Добавьте логин и нажмите «Войти». Для каждого аккаунта откроется отдельное окно браузера. Вход сохранится на этом ПК, пока площадка разрешает.</p>
+<div class="filters">
+<label>Площадка<select id="network"><option value="instagram">Instagram</option><option value="tiktok">TikTok</option></select></label>
+<label>Логин<input id="login" maxlength="31" placeholder="@cityportrait.de" autocomplete="off"></label>
+<button id="newAccount">Добавить аккаунт</button></div>
+<h3>Кому назначить</h3><div id="targets"></div>
+<h3>Какие ролики</h3><div id="clips"></div>
+<button id="assign">Назначить выбранные ролики каждому аккаунту</button>
+<p id="feedback" role="status"></p><div id="queues"></div>
+</section>
+<section><details id="channels"><summary>Статистика, оформление и дополнительные настройки</summary>
 <h2 id="market"></h2>
 <p>Страна выбирается вверху страницы. Сохраните изменения перед переключением канала. Вход и загрузка видео в вашем браузере.</p>
 <div class="filters">
 <label>Площадка<select id="platform"><option value="instagram">Instagram</option><option value="tiktok">TikTok</option></select></label>
+<label>Профиль<select id="accountChoice"><option value="">Основной профиль</option></select></label>
 <label>Имя канала<input id="handle"></label>
 <label>Состояние по данным кабинета<select id="health"><option>Не проверен</option><option>Активен</option><option>Ограничен</option><option>Заблокирован</option></select></label>
 <label>Подписчики<input type="number" min="0" id="followers"></label>
@@ -106,8 +122,8 @@ textarea{width:100%;margin:6px 0 14px;padding:12px;border:1px solid #d8dfe8;bord
 <canvas id="logo" width="1000" height="1000" style="width:125px;border-radius:50%"></canvas>
 <a id="download">Скачать аватар PNG</a><textarea readonly id="bio" rows="2"></textarea>
 <h2 id="postTitle"></h2>
-<div id="igBox"><button id="publishReel">Проверить Reels перед публикацией через API</button>
-<small>Понадобится Instagram Professional. Последняя версия выбранного района отправится после подтверждения. Обработка может занять несколько минут.</small><p id="igResult" role="status"></p></div>
+<details id="igBox"><summary>Дополнительно · Instagram API</summary><button id="publishReel">Проверить Reels перед публикацией через API</button>
+<small>Понадобится Instagram Professional. Последняя версия выбранного района отправится после подтверждения. Обработка может занять несколько минут.</small><p id="igResult" role="status"></p></details>
 <a id="upload" target="_blank" rel="noopener noreferrer">Открыть площадку для публикации ↗</a>
 <label>После загрузки вставьте ссылку на ролик<input id="postUrl" type="url"></label>
 <button id="posted">Записать публикацию</button>
@@ -175,6 +191,7 @@ for(const id of ['theme','pattern','dotLimit','dotSize','slide'])$('#'+id).oninp
 const fieldNames=['profile','reviews','summary','load','source']
 function options(el,arr){el.replaceChildren(...Array.from(new Set(arr)).map(a=>new Option(a,a)))}
 function cities(){
+ $('#accountChoice').selectedIndex=0;board()
  channel()
  options(city,items.filter(x=>x.country===country.value).map(x=>x.city))
  levels()
@@ -291,6 +308,7 @@ async function status(){
  const s=await api('state')
  $('#batch').disabled=s.busy
  if(busy&&!s.busy){
+  board()
   records=await api('history')
   loaded='';filter()
  }
@@ -386,14 +404,89 @@ function branding(){
  ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='white'
  ctx.font='900 203px Arial,sans-serif';ctx.fillText(code,500,424,340)
  $('#download').href=canvas.toDataURL();$('#download').download='portrait-'+code+'.png'
- $('#igBox').hidden=$('#platform').value!=='instagram'
+ $('#igBox').hidden=$('#platform').value!=='instagram'||!!$('#accountChoice').value
+ $('#sync').hidden=!!$('#accountChoice').value
  $('#upload').href=$('#platform').value==='instagram'?'https://www.instagram.com/':'https://www.tiktok.com/tiktokstudio/upload'
 }
+const node=(tag,text)=>{const el=document.createElement(tag);el.textContent=text;return el}
+function control(text,click){
+ const b=node('button',text);b.onclick=click;return b
+}
+function tick(label,value){
+ const l=node('label',label),box=document.createElement('input')
+ box.type='checkbox';box.value=value;l.prepend(box);return l
+}
+const checked=id=>Array.from(document.querySelectorAll('#'+id+' input:checked'),x=>x.value)
+const placeName=id=>items.find(x=>x.id===id)?.name||id
+let boardSeq=0
+async function board(op='read',extra={}){
+ const seq=++boardSeq,market=country.value
+ const msg=$('#feedback')
+ const keep=checked('targets'),clips=checked('clips')
+ $('#boardTitle').textContent='Аккаунты и очередь · '+market
+ if(op==='read')for(const el of ['targets','clips','queues'])$('#'+el).replaceChildren()
+ msg.textContent=''
+ try{
+  const {accounts,files}=await api('accounts',{country:market,op,...extra})
+  if(seq!==boardSeq||market!==country.value)return
+  if(op==='create')$('#login').value=''
+  if(op==='posted'){records=await api('history');filter()}
+  msg.textContent=({assign:'Очереди обновлены. Повторные районы пропущены.',create:'Аккаунт добавлен. Нажмите «Войти».',posted:'Публикация записана.',launch:'Проверьте логин в окне площадки.'})[op]||''
+  for(const el of ['targets','clips','queues'])$('#'+el).replaceChildren()
+  const profile=$('#accountChoice'),previous=profile.value
+  profile.replaceChildren(new Option('Основной профиль',''))
+  for(const [key,a] of Object.entries(accounts)){
+   const title=a.platform+' · @'+a.login
+   if(a.platform===$('#platform').value){
+    if(key.split('-').length===2)profile.options[0].textContent=title
+    else profile.add(new Option(title,key))
+   }
+   const row=node('div','');row.className='row file'
+   const label=tick(title,key);label.firstChild.checked=keep.includes(key)
+   const launch=()=>board('launch',{account:key})
+   row.append(label,control('Войти / открыть',launch),node('small','В очереди '+Object.keys(a.queue).length+' · опубликовано '+Object.keys(a.posts).length))
+   $('#targets').append(row)
+   if(!Object.keys(a.queue).length)continue
+   $('#queues').append(node('h3',title))
+   for(const [id,file] of Object.entries(a.queue)){
+    const card=node('div','');card.className='file'
+    card.append(node('strong',placeName(id)+' · '+file))
+    const actions=node('div','');actions.className='row'
+    if(files[file]===id){
+     actions.append(control('Открыть аккаунт',launch),control('Показать файл',()=>api('locate',{file}).catch(error)),
+       control('Скопировать описание',async()=>{
+        try{await navigator.clipboard.writeText(await api('caption',{file}));msg.textContent='Описание скопировано'}
+        catch(e){alert('Откройте описание в разделе готовых видео')}
+       }))
+    }else actions.append(node('small','Файл отсутствует в output'))
+    const url=document.createElement('input');url.type='url';url.placeholder='Вставьте ссылку после публикации'
+    actions.append(control('Снять из очереди',()=>board('remove',{account:key,id})))
+    card.append(actions,url,control('Записать публикацию',()=>{
+     if(!url.value)return url.focus()
+     if(confirm(title+' · '+placeName(id)+' — записать публикацию?'))board('posted',{account:key,id,url:url.value})
+    }))
+    $('#queues').append(card)
+   }
+  }
+  profile.value=previous
+  if(profile.selectedIndex<0)profile.selectedIndex=0
+  if(op==='posted'&&accounts[extra.account].platform===$('#platform').value)channel('refresh')
+  for(const [file,id] of Object.entries(files).reverse()){
+   const l=tick(placeName(id)+' · '+file,file)
+   l.firstChild.checked=op!=='assign'&&clips.includes(file);$('#clips').append(l)
+  }
+  if(!Object.keys(files).length)$('#clips').textContent='Создайте Reels для этой страны. Здесь появятся готовые MP4.'
+  if(!Object.keys(accounts).length)$('#targets').textContent='Добавьте первый аккаунт выше.'
+ }catch(e){if(seq===boardSeq)msg.textContent=e.message}
+}
+$('#newAccount').onclick=()=>board('create',{name:$('#login').value,platform:$('#network').value})
+$('#assign').onclick=()=>board('assign',{accounts:checked('targets'),files:checked('clips')})
+$('#accountChoice').onchange=()=>channel()
 const accountFields={name:'handle',status:'health',followers:'followers',views:'views',commentCount:'commentCount',comments:'comments'}
 let sequence=0
 async function channel(op='read'){
  const seq=++sequence,platform=$('#platform').value
- const data={country:country.value,platform,op,id:district.value,url:$('#postUrl').value}
+ const data={country:country.value,platform,op,account:$('#accountChoice').value,id:district.value,url:$('#postUrl').value}
  if(op==='read'){
   branding();$('#stats').textContent='';$('#links').replaceChildren();$('#postUrl').value=''
   for(const id of Object.values(accountFields))$('#'+id).value=id==='health'?'Не проверен':''
@@ -413,7 +506,7 @@ async function channel(op='read'){
    $('#links').append(a,document.createElement('br'))
   }
   $('#response').textContent=op==='read'?'':op==='telegram'?'Отправлено':'Сохранено'
-  if(op==='post'){records=await api('history');filter()}
+  if(op==='post'){board();records=await api('history');filter()}
  }catch(e){if(seq===sequence)$('#response').textContent=e.message}
 }
 $('#publishReel').onclick=async()=>{
@@ -430,12 +523,12 @@ $('#publishReel').onclick=async()=>{
   msg.textContent='Видео отправляется в @'+confirmed.username+'. Оставьте студию открытой.'
   const result=await api('reels',{...request,op:'publish',confirmed})
   msg.textContent='Опубликовано в @'+confirmed.username+' · '+result.url
-  records=await api('history');filter()
+  records=await api('history');filter();board()
   if(country.value===request.country&&$('#platform').value===request.platform)await channel('refresh')
  }catch(e){msg.textContent=e.message}
  finally{btn.disabled=false}
 }
-$('#platform').onchange=()=>channel()
+$('#platform').onchange=()=>{$('#accountChoice').selectedIndex=0;board();channel()}
 $('#storeChannel').onclick=()=>channel('save')
 $('#sync').onclick=()=>confirm('Заменить местные показатели и комментарии Instagram данными API?')&&channel('sync')
 $('#send').onclick=()=>confirm('Отправить сохранённую статистику и рейтинг упоминаний в Telegram?')&&channel('telegram')
