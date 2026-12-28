@@ -174,7 +174,7 @@ def make_props(item, data):
                 profileName=title, index=item.get("scores",{}).get("Индекс"),
                 cards=[[k, values[k]] for k in labels if k in values][:4],
                 transport="  ·  ".join(f"{EN_TRANSIT[k]} {values[k]}" for k in TRANSIT if k in values),
-                load=data.get("load", ""), templateVersion=4, language="en")
+                load=data.get("load", ""), music=data.get("music",True), templateVersion=5, language="en")
 
 
 def produce(key):

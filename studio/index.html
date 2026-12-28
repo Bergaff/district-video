@@ -52,6 +52,8 @@ textarea{width:100%;margin:6px 0 14px;padding:12px;border:1px solid #d8dfe8;bord
 <select id="format"><option value="social">Reels / Shorts · 9:16</option><option value="map">Карта · 9:16</option><option value="vertical">Реклама · 9:16</option><option value="phone">Телефон · 16:9</option></select>
 <small id="hint"></small>
 <div id="posterControls">
+<label><input type="checkbox" id="music" checked style="width:auto"> Добавить City Pulse в видео</label>
+<audio controls preload="none" style="width:100%" src="/city-pulse.mp3"></audio>
 <div class="filters"><label>Палитра<select id="theme"><option value="">Авто по району</option><option value="navy">Индиго</option><option value="plum">Слива</option><option value="forest">Хвоя</option><option value="ember">Гранат</option></select></label>
 <label>Узор<select id="pattern"><option value="">Авто по району</option><option value="dots">Точки</option><option value="grid">Сетка</option><option value="diagonal">Диагонали</option><option value="rings">Кольца</option></select></label></div>
 <label>Точек на категорию до <output id="quantity">65</output><input type="range" min="0" max="100" value="65" id="dotLimit"></label>
@@ -104,6 +106,8 @@ textarea{width:100%;margin:6px 0 14px;padding:12px;border:1px solid #d8dfe8;bord
 <canvas id="logo" width="1000" height="1000" style="width:125px;border-radius:50%"></canvas>
 <a id="download">Скачать аватар PNG</a><textarea readonly id="bio" rows="2"></textarea>
 <h2 id="postTitle"></h2>
+<div id="igBox"><button id="publishReel">Проверить Reels перед публикацией через API</button>
+<small>Понадобится Instagram Professional. Последняя версия выбранного района отправится после подтверждения. Обработка может занять несколько минут.</small><p id="igResult" role="status"></p></div>
 <a id="upload" target="_blank" rel="noopener noreferrer">Открыть площадку для публикации ↗</a>
 <label>После загрузки вставьте ссылку на ролик<input id="postUrl" type="url"></label>
 <button id="posted">Записать публикацию</button>
@@ -151,7 +155,7 @@ function report(x){
  $('#basis').textContent=x.snapshot?'Снимок '+x.snapshot+' · объектов '+x.total+'. Формула Portrait без бонуса за отзывы. Досуг выводится отдельно. Типы определяются по расстоянию, площади и плотности объектов.':'Тип можно выбрать вручную ниже.'
 }
 let slides=[],project=null
-function styleSettings(){return {theme:$('#theme').value,pattern:$('#pattern').value,dotLimit:+$('#dotLimit').value,dotSize:+$('#dotSize').value}}
+function styleSettings(){return {music:$('#music').checked,theme:$('#theme').value,pattern:$('#pattern').value,dotLimit:+$('#dotLimit').value,dotSize:+$('#dotSize').value}}
 function draw(){
  const v=styleSettings(),g=$('#dots'),slide=slides[$('#slide').selectedIndex]
  $('#quantity').value=v.dotLimit;$('#radius').value=v.dotSize
@@ -204,6 +208,7 @@ async function loadDetails(x){
  loaded='';go.disabled=true;$('#edit').hidden=true
  const d=await api('details',{id:key})
  if(district.value!==key)return
+ $('#music').checked=d.music??true
  slides=d.slides
  for(const [id,value] of Object.entries({dotLimit:65,dotSize:5,theme:'',pattern:''}))$('#'+id).value=d[id]??value
  $('#theme').dataset.auto=d.autoTheme;$('#pattern').dataset.auto=d.autoPattern
@@ -273,7 +278,7 @@ function preview(){
  if(format.selectedOptions[0].disabled)format.value='social'
  $('#edit').hidden=!x||loaded!==x.id||format.value!=='social'
  const phone=format.value==='phone'
- $('#hint').textContent=format.value==='social'?'1080 × 1920 · 16 с · 30 кадр/с · English · cityportrait.app':(phone?'1920 × 1080 · 10 с':'1080 × 1920 · 8 с')+' · '+(point?'Без контура':format.value==='map'?'Без тестовых отзывов и статистики':'Демонстрационные данные')
+ $('#hint').textContent=format.value==='social'?'1080 × 1920 · 21 с · 30 кадр/с · English · cityportrait.app':(phone?'1920 × 1080 · 10 с':'1080 × 1920 · 8 с')+' · '+(point?'Без контура':format.value==='map'?'Без тестовых отзывов и статистики':'Демонстрационные данные')
  if(!x?.polygon.length)return
  const p=x.polygon.map(([lon,lat])=>[lon*Math.cos(x.center[1]*Math.PI/180),-lat])
  const a=p.map(t=>t[0]),b=p.map(t=>t[1]),w=Math.max(...a)-Math.min(...a),h=Math.max(...b)-Math.min(...b)
@@ -322,7 +327,7 @@ labels.forEach((name,i)=>{
  const n=document.createElement('input');n.id='n'+i;n.type='number';n.min=0;n.max=99999;l.append(n);$('#numbers').append(l)
 })
 }
-for(const id of ['theme','pattern','dotSize','dotLimit'])$('#'+id).addEventListener('input',()=>{dirty=true})
+for(const id of ['music','theme','pattern','dotSize','dotLimit'])$('#'+id).addEventListener('input',()=>{dirty=true})
 $('#edit').oninput=()=>{dirty=true;$('#note').textContent='Есть несохранённые изменения'}
 for(const element of [country,city,district,scope,level,parentId,kind,$('#query')]){
  element.addEventListener('focus',()=>{element.dataset.before=element.value})
@@ -365,13 +370,23 @@ function branding(){
  $('#market').textContent=country.value
  $('#bio').value=name+' by neighbourhood. Maps, local spots & scores. ↓ cityportrait.app'
  const canvas=$('#logo'),ctx=canvas.getContext('2d')
- ctx.fillStyle=color;ctx.fillRect(0,0,1000,1000)
- ctx.fillStyle='#beff85'
- for(let i=0;i<7;i++)ctx.fillRect(207+85*i,365-[54,110,80,170,135,90,52][i],72,175)
- ctx.fillStyle=color;ctx.fillRect(0,365,1000,635)
- ctx.textAlign='center';ctx.fillStyle='white';ctx.font='bold 300px sans-serif';ctx.fillText('CP',500,636)
- ctx.font='bold 115px sans-serif';ctx.fillStyle='#beff85';ctx.fillText(code,500,792)
+ const glow=ctx.createRadialGradient(400,200,30,500,500,710)
+ glow.addColorStop(0,color);glow.addColorStop(1,'#06172c')
+ ctx.fillStyle=glow;ctx.fillRect(0,0,1000,1000)
+ // Curved contour lines and a solid location marker stay legible in a circular crop.
+ ctx.lineWidth=7;ctx.strokeStyle='#ffffff24'
+ for(let i=0;i<17;i++){
+  ctx.beginPath();ctx.ellipse(126,518,138+i*51,75+i*49,-.48,0,Math.PI*2);ctx.stroke()
+ }
+ const accent={DE:'#ffe467',FR:'#84f7ff',ES:'#ffbf55',AT:'#ffebda',RU:'#a7ffcf'}[code]
+ ctx.fillStyle='#06172c';ctx.beginPath();ctx.ellipse(500,826,164,29,0,0,Math.PI*2);ctx.fill()
+ ctx.fillStyle=accent
+ ctx.fill(new Path2D('M500 805 C405 709 210 556 210 403 A290 290 0 1 1 790 403 C790 556 595 709 500 805Z'))
+ ctx.fillStyle='#0a1934';ctx.beginPath();ctx.arc(500,407,219,0,Math.PI*2);ctx.fill()
+ ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='white'
+ ctx.font='900 203px Arial,sans-serif';ctx.fillText(code,500,424,340)
  $('#download').href=canvas.toDataURL();$('#download').download='portrait-'+code+'.png'
+ $('#igBox').hidden=$('#platform').value!=='instagram'
  $('#upload').href=$('#platform').value==='instagram'?'https://www.instagram.com/':'https://www.tiktok.com/tiktokstudio/upload'
 }
 const accountFields={name:'handle',status:'health',followers:'followers',views:'views',commentCount:'commentCount',comments:'comments'}
@@ -400,6 +415,25 @@ async function channel(op='read'){
   $('#response').textContent=op==='read'?'':op==='telegram'?'Отправлено':'Сохранено'
   if(op==='post'){records=await api('history');filter()}
  }catch(e){if(seq===sequence)$('#response').textContent=e.message}
+}
+$('#publishReel').onclick=async()=>{
+ const btn=$('#publishReel'),msg=$('#igResult')
+ const request={id:district.value,country:country.value,platform:$('#platform').value}
+ if(!request.id||busy)return alert('Выберите район и дождитесь завершения рендера')
+ btn.disabled=true;msg.textContent='Проверяем профиль, файл и подпись…'
+ try{
+  const confirmed=await api('reels',{...request,op:'preview'})
+  if(request.id!==district.value||request.platform!==$('#platform').value||request.country!==country.value||
+    !confirm(['Опубликовать сейчас в Instagram @'+confirmed.username+'?',request.country,confirmed.file,confirmed.caption].join('\n\n'))){
+    msg.textContent='Отменено';return
+  }
+  msg.textContent='Видео отправляется в @'+confirmed.username+'. Оставьте студию открытой.'
+  const result=await api('reels',{...request,op:'publish',confirmed})
+  msg.textContent='Опубликовано в @'+confirmed.username+' · '+result.url
+  records=await api('history');filter()
+  if(country.value===request.country&&$('#platform').value===request.platform)await channel('refresh')
+ }catch(e){msg.textContent=e.message}
+ finally{btn.disabled=false}
 }
 $('#platform').onchange=()=>channel()
 $('#storeChannel').onclick=()=>channel('save')

@@ -1,4 +1,4 @@
-"""Local account ledger and optional read-only API imports."""
+"""Local account ledger and optional API imports."""
 from datetime import datetime, timezone
 from urllib.parse import urlparse
 import re
@@ -125,6 +125,7 @@ def action(data,items):
         url='https://www.'+platform+'.com'+parsed.path.rstrip('/').replace('/reels/','/reel/')
         if items[key]['country']!=country or key in account['posts'] or any(p['url']==url for other in db.values() for p in other['posts'].values()):
             raise ValueError
+        account.get('pending',{}).pop(key,None)
         account['posts'][key]=dict(url=url,date=datetime.now(timezone.utc).isoformat())
     elif op=='sync':
         account.update(sync(platform,code))

@@ -41,7 +41,7 @@ def check(label: str, ok: bool, detail: str = "") -> bool:
 
 EXPECTED_MP4 = {
     "vertical": {"size": (1080.0, 1920.0), "seconds": 8.0},
-    "social": {"size": (1080.0, 1920.0), "seconds": 16.0},
+    "social": {"size": (1080.0, 1920.0), "seconds": 21.0},
     "phone": {"size": (1920.0, 1080.0), "seconds": 10.0},
 }
 
@@ -205,7 +205,7 @@ def main() -> int:
             expect = EXPECTED_MP4.get(fmt, EXPECTED_MP4["vertical"])
             w, h = mp4_size(path)
             dur = mp4_duration(path)
-            good = (w, h) == expect["size"] and (abs(dur - expect["seconds"]) < 0.1 or (fmt == "social" and abs(dur - 10) < 0.1))
+            good = (w, h) == expect["size"] and (abs(dur - expect["seconds"]) < 0.1 or (fmt == "social" and min(abs(dur - 10), abs(dur - 16)) < 0.1))
             mp4_ok = mp4_ok and good
             if not good:
                 mp4_detail.append(f"{Path(r['file']).name}: {int(w)}×{int(h)}, {dur:.1f} c (ждём {fmt})")

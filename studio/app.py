@@ -20,6 +20,7 @@ STATE = dict(busy=False, message="Готов к работе", error=False, vide
 sys.path.insert(0, str(ROOT / "scripts"))
 import social
 import channels
+import reels
 CHANNEL_LOCK = threading.Lock()
 
 FORMATS = {"social", "phone", "vertical", "map"}
@@ -51,7 +52,7 @@ def history():
 
 
 def style(data):
-    result = {}
+    result = {"music": data.get("music", True) is True}
     for key,limit in [('dotLimit',100),('dotSize',12)]:
         value=data.get(key,65 if key=='dotLimit' else 5)
         if type(value)!=int or not (0 if key=='dotLimit' else 1)<=value<=limit:
@@ -170,6 +171,11 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         if not self.valid():
             return self.send_error(403)
+        if self.path == "/city-pulse.mp3":
+            path = ROOT/"remotion/public/city-pulse.mp3"
+            if not path.exists():
+                return self.send_error(404)
+            return self.reply(path.read_bytes(), "audio/mpeg")
         if self.path == "/":
             page = (ROOT / "studio/index.html").read_text(encoding="utf8")
             return self.reply(page.replace("__TOKEN__", TOKEN).encode(), "text/html; charset=utf-8")
@@ -196,6 +202,15 @@ class Handler(BaseHTTPRequestHandler):
             data = json.loads(self.rfile.read(n))
             if not isinstance(data, dict):
                 raise ValueError
+            if self.path == "/reels":
+                try:
+                    with CHANNEL_LOCK:
+                        result = reels.publish(data,self.server.items)
+                    return self.reply(result)
+                except reels.PublishError as exc:
+                    return self.reply(str(exc),code=400)
+                except Exception:
+                    return self.reply("Проверьте доступ Instagram Login, разрешения на публикацию и поддержку загрузки файла.",code=400)
             if self.path == "/channels":
                 try:
                     with CHANNEL_LOCK:
