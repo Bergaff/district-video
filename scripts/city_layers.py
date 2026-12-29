@@ -10,7 +10,7 @@ from social import places, ROOT, read
 MADRID = {349469,349470,349485,354080,354223,354377,354389,354410,354522,355666,355676,
           356760,356761,356771,356775,356879,356962,356983,356984,356998,1675818}
 GROUPS = {
-    'Nightlife':{'bar','nightclub','pub','biergarten'},
+    'Dining':{'cafe','restaurant','fast_food','food_court','ice_cream'},
     'Education':{'school','kindergarten','university','college','library','language_school'},
     'Healthcare':{'hospital','pharmacy','clinic','doctors','dentist'},
     'Groceries':{'supermarket','convenience','greengrocer','bakery','butcher'},
@@ -63,7 +63,7 @@ def layers(src, city):
                 if (t.get('amenity') or t.get('shop') or t.get('leisure')) in types:
                     pts.append([round(x,6),round(y,6)])
             random.Random(key+title).shuffle(pts)
-            group.append(dict(title=title,count=len(pts),points=pts[:100]))
+            group.append(dict(title=title,count=len(pts),points=pts))
         result[key]=group
     return result
 

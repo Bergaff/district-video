@@ -40,11 +40,11 @@ class ChannelTests(unittest.TestCase):
             group = [i for i in items.values() if i["city"]==city]
             assert len(group)==n
             for item in group:
-                data = social.make_props(item,{"dotLimit":0,"dotSize":9})
+                data = social.make_props(item,{"dotPercent":0,"dotSize":9})
                 slides = data["slides"]
                 assert len(slides)==5
                 assert data["average"]==round(sum(row["score"] for row in slides)/5)
-                assert all(len(s["points"])==min(100,s["count"]) for s in slides)
+                assert all(len(s["points"])==s["count"] for s in slides)
                 assert social.make_props(item,{})["slides"]==slides
 
     def test_queue_continues_after_failure(self):

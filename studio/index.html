@@ -58,10 +58,10 @@ textarea{width:100%;margin:6px 0 14px;padding:12px;border:1px solid #d8dfe8;bord
 <label><input type="checkbox" id="music" checked style="width:auto"> Добавить музыку в видео</label>
 <label>Саундтрек<select id="track"></select></label>
 <audio id="player" controls preload="none" style="width:100%"></audio>
-<small>В режиме «Авто» у каждого района свой выбор. В серии треки идут по очереди. Если выбрать трек вручную, он прозвучит во всей серии.</small>
+<small>В режиме «Авто» у каждого района свой выбор. Музыка для серии выбирается отдельно ниже.</small>
 <div class="filters"><label>Палитра<select id="theme"><option value="">Авто по району</option><option value="navy">Индиго</option><option value="plum">Слива</option><option value="forest">Хвоя</option><option value="ember">Гранат</option></select></label>
 <label>Узор<select id="pattern"><option value="">Авто по району</option><option value="dots">Точки</option><option value="grid">Сетка</option><option value="diagonal">Диагонали</option><option value="rings">Кольца</option></select></label></div>
-<label>Точек на категорию до <output id="quantity">65</output><input type="range" min="0" max="100" value="65" id="dotLimit"></label>
+<label>Доля точек категории <output id="quantity">65%</output><input type="range" min="0" max="100" value="65" id="dotPercent"></label>
 <label>Радиус точек <output id="radius">5</output> px<input type="range" min="1" max="12" value="5" id="dotSize"></label>
 <label>Предпросмотр категории<select id="slide"></select></label>
 <small id="mean"></small></div></div>
@@ -87,7 +87,14 @@ textarea{width:100%;margin:6px 0 14px;padding:12px;border:1px solid #d8dfe8;bord
 <small id="info"></small><small><a style="color:inherit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© Источник карты</a></small></div>
 </section>
 <section><details><summary>Создать серию Reels / Shorts</summary>
-<p>Выбор из текущего списка. Уже созданные и опубликованные исключены. Для всей серии используются текущие настройки точек и фона.</p>
+<p>Серия использует выбранные выше город, фон и настройки точек. Созданные и опубликованные районы исключены.</p>
+<div class="filters">
+<label>Уровень<select id="seriesLevel"></select></label>
+<label id="seriesBox">Внутри округа<select id="seriesParent"></select></label>
+<label>Количество видео<input type="number" id="seriesCount" min="0" step="1" value="0"></label>
+<label>Музыка серии<select id="seriesMusic"><option value="shuffle">Случайно · по 10 без повторов</option><option value="same">Как в настройках ролика</option><option value="off">Без музыки</option></select></label>
+</div>
+<p id="seriesStatus" aria-live="polite"></p>
 <button id="pick">Выбрать все новые</button><button id="clear">Очистить</button>
 <div id="batchList"></div><button id="batch">Создать выбранные</button></details></section>
 <section><div id="line" role="status">Загрузка…</div><progress hidden></progress><details><summary>Журнал рендера</summary><pre></pre></details></section>
@@ -146,6 +153,10 @@ function levels(){
  const parents=group.filter(x=>x.level==='Округ')
  parentId.replaceChildren(new Option('Все округа',''),...parents.map(x=>new Option(x.name,x.id)))
  kind.value=''
+ $('#seriesLevel').replaceChildren(...Array.from(level.options,o=>o.cloneNode(true)))
+ $('#seriesLevel').value=level.value
+ $('#seriesParent').replaceChildren(...Array.from(parentId.options,o=>o.cloneNode(true)))
+ $('#seriesCount').value=0
  resetChoice()
 }
 function resetChoice(){
@@ -182,23 +193,24 @@ function previewTrack(){
  select.parentElement.hidden=player.hidden
 }
 $('#track').onchange=$('#music').onchange=previewTrack
-function styleSettings(){return {track:$('#track').value,music:$('#music').checked,theme:$('#theme').value,pattern:$('#pattern').value,dotLimit:+$('#dotLimit').value,dotSize:+$('#dotSize').value}}
+function styleSettings(){return {track:$('#track').value,music:$('#music').checked,theme:$('#theme').value,pattern:$('#pattern').value,dotPercent:+$('#dotPercent').value,dotSize:+$('#dotSize').value}}
 function draw(){
  const v=styleSettings(),g=$('#dots'),slide=slides[$('#slide').selectedIndex]
- $('#quantity').value=v.dotLimit;$('#radius').value=v.dotSize
+ const visible=slide?Math.round(slide.points.length*v.dotPercent/100):0
+ $('#quantity').value=v.dotPercent+'%'+(slide?' · '+visible+' из '+slide.points.length:'');$('#radius').value=v.dotSize
  g.replaceChildren()
  const base={navy:'#091731',plum:'#291335',forest:'#072a28',ember:'#371621'}
  const bg={dots:'radial-gradient(#ffffff25 1px,transparent 1.5px)',grid:'linear-gradient(#ffffff12 1px,transparent 1px),linear-gradient(90deg,#ffffff12 1px,transparent 1px)',diagonal:'linear-gradient(45deg,transparent 45%,#ffffff18 50%,transparent 55%)',rings:'radial-gradient(transparent 3px,#ffffff20 4px,transparent 5px)'}
  $('.poster').style.background=(bg[v.pattern||$('#pattern').dataset.auto]||bg.dots)+' , '+(base[v.theme||$('#theme').dataset.auto]||base.navy)
  $('.poster').style.backgroundSize='18px 18px'
  if(!project||!slide||format.value!=='social')return
- for(const pt of slide.points.slice(0,v.dotLimit)){
+ for(const pt of slide.points.slice(0,visible)){
   const [x,y]=project(pt),c=document.createElementNS('http://www.w3.org/2000/svg','circle')
   for(const [k,val] of Object.entries({cx:x,cy:y,r:v.dotSize*.38,fill:'#fff'}))c.setAttribute(k,val)
   g.append(c)
  }
 }
-for(const id of ['theme','pattern','dotLimit','dotSize','slide'])$('#'+id).oninput=draw
+for(const id of ['theme','pattern','dotPercent','dotSize','slide'])$('#'+id).oninput=draw
 const fieldNames=['profile','reviews','summary','load','source']
 function options(el,arr){el.replaceChildren(...Array.from(new Set(arr)).map(a=>new Option(a,a)))}
 function cities(){
@@ -242,7 +254,7 @@ async function loadDetails(x){
  $('#track').value=d.track||''
  previewTrack()
  slides=d.slides
- for(const [id,value] of Object.entries({dotLimit:65,dotSize:5,theme:'',pattern:''}))$('#'+id).value=d[id]??value
+ for(const [id,value] of Object.entries({dotPercent:65,dotSize:5,theme:'',pattern:''}))$('#'+id).value=d[id]??value
  $('#theme').dataset.auto=d.autoTheme;$('#pattern').dataset.auto=d.autoPattern
  $('#slide').replaceChildren(...slides.map(r=>new Option(r.title+' · '+r.score+'/100 · объектов '+r.count,r.title)))
  $('#mean').textContent=slides.length?'Среднее по пяти категориям · '+d.average+'/100. Оценка по плотности, число точек на неё не влияет.':'Нет полной выборки координат. Оценки по категориям скрыты.'
@@ -282,11 +294,7 @@ function filter(){
  $('#count').textContent='Выбор · найдено '+found.length+' из '+localItems().filter(x=>x.level===level.value).length
  $('#zones').textContent=country.value+' / '+city.value+' / '+level.value+(city.value==='Берлин'?'　Округ крупнее района. В 12 округах 97 районов.':'')
  $('#query').placeholder=localItems().find(x=>x.level===level.value&&($('#parentBox').hidden||!parentId.value||x.parent===parentId.value))?.name||'Введите название'
- $('#batchList').replaceChildren()
- for(const x of found.filter(i=>!records[i.id])){
-  const label=document.createElement('label'),box=document.createElement('input')
-  box.type='checkbox';box.value=x.id;label.append(box,x.name);$('#batchList').append(label)
- }
+ refreshSeries()
  preview()
 }
 function preview(){
@@ -361,7 +369,7 @@ labels.forEach((name,i)=>{
  const n=document.createElement('input');n.id='n'+i;n.type='number';n.min=0;n.max=99999;l.append(n);$('#numbers').append(l)
 })
 }
-for(const id of ['music','track','theme','pattern','dotSize','dotLimit'])$('#'+id).addEventListener('input',()=>{dirty=true})
+for(const id of ['music','track','theme','pattern','dotSize','dotPercent'])$('#'+id).addEventListener('input',()=>{dirty=true})
 $('#edit').oninput=()=>{dirty=true;$('#note').textContent='Есть несохранённые изменения'}
 for(const element of [country,city,district,scope,level,parentId,kind,$('#query')]){
  element.addEventListener('focus',()=>{element.dataset.before=element.value})
@@ -555,15 +563,49 @@ level.onchange=scope.onchange=parentId.onchange=kind.onchange=resetChoice
 $('#query').oninput=filter
 window.onbeforeunload=e=>{if(dirty){e.preventDefault();e.returnValue=''}}
 district.onchange=format.onchange=preview
-$('#pick').onclick=()=>document.querySelectorAll('#batchList input').forEach(n=>n.checked=true)
-$('#clear').onclick=()=>document.querySelectorAll('#batchList input').forEach(n=>n.checked=false)
+function seriesStatus(){
+ const n=checked('batchList').length,available=$('#batchList').childElementCount
+ $('#seriesCount').max=available
+ $('#seriesCount').value=n
+ $('#seriesStatus').textContent=city.value+' · выбрано '+n+' из '+available+' новых'
+ $('#batch').textContent='Создать выбранные ('+n+')'
+}
+function selectCount(n){
+ const boxes=document.querySelectorAll('#batchList input')
+ boxes.forEach((box,i)=>box.checked=i<Math.max(0,Math.floor(n)))
+ seriesStatus()
+}
+function refreshSeries(reset=false){
+ const selected=new Set(checked('batchList'))
+ const lv=$('#seriesLevel').value
+ const nested=lv==='Район' && localItems().some(x=>x.parent)
+ $('#seriesBox').hidden=!nested
+ const parent=nested?$('#seriesParent').value:''
+ const rows=localItems().filter(x=>x.level===lv&&(!parent||x.parent===parent)&&!records[x.id])
+ $('#batchList').replaceChildren(...rows.map(x=>{
+  const label=tick(x.name,x.id)
+  label.firstChild.checked=!reset&&selected.has(x.id)
+  return label
+ }))
+ seriesStatus()
+}
+$('#seriesLevel').onchange=$('#seriesParent').onchange=()=>refreshSeries(true)
+$('#seriesCount').oninput=e=>{if(e.target.value!=='')selectCount(+e.target.value)}
+$('#seriesCount').onchange=e=>selectCount(+e.target.value)
+$('#batchList').onchange=seriesStatus
+$('#pick').onclick=()=>selectCount(Infinity)
+$('#clear').onclick=()=>selectCount(0)
 $('#batch').onclick=async()=>{
  const batch=Array.from(document.querySelectorAll('#batchList input:checked'),n=>n.value)
  if(!batch.length)return alert('Выберите новые районы в списке')
- if(!loaded||busy||!confirm('Создать видео по очереди: '+batch.length+'?'))return
+ if((district.value&&!loaded)||busy||!confirm('Создать видео по очереди: '+batch.length+'?'))return
  try{
  if(batch.includes(district.value))await save()
- await api('render',{id:batch[0],format:'social',batch,...styleSettings()})
+ const config=styleSettings(),mode=$('#seriesMusic').value
+ if(mode==='shuffle'){config.track='';config.music=true}
+ if(mode==='off')config.music=false
+ if(mode==='same'&&!config.track)config.track=$('#track').dataset.auto||'city-pulse'
+ await api('render',{id:batch[0],format:'social',batch,...config})
  busy=true;await status()
  }catch(e){alert(e.message)}
 }

@@ -5,6 +5,7 @@ import json
 import os
 from pathlib import Path
 import secrets
+import random
 import shutil
 import subprocess
 import sys
@@ -54,9 +55,9 @@ def history():
 
 def style(data):
     result = {"music": data.get("music", True) is True}
-    for key,limit in [('dotLimit',100),('dotSize',12)]:
-        value=data.get(key,65 if key=='dotLimit' else 5)
-        if type(value)!=int or not (0 if key=='dotLimit' else 1)<=value<=limit:
+    for key,limit in [('dotPercent',100),('dotSize',12)]:
+        value=data.get(key,65 if key=='dotPercent' else 5)
+        if type(value)!=int or not (0 if key=='dotPercent' else 1)<=value<=limit:
             raise ValueError
         result[key]=value
     for key,options in [('track',social.TRACKS),('theme',social.THEMES),('pattern',social.PATTERNS)]:
@@ -127,7 +128,20 @@ def render(key, fmt):
     return name
 
 
+def shuffled_tracks():
+    rng = random.SystemRandom()
+    last = None
+    while True:
+        cycle = list(social.TRACKS)
+        rng.shuffle(cycle)
+        if len(cycle)>1 and cycle[0]==last:
+            cycle[0],cycle[1]=cycle[1],cycle[0]
+        yield from cycle
+        last = cycle[-1]
+
+
 def batch(keys, fmt, items, options):
+    playlist = shuffled_tracks()
     failed=[]
     name=None
     for n,key in enumerate(keys,1):
@@ -138,7 +152,7 @@ def batch(keys, fmt, items, options):
                 saved=social.details(key)
                 saved.update(options)
                 if options.get("music") and not options.get("track"):
-                    saved["track"]=social.auto_track(keys[0],n-1)
+                    saved["track"]=next(playlist)
                 social.save(social.LOCAL/(key+'.json'),saved)
             name=render(key,fmt)
         except Exception as exc:
@@ -250,7 +264,10 @@ class Handler(BaseHTTPRequestHandler):
             key = data["id"]
             item = self.server.items[key]
             if self.path == "/details":
-                p = social.make_props(item, {})
+                try:
+                    p = social.make_props(item, {})
+                except ValueError as exc:
+                    return self.reply(str(exc),code=400)
                 return self.reply(dict(social.details(key), autoTrack=social.auto_track(key), slides=p["slides"], autoTheme=p["theme"], autoPattern=p["pattern"], average=p["average"]))
             if self.path == "/counts":
                 try:

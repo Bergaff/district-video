@@ -16,9 +16,18 @@ class MusicTests(unittest.TestCase):
             app.batch(keys,'social',{key:{'name':key} for key in keys},app.style({}))
             tracks=[call.args[1]['track'] for call in save.call_args_list]
             self.assertEqual(set(tracks[:-1]),set(social.TRACKS))
-            self.assertEqual(tracks[0],tracks[-1])
+            self.assertNotEqual(tracks[-2],tracks[-1])
             for track in tracks:
                 self.assertTrue((social.ROOT/'remotion/public'/f'{track}.mp3').is_file())
+
+    def test_shuffle_boundaries(self):
+        playlist=app.shuffled_tracks()
+        previous=None
+        for _ in range(10):
+            cycle=[next(playlist) for _ in social.TRACKS]
+            self.assertEqual(set(cycle),set(social.TRACKS))
+            self.assertNotEqual(cycle[0],previous)
+            previous=cycle[-1]
 
     def test_audio_identity(self):
         item=social.places()['rel_16347']

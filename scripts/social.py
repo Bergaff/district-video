@@ -144,6 +144,11 @@ TRACKS = {
     'night-tram': 'Night Tram · электро-хаус',
     'cafe-loop': 'Café Loop · джаз-хоп',
     'sunny-plaza': 'Sunny Plaza · латинский фанк',
+    'park-walk': 'Park Walk · инди-поп',
+    'metro-dash': 'Metro Dash · драм-н-бейс',
+    'old-town': 'Old Town · вальс',
+    'coastline': 'Coastline · афро-хаус',
+    'blue-hour': 'Blue Hour · синтвейв',
     'river-lights': 'River Lights · UK garage',
 }
 
@@ -159,6 +164,8 @@ PATTERNS = ["dots","grid","diagonal","rings"]
 
 def layers(item):
     rows = read(ROOT / "data/layers" / (item.get("id","")+".json"), [])
+    if rows and (rows[0]["title"]!="Dining" or any(len(r["points"])!=r["count"] for r in rows)):
+        raise ValueError("Обновите data/layers из архива студии")
     # Density index: 50 at the category benchmark. It is not a review rating.
     for row, benchmark in zip(rows,[3,4,5,6,5]):
         density = row["count"] / max(.1,item["areaKm2"])
@@ -186,16 +193,16 @@ def make_props(item, data):
     track = data.get("track") or auto_track(item.get("id",""))
     if track not in TRACKS:
         raise ValueError("Неизвестная дорожка")
-    # Keep existing silent and City Pulse render hashes compatible.
+    # Omit the default track and ignore track choice in silent renders.
     audio = {"track":track} if data.get("music",True) and track!="city-pulse" else {}
     return dict(district=item, profile=profile, **review, **audio,
-                slides=slides, dotLimit=data.get('dotLimit',65), dotSize=data.get('dotSize',5),
+                slides=slides, dotPercent=data.get('dotPercent',65), dotSize=data.get('dotSize',5),
                 theme=data.get('theme') or THEMES[seed%4], pattern=data.get('pattern') or PATTERNS[seed//4%4],
                 average=round(sum(x['score'] for x in slides)/len(slides)) if slides else None,
                 profileName=title, index=item.get("scores",{}).get("Индекс"),
                 cards=[[k, values[k]] for k in labels if k in values][:4],
                 transport="  ·  ".join(f"{EN_TRANSIT[k]} {values[k]}" for k in TRANSIT if k in values),
-                load=data.get("load", ""), music=data.get("music",True), templateVersion=5, language="en")
+                load=data.get("load", ""), music=data.get("music",True), templateVersion=6, language="en")
 
 
 def produce(key):
@@ -240,8 +247,6 @@ def produce(key):
         best = max(props["slides"],key=lambda x:x["score"])
         caption += f'\n\n{best["title"]} leads here with {best["count"]} mapped places. Five-category average: {props["average"]}/100.'
         caption += "\nScores reflect mapped places per km², not user ratings."
-    if props["index"] is not None:
-        caption += f'\nInfrastructure: {props["index"]}/100 · {item["snapshot"]}.'
     if data.get("source"):
         caption += "\nSource: " + data["source"]
     caption += (f'\n\nWhich district should we explore next? Tell us in the comments!\ncityportrait.app'

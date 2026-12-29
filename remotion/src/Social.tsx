@@ -13,7 +13,7 @@ type Props = {
   track?: string;
   slides?: {title:string;count:number;score:number;points:[number,number][]}[];
   average?:number;
-  dotLimit?:number;
+  dotPercent?:number;
   dotSize?:number;
   theme?:string;
   pattern?:string;
@@ -28,7 +28,7 @@ type Props = {
   reviewCount?: number;
 };
 
-export const Social: React.FC<Props> = ({district: d,music=true,track="city-pulse",slides=[],average,dotLimit=65,dotSize=5,theme="navy",pattern="dots",profileName, index, cards=[], transport, load, rating, ratingCount, summary, reviewCount}) => {
+export const Social: React.FC<Props> = ({district: d,music=true,track="city-pulse",slides=[],average,dotPercent=65,dotSize=5,theme="navy",pattern="dots",cards=[], transport, load, rating, ratingCount, summary, reviewCount}) => {
   const f = useCurrentFrame();
   const [handle] = useState(() => delayRender('Fonts'));
   useEffect(() => {waitForFonts().then(() => continueRender(handle));}, [handle]);
@@ -46,6 +46,7 @@ export const Social: React.FC<Props> = ({district: d,music=true,track="city-puls
   const totalStart = 75 + 5 * step;
   const active=Math.floor((f-75)/step);
   const slide=slides[active];
+  const visible = slide ? Math.round(slide.points.length*dotPercent/100) : 0;
   const last=f>=totalStart && slides.length===5;
   const opacity=appear(slides.length ? totalStart : 80);
 
@@ -63,16 +64,12 @@ export const Social: React.FC<Props> = ({district: d,music=true,track="city-puls
             <circle cx="430" cy="260" r={25+5*Math.sin(f/8)} fill={lime}/>}
           {path && slide && projector && <g>
             <defs><clipPath id="district"><path d={path} clipRule="evenodd"/></clipPath></defs>
-            <g clipPath="url(#district)">{slide.points.slice(0,dotLimit).map((pt,i)=>{
+            <g clipPath="url(#district)">{slide.points.slice(0,visible).map((pt,i)=>{
               const [x,y]=projector.project(pt);
-              return <circle key={i} cx={x} cy={y} r={dotSize*appear(75+active*step+i*.13,7)} fill={lime} stroke={base} strokeWidth={1}/>;
+              return <circle key={i} cx={x} cy={y} r={dotSize*appear(75+active*step+i*13/Math.max(1,visible),7)} fill={lime} stroke={base} strokeWidth={1}/>;
             })}</g>
           </g>}
         </svg>
-      </div>
-      <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',height:78,opacity:appear(76)}}>
-        <span style={{...small,color:palette.sky,fontSize:34}}>{english(profileName)}</span>
-        {typeof index === 'number' && <span style={{...small}}>Infrastructure　<b style={{fontSize:43,color:lime}}>{index}</b> / 100</span>}
       </div>
       {slides.length>0 && !last && <div style={{position:'relative',height:150,overflow:'hidden'}}>
         {slides.map((row,i)=>{
