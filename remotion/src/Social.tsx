@@ -9,6 +9,7 @@ import type {DistrictProps} from './lib/types';
 
 type Props = {
   district: DistrictProps['district'] & {city?: string; parentName?: string; level?: string; rings?: DistrictProps['district']['polygon'][]};
+  language?: 'de'|'en';
   music?: boolean;
   track?: string;
   slides?: {title:string;count:number;score:number;points:[number,number][]}[];
@@ -28,7 +29,12 @@ type Props = {
   reviewCount?: number;
 };
 
-export const Social: React.FC<Props> = ({district: d,music=true,track="city-pulse",slides=[],average,dotPercent=65,dotSize=5,theme="navy",pattern="dots",cards=[], transport, load, rating, ratingCount, summary, reviewCount}) => {
+export const Social: React.FC<Props> = ({district: d,language="en",music=true,track="city-pulse",slides=[],average,dotPercent=65,dotSize=5,theme="navy",pattern="dots",cards=[], transport, load, rating, ratingCount, summary, reviewCount}) => {
+  const de = language==='de';
+  const city = de && d.city==='Вена' ? 'Wien' : de && d.city==='Москва' ? 'Moskau' : english(d.city || 'Moscow');
+  const area = d.level==='Округ' ? 'Bezirk' : 'Stadtteil';
+  const level = de ? (d.city==='Берлин' && d.level==='Район' ? 'Ortsteil' : d.city==='Вена' ? 'Bezirk' : area) : (d.city==='Париж' ? 'District' : english(d.level || 'District'));
+  const decimal = (n:number) => de ? n.toFixed(1).replace('.',',') : n.toFixed(1);
   const f = useCurrentFrame();
   const [handle] = useState(() => delayRender('Fonts'));
   useEffect(() => {waitForFonts().then(() => continueRender(handle));}, [handle]);
@@ -55,7 +61,7 @@ export const Social: React.FC<Props> = ({district: d,music=true,track="city-puls
     {music && <Audio src={staticFile(track+".mp3")} volume={0.82}/>}
     <AbsoluteFill style={{backgroundImage:texture,backgroundSize:'48px 48px',backgroundPosition:(f*.05)+'px 0'}}/>
     <div style={{position:'absolute',top:172,left:78,width:860,opacity:1-end}}>
-      <div style={{...small,letterSpacing:2,textTransform:'uppercase',color:lime}}>{english(d.city || 'Moscow')} · {d.city==='Париж' ? 'District' : english(d.level || 'District')} · {d.areaKm2 ? d.areaKm2.toFixed(1)+' km²' : 'On the map'}</div>
+      <div style={{...small,letterSpacing:2,textTransform:'uppercase',color:lime}}>{city} · {level} · {d.areaKm2 ? decimal(d.areaKm2)+' km²' : de ? 'Auf der Karte' : 'On the map'}</div>
       <div style={{fontFamily:fontStack.display,fontSize:Math.min(86,1000/english(d.name).length),lineHeight:1.15,marginTop:20}}>{english(d.name)}</div>
       <div style={{height:450,marginTop:12,transform:'scale('+(0.82+0.18*appear(0,32))+')'}}>
         <svg width={860} height={450} viewBox="0 0 860 520">
@@ -76,14 +82,14 @@ export const Social: React.FC<Props> = ({district: d,music=true,track="city-puls
           const start=75+i*step;
           return <div key={row.title} style={{...card,position:'absolute',inset:0,transform:'translateX('+100*(appear(start,9)+appear(start+step,9)-1)+'%)'}}>
             <div style={{display:'flex',justifyContent:'space-between',fontSize:43}}>{row.title}<span style={{color:lime}}>{row.score} / 100</span></div>
-            <div style={{...small,marginTop:8}}>{row.count} mapped places · Density score</div>
+            <div style={{...small,marginTop:8}}>{de ? row.count+' Orte · '+decimal(row.count/Math.max(.1,d.areaKm2||0))+' pro km²' : row.count+' mapped places · Density score'}</div>
           </div>
         })}
       </div>}
       {last && <div style={{textAlign:'center',opacity,transform:'scale('+(0.88+opacity*.12)+')'}}>
-        <div style={{fontFamily:fontStack.display,fontSize:86,letterSpacing:3,marginTop:22}}>TOTAL SCORE</div>
+        <div style={{fontFamily:fontStack.display,fontSize:de?69:86,letterSpacing:de?1:3,marginTop:22}}>{de?'GESAMTWERTUNG':'TOTAL SCORE'}</div>
         <div style={{fontFamily:fontStack.display,fontSize:180,lineHeight:1.04,color:lime}}>{average}<span style={{fontSize:66,color:palette.ink}}> / 100</span></div>
-        <div style={small}>Average across 5 categories</div>
+        <div style={small}>{de?'Durchschnitt aus 5 Kategorien':'Average across 5 categories'}</div>
       </div>}
       {(!slides.length||last)&&<div style={{display:'grid',gridTemplateColumns:'repeat(2,1fr)',gap:14,marginTop:16,opacity}}>
         {cards.map(([label,value],i)=><div key={label} style={{...card,display:'flex',justifyContent:'space-between',alignItems:'center',opacity:appear(52+i*5),transform:'translateY('+20*(1-appear(52+i*5))+'px)'}}>
@@ -91,20 +97,20 @@ export const Social: React.FC<Props> = ({district: d,music=true,track="city-puls
         </div>)}
       </div>}
       {!last && (transport || load) && <div style={{...card,marginTop:16,opacity:appear(90),fontSize:34,color:palette.sky}}>
-        {transport}{load && <div style={{fontSize:31,color:palette.ink}}>Transit load · {load}</div>}
+        {transport}{load && <div style={{fontSize:31,color:palette.ink}}>{de?'Auslastung':'Transit load'} · {load}</div>}
       </div>}
       {(!last || !slides.length) && (summary || rating) && <div style={{marginTop:26,opacity:appear(100)}}>
         <div style={{...small,display:'flex',alignItems:'center',gap:20}}>
-          {rating && <span style={{color:palette.gold,fontSize:40}}>★ {rating.toFixed(1)} / 5</span>}
-          {rating ? 'Ratings: '+ratingCount : ''}　Reviews: {reviewCount}
+          {rating && <span style={{color:palette.gold,fontSize:40}}>★ {decimal(rating)} / 5</span>}
+          {rating ? (de?'Bewertungen: ':'Ratings: ')+ratingCount : ''}　{de?'Rezensionen':'Reviews'}: {reviewCount}
         </div>
         <div style={{fontSize:37,lineHeight:1.2,marginTop:10,overflowWrap:'anywhere'}}>{summary}</div>
       </div>}
     </div>
     <div style={{position:'absolute',left:85,top:555,width:840,opacity:end,transform:'translateY('+30*(1-end)+'px)'}}>
-      <div style={{...small,color:lime,letterSpacing:4}}>{english(d.city || 'Moscow').toUpperCase()}</div>
-      <div style={{fontFamily:fontStack.display,fontSize:78,lineHeight:1.16,marginTop:35}}>Which district<br/>should we<br/>explore next?</div>
-      <div style={{fontSize:54,color:lime,marginTop:45}}>Tell us in the comments!</div>
+      <div style={{...small,color:lime,letterSpacing:4}}>{city.toUpperCase()}</div>
+      <div style={{fontFamily:fontStack.display,fontSize:de?65:78,lineHeight:1.16,marginTop:35}}>{de ? <>Welchen {area}<br/>sollen wir als<br/>Nächstes zeigen?</> : <>Which district<br/>should we<br/>explore next?</>}</div>
+      <div style={{fontSize:de?43:54,color:lime,marginTop:45}}>{de?'Schreib es in die Kommentare!':'Tell us in the comments!'}</div>
       <div style={{marginTop:62,borderTop:'2px solid #47546b',paddingTop:30,fontFamily:fontStack.display,fontSize:44}}>cityportrait.app</div>
     </div>
   </AbsoluteFill>;

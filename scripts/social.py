@@ -20,11 +20,11 @@ RESIDENTIAL = {"Парки": 'leisure=park', "Аптеки": 'amenity=pharmacy',
                "Продукты": 'shop~"^(supermarket|convenience)$"'}
 TRANSIT = {"Остановки": 'public_transport=platform', "Станции": 'railway=station'}
 TOPICS = {
-    "транспорт": "метро|транспорт|автобус|трамва|останов|поезд|tram|bus|subway|metro|bahn",
+    "транспорт": "метро|транспорт|автобус|трамва|останов|поезд|tram|bus|subway|metro|bahn|öpnv|haltestell",
     "зелень": r"парк(?!овк)|сквер|деревь|зелен|зелён|\bparks?\b|green|grün",
     "шум": "шум|громк|nois|laut|lärm",
     "тишина": "тих|тишин|спокой|quiet|ruhig",
-    "магазины": "магазин|маркет|shop|einkauf",
+    "магазины": "магазин|маркет|shop|einkauf|geschäfte|läden",
     "кафе и рестораны": "кафе|ресторан|кофе|café|cafe|restaurant",
     "пробки": "пробк|затор|traffic|stau",
     "парковка": "парковк|паркинг|parking|parkplatz",
@@ -88,7 +88,45 @@ def english_summary(text):
     return text
 
 
-def summarize(raw):
+DE_TOPICS = {
+    "транспорт":"ÖPNV", "зелень":"Grünflächen", "шум":"Lärm", "тишина":"Ruhe",
+    "магазины":"Einkaufsmöglichkeiten", "кафе и рестораны":"Cafés und Restaurants",
+    "пробки":"Staus", "парковка":"Parkplätze", "жильё":"Wohnen", "безопасность":"Sicherheit",
+}
+DE_LABELS = {
+    "Dining":"Gastronomie","Education":"Bildung","Healthcare":"Gesundheit",
+    "Groceries":"Lebensmittel","Sports":"Sport",
+    "Бары":"Bars","Кафе":"Cafés","Рестораны":"Restaurants","Бутики":"Boutiquen",
+    "Музеи":"Museen","Отели":"Hotels","Парки":"Parks","Аптеки":"Apotheken",
+    "Продукты":"Lebensmittel","Школы":"Schulen","Зелень, %":"Grünfläche (%)",
+    "Площадки":"Spielplätze","Спорт":"Sport","Промзоны, %":"Industrie (%)",
+    "Склады":"Lager","Производства":"Fabriken","Сервисы":"Werkstätten",
+    "Офисы":"Büros","Банки":"Banken","Памятники":"Denkmäler","Галереи":"Galerien",
+    "Театры":"Theater","Вузы":"Hochschulen","Библиотеки":"Bibliotheken",
+    "Детсады":"Kitas","Вода, %":"Wasser (%)","Магазины":"Geschäfte",
+    "Торговые центры":"Einkaufszentren","Клубы":"Clubs","Остановки":"Haltestellen","Станции":"Bahnhöfe",
+}
+DE_CITIES = {"Берлин":"Berlin","Вена":"Wien","Москва":"Moskau","Париж":"Paris","Мадрид":"Madrid"}
+
+
+def default_language(item):
+    return "de" if item.get("country")=="Германия" else "en"
+
+
+def switch_language(data, language):
+    if language not in ("de","en"):
+        raise ValueError("Неизвестный язык")
+    old=data.get("language","en")
+    if old!=language:
+        texts=data.setdefault("texts",{})
+        texts[old]={k:data.get(k,"") for k in ("summary","load","source")}
+        for key in ("summary","load","source"):
+            data[key]=texts.get(language,{}).get(key,"")
+    data["language"]=language
+    return data
+
+
+def summarize(raw, language="en"):
     ratings, topics, lines = [], Counter(), []
     for line in raw.splitlines():
         if not line.strip():
@@ -103,7 +141,8 @@ def summarize(raw):
                 topics[label] += 1
     summary = ""
     if topics:
-        summary = "Common themes — " + ", ".join(EN_TOPICS[k] for k, _ in topics.most_common(3))
+        prefix, words = ("Häufige Themen – ",DE_TOPICS) if language=="de" else ("Common themes — ",EN_TOPICS)
+        summary = prefix + ", ".join(words[k] for k, _ in topics.most_common(3))
 
     return dict(reviewCount=len(lines), summary=summary, ratingCount=len(ratings),
                 rating=round(sum(ratings)/len(ratings), 1) if ratings else None)
@@ -180,15 +219,21 @@ def make_props(item, data):
     title, labels = portrait.PROFILES[profile]
     if not item.get("tags") and data.get("profile", "auto") == "auto":
         title = ""
-    review = summarize(data.get("reviews", ""))
+    language=data.get("language",default_language(item))
+    de=language=="de"
+    transit=DE_LABELS if de else EN_TRANSIT
+    review = summarize(data.get("reviews", ""), language)
     if data.get("summary"):
         review["summary"] = english_summary(data["summary"])
     if re.search("[А-Яа-яЁё]", review["summary"] + data.get("load","")):
-        raise ValueError("Введите сводку и загруженность на английском или пересоберите сводку.")
+        raise ValueError("Введите сводку и загруженность на языке видео или пересоберите сводку.")
     if review["reviewCount"] and not review["summary"]:
         raise ValueError("Введите сводку вручную — темы не распознаны")
     values = data.get("counts", {})
     slides = layers(item)
+    if de:
+        for slide in slides:
+            slide["title"]=DE_LABELS[slide["title"]]
     seed = int(hashlib.sha256(item.get('id','').encode()).hexdigest()[:8],16)
     track = data.get("track") or auto_track(item.get("id",""))
     if track not in TRACKS:
@@ -200,14 +245,15 @@ def make_props(item, data):
                 theme=data.get('theme') or THEMES[seed%4], pattern=data.get('pattern') or PATTERNS[seed//4%4],
                 average=round(sum(x['score'] for x in slides)/len(slides)) if slides else None,
                 profileName=title, index=item.get("scores",{}).get("Индекс"),
-                cards=[[k, values[k]] for k in labels if k in values][:4],
-                transport="  ·  ".join(f"{EN_TRANSIT[k]} {values[k]}" for k in TRANSIT if k in values),
-                load=data.get("load", ""), music=data.get("music",True), templateVersion=6, language="en")
+                cards=[[DE_LABELS[k] if de else k, values[k]] for k in labels if k in values][:4],
+                transport="  ·  ".join(f"{transit[k]} {values[k]}" for k in TRANSIT if k in values),
+                load=data.get("load", ""), music=data.get("music",True), templateVersion=6, language=language)
 
 
 def produce(key):
     item = places()[key]
     data = details(key)
+    switch_language(data,data.get("language",default_language(item)))
     if data.get("auto", True) and not data.get("counts") and key.startswith("rel_"):
         print("Запрос статистики района…", flush=True)
         try:
@@ -239,20 +285,34 @@ def produce(key):
         registry.register_render(reg, key, item["name"], "output/"+out.name, digest,
                                  datetime.now(timezone.utc).isoformat(), version, fmt="social")
         registry.save(reg)
-    city = CITIES.get(item["city"],item["city"])
-    name = item["name"] if city != "Moscow" else item["slug"].replace("-"," ").title()
-    location = " · ".join(dict.fromkeys(x for x in [name,item.get("parentName"),city] if x))
-    caption = location
-    if props["slides"]:
-        best = max(props["slides"],key=lambda x:x["score"])
-        caption += f'\n\n{best["title"]} leads here with {best["count"]} mapped places. Five-category average: {props["average"]}/100.'
-        caption += "\nScores reflect mapped places per km², not user ratings."
-    if data.get("source"):
-        caption += "\nSource: " + data["source"]
-    caption += (f'\n\nWhich district should we explore next? Tell us in the comments!\ncityportrait.app'
-                f'\n#{city} #CityPortrait #Neighborhoods\n© OpenStreetMap contributors https://www.openstreetmap.org/copyright')
+    caption = make_caption(item,props,data)
     out.with_suffix(".txt").write_text(caption, encoding="utf8")
     return out
+
+
+def make_caption(item,props,data):
+    de=props["language"]=="de"
+    city=(DE_CITIES if de else CITIES).get(item["city"],item["city"])
+    name=item["name"] if item["city"]!="Москва" else item["slug"].replace("-"," ").title()
+    caption=" · ".join(dict.fromkeys(x for x in [name,item.get("parentName"),city] if x))
+    if props["slides"]:
+        best=max(props["slides"],key=lambda x:x["score"])
+        if de:
+            density=("%.1f" % (best["count"]/max(0.1,item["areaKm2"]))).replace(".",",")
+            caption += f'\n\n{best["title"]} erreicht {best["score"]} von 100 Punkten. Auf der Karte sind dafür {best["count"]} Orte erfasst, rund {density} pro km².'
+            caption += f'\nGesamtwertung über fünf Kategorien: {props["average"]}/100. Die Werte beruhen auf der Dichte der erfassten Orte.'
+        else:
+            caption += f'\n\n{best["title"]} leads here with {best["count"]} mapped places. Five-category average: {props["average"]}/100.'
+            caption += "\nScores reflect mapped places per km², not user ratings."
+    if data.get("source"):
+        caption += ("\nQuelle: " if de else "\nSource: ") + data["source"]
+    if de:
+        area="Bezirk" if item.get("level")=="Округ" else "Stadtteil"
+        caption += f"\n\nWelchen {area} sollen wir als Nächstes zeigen? Schreib es in die Kommentare!\ncityportrait.app\n#{city} #CityPortrait #Stadtviertel"
+    else:
+        caption += f"\n\nWhich district should we explore next? Tell us in the comments!\ncityportrait.app\n#{city} #CityPortrait #Neighborhoods"
+    return caption+"\n© OpenStreetMap contributors https://www.openstreetmap.org/copyright"
+
 
 
 if __name__ == "__main__":

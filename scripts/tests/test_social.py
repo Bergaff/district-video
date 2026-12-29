@@ -95,10 +95,32 @@ class EnglishVideoTests(unittest.TestCase):
     def test_old_summary(self):
         self.assertEqual(social.english_summary("Частые темы — зелень, транспорт"),
                          "Common themes — green spaces, public transport")
-        with self.assertRaisesRegex(ValueError, "английском"):
+        with self.assertRaisesRegex(ValueError, "языке видео"):
             social.make_props({"profile":"green"}, {"summary":"Свой текст"})
 
     def test_cache_language(self):
         old = dict(format="map",dataHash="same")
         self.assertFalse(social.registry.matches_video(old,"same","map"))
         self.assertTrue(social.registry.matches_video(dict(old,language="en"),"same","map"))
+
+class GermanTests(unittest.TestCase):
+    def test_de(self):
+        item=next(i for i in social.places().values() if i['name']=='Kreuzberg')
+        data={'reviews':'5 | Gute U-Bahn und Cafés','counts':{'Остановки':3}}
+        props=social.make_props(item,data)
+        self.assertEqual(props['language'],'de')
+        self.assertIn('ÖPNV',props['summary'])
+        self.assertIn('Haltestellen',props['transport'])
+        self.assertIn('Gesamtwertung',social.make_caption(item,props,data))
+        self.assertEqual(props['slides'][0]['title'],'Gastronomie')
+        en=social.make_props(item,dict(data,language='en'))
+        self.assertEqual(en['average'],props['average'])
+        self.assertIn('Which district',social.make_caption(item,en,data))
+
+    def test_separate_fields(self):
+        data={'summary':'Very quiet','load':'Busy','source':'test'}
+        social.switch_language(data,'de')
+        self.assertFalse(data['load'])
+        data['summary']='Sehr ruhig'
+        self.assertEqual(social.switch_language(data,'en')['summary'],'Very quiet')
+        self.assertEqual(social.switch_language(data,'de')['summary'],'Sehr ruhig')

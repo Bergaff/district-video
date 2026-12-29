@@ -32,6 +32,7 @@ textarea{width:100%;margin:6px 0 14px;padding:12px;border:1px solid #d8dfe8;bord
 <main><h1>Создать видео</h1><p id="zones"></p>
 <div class="filters">
 <label>Страна<select id="country"></select></label>
+<label>Язык Reels и серий<select id="language"><option value="de">Deutsch</option><option value="en">English</option></select></label>
 <label>Город<select id="city"></select></label>
 <label>Уровень<select id="level"></select></label>
 <label id="parentBox" hidden>Внутри округа<select id="parentId"></select></label>
@@ -71,12 +72,12 @@ textarea{width:100%;margin:6px 0 14px;padding:12px;border:1px solid #d8dfe8;bord
 <button id="fetch" type="button">Обновить базовые счётчики</button>
 <p><small>Числа отражают объекты, отмеченные на карте. Нулевые результаты поиска скрываются. Остановки считаются по платформам. Пустые поля не попадут в ролик.</small></p>
 <div id="numbers"></div>
-<label>Нагрузка на транспорт, если известна (например, Busy at 8 AM)<input id="load" maxlength="39" placeholder="На английском, укажите время"></label>
+<label>Нагрузка на транспорт, если известна<input id="load" maxlength="39" placeholder="На языке видео, укажите время"></label>
 <label>Ссылка на источник нагрузки для описания<input id="source" maxlength="160"></label>
 <label>Необязательно. Вставьте реальные отзывы, каждый с новой строки. Пример с оценкой от 1 до 5 или без неё<textarea id="reviews" placeholder="4 | Удобное метро&#10;Много парков" rows="5" maxlength="300000"></textarea></label>
 <button type="button" id="digest">Собрать сводку</button>
 <small id="score"></small>
-<label>Текст сводки на английском<textarea id="summary" rows="3" maxlength="112" placeholder="Автоматически по частым темам или свой текст"></textarea></label>
+<label>Текст сводки на языке видео<textarea id="summary" rows="3" maxlength="112" placeholder="Автоматически по частым темам или свой текст"></textarea></label>
 <button type="button" id="save">Сохранить данные района</button>
 <small id="note"></small></details>
 <button id="go" disabled>Создать видео</button>
@@ -87,7 +88,7 @@ textarea{width:100%;margin:6px 0 14px;padding:12px;border:1px solid #d8dfe8;bord
 <small id="info"></small><small><a style="color:inherit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© Источник карты</a></small></div>
 </section>
 <section><details><summary>Создать серию Reels / Shorts</summary>
-<p>Серия использует выбранные выше город, фон и настройки точек. Созданные и опубликованные районы исключены.</p>
+<p>Серия использует выбранные выше город, язык, фон и настройки точек. Созданные и опубликованные районы исключены.</p>
 <div class="filters">
 <label>Уровень<select id="seriesLevel"></select></label>
 <label id="seriesBox">Внутри округа<select id="seriesParent"></select></label>
@@ -193,7 +194,7 @@ function previewTrack(){
  select.parentElement.hidden=player.hidden
 }
 $('#track').onchange=$('#music').onchange=previewTrack
-function styleSettings(){return {track:$('#track').value,music:$('#music').checked,theme:$('#theme').value,pattern:$('#pattern').value,dotPercent:+$('#dotPercent').value,dotSize:+$('#dotSize').value}}
+function styleSettings(){return {language:$('#language').value,track:$('#track').value,music:$('#music').checked,theme:$('#theme').value,pattern:$('#pattern').value,dotPercent:+$('#dotPercent').value,dotSize:+$('#dotSize').value}}
 function draw(){
  const v=styleSettings(),g=$('#dots'),slide=slides[$('#slide').selectedIndex]
  const visible=slide?Math.round(slide.points.length*v.dotPercent/100):0
@@ -214,6 +215,7 @@ for(const id of ['theme','pattern','dotPercent','dotSize','slide'])$('#'+id).oni
 const fieldNames=['profile','reviews','summary','load','source']
 function options(el,arr){el.replaceChildren(...Array.from(new Set(arr)).map(a=>new Option(a,a)))}
 function cities(){
+ $('#language').value=country.value==='Германия'?'de':'en'
  $('#accountChoice').selectedIndex=0;board()
  channel()
  options(city,items.filter(x=>x.country===country.value).map(x=>x.city))
@@ -246,8 +248,10 @@ function toggle(){
 async function loadDetails(x){
  const key=x.id
  loaded='';go.disabled=true;$('#edit').hidden=true
- const d=await api('details',{id:key})
- if(district.value!==key)return
+ const language=$('#language').value
+ const d=await api('details',{id:key,language})
+ if(district.value!==key||language!==$('#language').value)return
+ $('#load').placeholder=language==='de'?'Например, Stark ausgelastet um 8 Uhr':'Например, Busy at 8 AM'
  $('#music').checked=d.music??true
  $('#track').dataset.auto=d.autoTrack
  $('#track').options[0].textContent='Авто · '+tracks[d.autoTrack]
@@ -268,7 +272,7 @@ async function loadDetails(x){
 async function save(){
  if(loaded!==district.value)throw Error('Дождитесь загрузки данных')
  const d=fields()
- if(/[А-Яа-яЁё]/.test(d.load+d.summary))throw Error('Введите загруженность и сводку на английском. Для отзывов можно нажать «Собрать сводку».')
+ if(/[А-Яа-яЁё]/.test(d.load+d.summary))throw Error('Введите загруженность и сводку на языке видео. Для отзывов можно нажать «Собрать сводку».')
  if(d.load.trim()&&!d.source.trim())throw Error('Укажите источник загруженности транспорта')
  await api('save',d);dirty=false;$('#note').textContent='Сохранено на этом компьютере'
 }
@@ -319,7 +323,7 @@ function preview(){
  if(format.selectedOptions[0].disabled)format.value='social'
  $('#edit').hidden=!x||loaded!==x.id||format.value!=='social'
  const phone=format.value==='phone'
- $('#hint').textContent=format.value==='social'?'1080 × 1920 · 21 с · 30 кадр/с · English · cityportrait.app':(phone?'1920 × 1080 · 10 с':'1080 × 1920 · 8 с')+' · '+(point?'Без контура':format.value==='map'?'Без тестовых отзывов и статистики':'Демонстрационные данные')
+ $('#hint').textContent=format.value==='social'?'1080 × 1920 · 21 с · 30 кадр/с · '+($('#language').value==='de'?'Deutsch':'English')+' · cityportrait.app':(phone?'1920 × 1080 · 10 с':'1080 × 1920 · 8 с')+' · '+(point?'Без контура':format.value==='map'?'Без тестовых отзывов и статистики':'Демонстрационные данные')
  if(!x?.polygon.length)return
  const p=x.polygon.map(([lon,lat])=>[lon*Math.cos(x.center[1]*Math.PI/180),-lat])
  const a=p.map(t=>t[0]),b=p.map(t=>t[1]),w=Math.max(...a)-Math.min(...a),h=Math.max(...b)-Math.min(...b)
@@ -371,7 +375,7 @@ labels.forEach((name,i)=>{
 }
 for(const id of ['music','track','theme','pattern','dotSize','dotPercent'])$('#'+id).addEventListener('input',()=>{dirty=true})
 $('#edit').oninput=()=>{dirty=true;$('#note').textContent='Есть несохранённые изменения'}
-for(const element of [country,city,district,scope,level,parentId,kind,$('#query')]){
+for(const element of [country,city,$('#language'),district,scope,level,parentId,kind,$('#query')]){
  element.addEventListener('focus',()=>{element.dataset.before=element.value})
  element.addEventListener(element.id==='query'?'input':'change',e=>{
    if(dirty&&!confirm('Перейти без сохранения изменений?')){
@@ -384,9 +388,9 @@ $('#reviews').oninput=()=>{$('#summary').value='';$('#score').textContent=''}
 $('#profile').onchange=toggle
 $('#save').onclick=()=>save().catch(e=>alert(e.message))
 $('#digest').onclick=async()=>{
- const id=loaded
+ const id=loaded,language=$('#language').value
  const r=await api('summary',fields())
- if(loaded!==id)return
+ if(loaded!==id||language!==$('#language').value)return
  $('#score').textContent=' Отзывов: '+r.reviewCount+(r.rating?' · ★ '+r.rating+' / 5':'')
  $('#summary').value=r.summary;dirty=true
  $('#note').textContent=r.summary?'Проверьте сводку перед сохранением':'Частые темы не распознаны. Введите сводку вручную.'
@@ -557,6 +561,7 @@ $('#storeChannel').onclick=()=>channel('save')
 $('#sync').onclick=()=>confirm('Заменить местные показатели и комментарии Instagram данными API?')&&channel('sync')
 $('#send').onclick=()=>confirm('Отправить сохранённую статистику и рейтинг упоминаний в Telegram?')&&channel('telegram')
 $('#posted').onclick=()=>district.value&&$('#postUrl').value&&confirm('Записать ссылку для '+$('#name').textContent+'?')&&channel('post')
+$('#language').onchange=()=>{loaded='';preview()}
 country.onchange=cities
 city.onchange=levels
 level.onchange=scope.onchange=parentId.onchange=kind.onchange=resetChoice

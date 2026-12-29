@@ -55,6 +55,10 @@ def history():
 
 def style(data):
     result = {"music": data.get("music", True) is True}
+    if "language" in data:
+        if data["language"] not in ("en","de"):
+            raise ValueError
+        result["language"]=data["language"]
     for key,limit in [('dotPercent',100),('dotSize',12)]:
         value=data.get(key,65 if key=='dotPercent' else 5)
         if type(value)!=int or not (0 if key=='dotPercent' else 1)<=value<=limit:
@@ -150,6 +154,7 @@ def batch(keys, fmt, items, options):
         try:
             if options is not None:
                 saved=social.details(key)
+                social.switch_language(saved,options.get("language",social.default_language(items[key])))
                 saved.update(options)
                 if options.get("music") and not options.get("track"):
                     saved["track"]=next(playlist)
@@ -265,17 +270,19 @@ class Handler(BaseHTTPRequestHandler):
             item = self.server.items[key]
             if self.path == "/details":
                 try:
-                    p = social.make_props(item, {})
+                    language=data.get("language",social.default_language(item))
+                    settings=social.switch_language(social.details(key),language)
+                    p = social.make_props(item, {"language":language})
                 except ValueError as exc:
                     return self.reply(str(exc),code=400)
-                return self.reply(dict(social.details(key), autoTrack=social.auto_track(key), slides=p["slides"], autoTheme=p["theme"], autoPattern=p["pattern"], average=p["average"]))
+                return self.reply(dict(settings, autoTrack=social.auto_track(key), slides=p["slides"], autoTheme=p["theme"], autoPattern=p["pattern"], average=p["average"]))
             if self.path == "/counts":
                 try:
                     return self.reply(social.counts(key))
                 except Exception:
                     return self.reply("Данные временно недоступны. Можно заполнить числа вручную.", code=503)
             if self.path == "/summary":
-                return self.reply(social.summarize(data["reviews"]))
+                return self.reply(social.summarize(data["reviews"],data.get("language","en")))
             if self.path == "/shown":
                 with LOCK:
                     marks = social.read(MARKS, {})
@@ -289,7 +296,10 @@ class Handler(BaseHTTPRequestHandler):
                 with LOCK:
                     if STATE["busy"]:
                         return self.reply("Дождитесь рендера", code=409)
-                    social.save(social.LOCAL / (key + ".json"), validated(data))
+                    fields=validated(data)
+                    previous=social.switch_language(social.details(key),fields.get("language","en"))
+                    fields["texts"]=previous.get("texts",{})
+                    social.save(social.LOCAL / (key + ".json"), fields)
                 return self.reply(True)
             if self.path != "/render":
                 raise ValueError
