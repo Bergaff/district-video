@@ -65,7 +65,9 @@ textarea{width:100%;margin:6px 0 14px;padding:12px;border:1px solid #d8dfe8;bord
 <label>Доля точек категории <output id="quantity">65%</output><input type="range" min="0" max="100" value="65" id="dotPercent"></label>
 <label>Радиус точек <output id="radius">5</output> px<input type="range" min="1" max="12" value="5" id="dotSize"></label>
 <label>Предпросмотр категории<select id="slide"></select></label>
-<small id="mean"></small></div></div>
+<small id="mean"></small>
+<details id="composition" hidden><summary>Что входит в число объектов?</summary>
+<p id="breakdown"></p><small id="snapshot"></small></details></div></div>
 <label id="automatic"><input id="auto" style="width:auto" type="checkbox" checked> Загрузить числа с карты, если поля пусты</label>
 <details id="edit"><summary>Инфографика, транспорт и отзывы</summary>
 <label>Тип для ролика<select id="profile"></select></label>
@@ -195,8 +197,20 @@ function previewTrack(){
 }
 $('#track').onchange=$('#music').onchange=previewTrack
 function styleSettings(){return {language:$('#language').value,track:$('#track').value,music:$('#music').checked,theme:$('#theme').value,pattern:$('#pattern').value,dotPercent:+$('#dotPercent').value,dotSize:+$('#dotSize').value}}
+const venueTypes={
+ cafe:'Кафе',restaurant:'Рестораны',fast_food:'Быстрое питание',food_court:'Фуд-корты',ice_cream:'Мороженое',bar:'Бары',pub:'Пабы',biergarten:'Пивные сады',
+ school:'Школы',kindergarten:'Детские сады',university:'Университеты',college:'Колледжи',library:'Библиотеки',language_school:'Языковые школы',music_school:'Музыкальные школы',driving_school:'Автошколы',dancing_school:'Школы танцев',cooking_school:'Кулинарные школы',prep_school:'Подготовительные школы',training:'Учебные центры',childcare:'Уход за детьми',arts_school:'Школы искусств',
+ hospital:'Больницы',pharmacy:'Аптеки',clinic:'Клиники',doctors:'Врачебные практики',doctor:'Врачебные кабинеты',dentist:'Стоматологии',physiotherapist:'Физиотерапия',psychotherapist:'Психотерапия',laboratory:'Лаборатории',midwife:'Акушерские кабинеты',speech_therapist:'Логопеды',occupational_therapist:'Эрготерапия',podiatrist:'Подология',rehabilitation:'Реабилитация',blood_donation:'Сдача крови',audiologist:'Сурдологи',optometrist:'Оптометристы',counselling:'Консультации',centre:'Медцентры',nurse:'Сестринский уход',dialysis:'Диализ',hospice:'Хосписы',birthing_centre:'Родильные центры',sample_collection:'Приём анализов',
+ supermarket:'Супермаркеты',convenience:'Магазины у дома',greengrocer:'Овощи и фрукты',bakery:'Пекарни',butcher:'Мясные лавки',deli:'Деликатесы',seafood:'Рыба и морепродукты',cheese:'Сырные лавки',pastry:'Выпечка',confectionery:'Кондитерские',chocolate:'Шоколад',dairy:'Молочные лавки',farm:'Фермерские лавки',frozen_food:'Замороженные продукты',health_food:'Здоровое питание',food:'Продукты',organic:'Органические продукты',pasta:'Паста',spices:'Специи',tea:'Чай',coffee:'Кофейные магазины',beverages:'Напитки',nuts:'Орехи',rice:'Рис',
+ sports_centre:'Спортцентры',fitness_centre:'Фитнес-центры',swimming_pool:'Бассейны',pitch:'Спортплощадки',gym:'Тренажёрные залы',stadium:'Стадионы',sports_hall:'Спортзалы',track:'Спортивные дорожки',ice_rink:'Катки',bowling_alley:'Боулинг',golf_course:'Гольф',horse_riding:'Конный спорт',miniature_golf:'Мини-гольф',swimming_area:'Зоны плавания',climbing_adventure:'Верёвочные парки',disc_golf_course:'Диск-гольф',dojo:'Единоборства',sport:'Спортивные клубы'
+}
 function draw(){
  const v=styleSettings(),g=$('#dots'),slide=slides[$('#slide').selectedIndex]
+ $('#composition').hidden=!slide?.breakdown
+ if(slide?.breakdown){
+  $('#breakdown').textContent=Object.entries(slide.breakdown).map(([k,n])=>(venueTypes[k]||k)+' — '+n).join(' · ')
+  $('#snapshot').textContent='Снимок карты '+slide.date+'. Учитываются объекты на карте, включая отдельные площадки. Фактическое число работающих заведений может отличаться.'
+ }
  const visible=slide?Math.round(slide.points.length*v.dotPercent/100):0
  $('#quantity').value=v.dotPercent+'%'+(slide?' · '+visible+' из '+slide.points.length:'');$('#radius').value=v.dotSize
  g.replaceChildren()
