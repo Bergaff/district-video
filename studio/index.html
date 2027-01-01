@@ -101,6 +101,10 @@ textarea{width:100%;margin:6px 0 14px;padding:12px;border:1px solid #d8dfe8;bord
 <button id="pick">Выбрать все новые</button><button id="clear">Очистить</button>
 <div id="batchList"></div><button id="batch">Создать выбранные</button></details></section>
 <section><div id="line" role="status">Загрузка…</div><progress hidden></progress><details><summary>Журнал рендера</summary><pre></pre></details></section>
+<dialog id="coverDialog" style="border:0;border-radius:18px;max-width:90vw">
+<img id="coverImage" alt="Обложка района" style="max-width:100%;max-height:72vh;display:block;margin:auto">
+<div class="row"><a id="downloadCover">Скачать JPG</a><button type="button" id="closeCover">Закрыть</button></div>
+</dialog>
 <section><div class="row"><h2>Готовые видео</h2><button id="folder">Открыть папку</button></div><div id="files"></div><textarea hidden readonly id="caption" rows="6"></textarea></section>
 <section id="board">
 <h2 id="boardTitle">Аккаунты и очередь</h2>
@@ -375,7 +379,7 @@ async function status(){
     btn.onclick=()=>api('open',{file}).catch(e=>alert(e.message))
     const copy=document.createElement('button');copy.textContent='Описание'
     copy.onclick=async()=>{$('#caption').hidden=false;$('#caption').value=await api('caption',{file});$('#caption').select()}
-    row.append(copy,btn);$('#files').append(row)
+    row.append(coverButton(file),copy,btn);$('#files').append(row)
    }
    if(!s.files.length)$('#files').textContent='Пока нет MP4'
  }
@@ -451,6 +455,24 @@ function branding(){
  $('#upload').href=$('#platform').value==='instagram'?'https://www.instagram.com/':'https://www.tiktok.com/tiktokstudio/upload'
 }
 const node=(tag,text)=>{const el=document.createElement(tag);el.textContent=text;return el}
+function coverButton(file){
+ const button=control('Обложка',async()=>{
+  button.disabled=true;button.textContent='Готовим JPG…'
+  try{
+   const res=await fetch('/cover',{method:'POST',headers:{'X-Studio':'__TOKEN__'},body:JSON.stringify({file})})
+   if(!res.ok)throw Error(await res.json())
+   const url=URL.createObjectURL(await res.blob())
+   $('#coverImage').src=url
+   $('#downloadCover').href=url
+   $('#downloadCover').download=file.replace(/\.mp4$/i,'.jpg')
+   $('#coverDialog').showModal()
+  }catch(e){alert(e.message)}
+  finally{button.disabled=false;button.textContent='Обложка'}
+ })
+ return button
+}
+$('#closeCover').onclick=()=>$('#coverDialog').close()
+$('#coverDialog').onclose=()=>URL.revokeObjectURL($('#coverImage').src)
 function control(text,click){
  const b=node('button',text);b.onclick=click;return b
 }
@@ -495,7 +517,7 @@ async function board(op='read',extra={}){
     card.append(node('strong',placeName(id)+' · '+file))
     const actions=node('div','');actions.className='row'
     if(files[file]===id){
-     actions.append(control('Открыть аккаунт',launch),control('Показать файл',()=>api('locate',{file}).catch(error)),
+     actions.append(control('Открыть аккаунт',launch),coverButton(file),control('Показать файл',()=>api('locate',{file}).catch(error)),
        control('Скопировать описание',async()=>{
         try{await navigator.clipboard.writeText(await api('caption',{file}));msg.textContent='Описание скопировано'}
         catch(e){alert('Откройте описание в разделе готовых видео')}

@@ -247,7 +247,41 @@ def make_props(item, data):
                 profileName=title, index=item.get("scores",{}).get("Индекс"),
                 cards=[[DE_LABELS[k] if de else k, values[k]] for k in labels if k in values][:4],
                 transport="  ·  ".join(f"{transit[k]} {values[k]}" for k in TRANSIT if k in values),
-                load=data.get("load", ""), music=data.get("music",True), templateVersion=6, language=language)
+                load=data.get("load", ""), music=data.get("music",True), templateVersion=7, language=language)
+
+
+def ensure_cover(video, props, embedded=False):
+    """Reuse the versioned JPEG, including when restoring a missing cover."""
+    dest = video.with_suffix(".jpg")
+    if dest.is_symlink():
+        raise ValueError("Недопустимая ссылка на обложку")
+    if dest.is_file() and dest.stat().st_size:
+        return dest
+    tmp = dest.with_suffix(".partial.jpg")
+    if tmp.is_symlink():
+        raise ValueError("Недопустимая ссылка на временный файл")
+    # Prefer the local Remotion FFmpeg to avoid a second browser launch in batches.
+    package = ROOT/"remotion/node_modules/@remotion"
+    exe = {"win32":"compositor-win32-x64-msvc/ffmpeg.exe",
+           "linux":"compositor-linux-x64-gnu/ffmpeg"}.get(sys.platform)
+    if embedded and exe and (package/exe).is_file():
+        try:
+            subprocess.run([str(package/exe), "-loglevel", "error", "-y", "-i", str(video),
+                            "-frames:v", "1", "-q:v", "2", str(tmp)], check=True)
+            if tmp.stat().st_size:
+                tmp.replace(dest)
+                return dest
+        except (OSError, subprocess.CalledProcessError):
+            pass
+    propfile = LOCAL/"covers"/(video.stem+".json")
+    save(propfile,dict(district=props["district"],theme=props["theme"],music=False))
+    subprocess.run([npm_bin("npx"), "remotion", "still", "src/index.ts", "Social", str(tmp),
+                    "--frame=0", "--jpeg-quality=95", f"--props={propfile}", *remotion_browser_args()],
+                   cwd=ROOT/"remotion", check=True)
+    if not tmp.stat().st_size:
+        raise ValueError("Пустая обложка")
+    tmp.replace(dest)
+    return dest
 
 
 def produce(key):
@@ -287,6 +321,7 @@ def produce(key):
         registry.save(reg)
     caption = make_caption(item,props,data)
     out.with_suffix(".txt").write_text(caption, encoding="utf8")
+    ensure_cover(out,props,embedded=True)
     return out
 
 

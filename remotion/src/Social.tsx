@@ -1,3 +1,4 @@
+import {Cover} from './Cover';
 import {english} from './lib/english';
 import React, {useEffect, useState} from 'react';
 import {Audio, staticFile, AbsoluteFill, continueRender, delayRender, interpolate, useCurrentFrame} from 'remotion';
@@ -66,7 +67,7 @@ export const Social: React.FC<Props> = ({district: d,language="en",music=true,tr
       <div style={{height:450,marginTop:12,transform:'scale('+(0.82+0.18*appear(0,32))+')'}}>
         <svg width={860} height={450} viewBox="0 0 860 520">
           {path ? <path d={path} pathLength={1} stroke={lime} strokeWidth={6} strokeLinejoin="round" fillRule="evenodd"
-            strokeDasharray="1" strokeDashoffset={1-appear(2,75)} fill={lime} fillOpacity={0.19*appear(58,20)}/> :
+            strokeDasharray="1" strokeDashoffset={1-appear(15,60)} fill={lime} fillOpacity={0.19*appear(58,20)}/> :
             <circle cx="430" cy="260" r={25+5*Math.sin(f/8)} fill={lime}/>}
           {path && slide && projector && <g>
             <defs><clipPath id="district"><path d={path} clipRule="evenodd"/></clipPath></defs>
@@ -113,5 +114,6 @@ export const Social: React.FC<Props> = ({district: d,language="en",music=true,tr
       <div style={{fontSize:de?43:54,color:lime,marginTop:45}}>{de?'Schreib es in die Kommentare!':'Tell us in the comments!'}</div>
       <div style={{marginTop:62,borderTop:'2px solid #47546b',paddingTop:30,fontFamily:fontStack.display,fontSize:44}}>cityportrait.app</div>
     </div>
+    {f<21 && <Cover rings={rings} name={english(d.name)} base={base} accent={lime} opacity={1-appear(15,6)}/>}
   </AbsoluteFill>;
 };

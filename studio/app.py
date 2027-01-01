@@ -24,6 +24,7 @@ import channels
 import accounts
 import reels
 CHANNEL_LOCK = threading.Lock()
+COVER_LOCK = threading.Lock()
 
 FORMATS = {"social", "phone", "vertical", "map"}
 MARKS = social.LOCAL / "shown.json"
@@ -249,6 +250,28 @@ class Handler(BaseHTTPRequestHandler):
                     return self.reply(result)
                 except Exception:
                     return self.reply("Проверьте ссылку, дубли, настройки и доступ API. Данные не обновлены.",code=400)
+            if self.path == "/cover":
+                if data["file"] not in videos():
+                    raise ValueError
+                video=OUT/data["file"]
+                with COVER_LOCK:
+                    path=video.with_suffix(".jpg")
+                    if path.is_symlink():
+                        raise ValueError
+                    if not path.is_file() or not path.stat().st_size:
+                        if STATE["busy"]:
+                            return self.reply("Дождитесь окончания рендера.",code=409)
+                        key=next((k for k,v in social.registry.load().items()
+                                  if any(r["file"]=="output/"+video.name for r in v.get("renders",[]))),None)
+                        if key not in self.server.items:
+                            return self.reply("Видео отсутствует в реестре районов.",code=404)
+                        item=self.server.items[key]
+                        props=social.make_props(item,{"theme":social.details(key).get("theme")})
+                        try:
+                            path=social.ensure_cover(video,props)
+                        except (OSError,subprocess.CalledProcessError):
+                            return self.reply("Не удалось создать обложку. Проверьте установку Remotion.",code=500)
+                    return self.reply(path.read_bytes(),"image/jpeg")
             if self.path == "/caption":
                 if data["file"] not in videos():
                     raise ValueError
